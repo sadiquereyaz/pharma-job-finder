@@ -1,0 +1,355 @@
+{
+ "updated": "2026-12-08T16:41+00:00",
+ "sources": [
+  {
+   "source": "Novartis",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from novartis.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;    "
+  },
+  {
+   "source": "Pfizer",
+   "kind": "Workday",
+   "ok": true,
+   "fetched": 23,
+   "kept": 2
+  },
+  {
+   "source": "AstraZeneca",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from astrazeneca.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0; "
+  },
+  {
+   "source": "GSK",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from gsk.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;         "
+  },
+  {
+   "source": "Sanofi",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from sanofi.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+  },
+  {
+   "source": "IQVIA",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from iqvia.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
+  },
+  {
+   "source": "Abbott",
+   "kind": "Workday",
+   "ok": true,
+   "fetched": 40,
+   "kept": 2
+  },
+  {
+   "source": "Bristol Myers Squibb",
+   "kind": "Workday",
+   "ok": true,
+   "fetched": 40,
+   "kept": 2
+  },
+  {
+   "source": "MSD",
+   "kind": "Workday",
+   "ok": true,
+   "fetched": 22,
+   "kept": 0
+  },
+  {
+   "source": "Johnson & Johnson",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from jj.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;          "
+  },
+  {
+   "source": "Amgen",
+   "kind": "Workday",
+   "ok": true,
+   "fetched": 40,
+   "kept": 2
+  },
+  {
+   "source": "Takeda",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from takeda.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+  },
+  {
+   "source": "Eli Lilly",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
+  },
+  {
+   "source": "Thermo Fisher / PPD",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from thermofisher.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;"
+  },
+  {
+   "source": "Baxter",
+   "kind": "Workday",
+   "ok": true,
+   "fetched": 26,
+   "kept": 4
+  },
+  {
+   "source": "Medtronic",
+   "kind": "Workday",
+   "ok": true,
+   "fetched": 40,
+   "kept": 0
+  },
+  {
+   "source": "Viatris",
+   "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 404 from viatris.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"S21\",\"errorCaseId\":\"8A89E3MXEXWW3I\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID\\u003dVia"
+  },
+  {
+   "source": "Adzuna (job board API)",
+   "kind": "API",
+   "ok": false,
+   "skipped": true,
+   "error": "skipped: add ADZUNA_APP_ID and ADZUNA_APP_KEY secrets to enable"
+  },
+  {
+   "source": "Jooble (job board API)",
+   "kind": "API",
+   "ok": false,
+   "skipped": true,
+   "error": "skipped: add JOOBLE_KEY secret to enable"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
+   "title": "Associate Contracts & Pricing",
+   "company": "Amgen",
+   "location": "India - Hyderabad",
+   "url": "https://amgen.wd1.myworkdayjobs.com/en-US/Careers/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
+   "posted": "2026-12-01",
+   "description": "Career Category Finance Job Description Join Amgen’s Mission of Serving Patients \n At Amgen, if you feel like you’re part of something bigger, it’s because you are. Our shared mission—to serve patients living with serious illnesses—drives all that we do.\n Since 1980, we’ve helped pioneer the world of biotech in our fight against the world’s toughest diseases. With our focus on four therapeutic are",
+   "source": "Company site",
+   "score": 56,
+   "categories": [
+    "Market access / HEOR / pricing",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Analytics-Engineer-I--Commercialization_R1607232",
+   "title": "Analytics Engineer I, Commercialization",
+   "company": "Bristol Myers Squibb",
+   "location": "Hyderabad - TS - IN, India",
+   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Analytics-Engineer-I--Commercialization_R1607232",
+   "posted": "2026-12-01",
+   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
+   "source": "Company site",
+   "score": 46,
+   "categories": [
+    "Business analytics / consulting",
+    "Medical writing / affairs",
+    "Market access / HEOR / pricing"
+   ],
+   "experience": "1+ yrs",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:pfizer:/job/India---Vizag/Assistant-Associate-Warehouse_4962333-1",
+   "title": "Assistant Associate-Warehouse",
+   "company": "Pfizer",
+   "location": "India - Vizag",
+   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Vizag/Assistant-Associate-Warehouse_4962333-1",
+   "posted": "2026-08-26",
+   "description": "Use Your Power for Purpose Our manufacturing logistics and supply team ensures that customers and patients receive the medicines they need precisely when they need them. By embracing challenges, imagining new possibilities, and taking decisive action, you'll help accelerate the delivery of medicines to the world. Your role is crucial in making sure that life-saving treatments are available promptl",
+   "source": "Company site",
+   "score": 37,
+   "categories": [
+    "Regulatory affairs",
+    "Quality / compliance",
+    "Supply chain / operations"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "title": "Cost Intelligence & AI Analytics - Capital Projects",
+   "company": "Bristol Myers Squibb",
+   "location": "Hyderabad - TS - IN, India",
+   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "posted": "2026-12-02",
+   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
+   "source": "Company site",
+   "score": 36,
+   "categories": [
+    "Business analytics / consulting",
+    "Regulatory affairs",
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:pfizer:/job/India---Chennai/Internship_4968945",
+   "title": "Internship",
+   "company": "Pfizer",
+   "location": "India - Chennai",
+   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Chennai/Internship_4968945",
+   "posted": "2026-12-04",
+   "description": "Role Summary\n The internship role is intended to support the Smart Document System (SDS) project, which focuses on migrating paper-based logbooks and forms into a controlled digital platform. The intern will assist in creating, formatting, testing, and validating digital logbooks/forms in SDS to support paperless lab operations, improved documentation control, enhanced compliance, and faster recor",
+   "source": "Company site",
+   "score": 33,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:abbott:/job/India---Gurgaon/Safety-Specialist_31157354",
+   "title": "Safety Specialist",
+   "company": "Abbott",
+   "location": "India - Gurgaon",
+   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India---Gurgaon/Safety-Specialist_31157354",
+   "posted": "2026-12-03",
+   "description": "JOB DESCRIPTION: MAIN PURPOSE OF THE ROLE \nIndividual contributor that works under limited supervision.\nApplies subject matter knowledge.\nRequires capacity to understand specific needs or requirements to apply skills/knowledge.\n\n MAIN RESPONSIBILITIES \n• Plans, directs, creates and communicates clinical study time-lines.\n• Gathers input from cross-functional teams and creates plans that help the t",
+   "source": "Company site",
+   "score": 32,
+   "categories": [
+    "Pharmacovigilance / drug safety",
+    "Clinical research / data",
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:amgen:/job/India---Hyderabad/Business-Performance---Analytics-Analyst_R-251235",
+   "title": "Business Performance & Analytics Analyst",
+   "company": "Amgen",
+   "location": "India - Hyderabad, India",
+   "url": "https://amgen.wd1.myworkdayjobs.com/en-US/Careers/job/India---Hyderabad/Business-Performance---Analytics-Analyst_R-251235",
+   "posted": "Posted 4 Days Ago",
+   "description": "",
+   "source": "Company site",
+   "score": 29,
+   "categories": [
+    "Business analytics / consulting"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:baxter:/job/Bangalore-Karnataka/Apprentice-Trainee_JR-214634",
+   "title": "Apprentice Trainee",
+   "company": "Baxter",
+   "location": "Bangalore, Karnataka, India",
+   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Bangalore-Karnataka/Apprentice-Trainee_JR-214634",
+   "posted": "2026-12-07",
+   "description": "This is where  your work makes a difference.\n \n At Baxter, we believe every person—regardless of who they are or where they are from—deserves a chance to live a healthy life. It was our founding belief in 1931 and continues to be our guiding principle. We are redefining healthcare delivery to make a greater impact today, tomorrow, and beyond.\n \n Our Baxter colleagues are united by our Mission to S",
+   "source": "Company site",
+   "score": 28,
+   "categories": [
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:baxter:/job/Gurgaon-Haryana/Associate---HR-Operations_JR-214637",
+   "title": "Associate – HR Operations",
+   "company": "Baxter",
+   "location": "Gurgaon, Haryana, India",
+   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Gurgaon-Haryana/Associate---HR-Operations_JR-214637",
+   "posted": "2026-12-07",
+   "description": "This is where  your work makes a difference.\n \n At Baxter, we believe every person—regardless of who they are or where they are from—deserves a chance to live a healthy life. It was our founding belief in 1931 and continues to be our guiding principle. We are redefining healthcare delivery to make a greater impact today, tomorrow, and beyond.\n \n Our Baxter colleagues are united by our Mission to S",
+   "source": "Company site",
+   "score": 21,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:baxter:/job/Gurgaon-Haryana/Analyst--HR-Operations_JR-212480",
+   "title": "Analyst, HR Operations- Employee Data Management",
+   "company": "Baxter",
+   "location": "Gurgaon, Haryana, India",
+   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Gurgaon-Haryana/Analyst--HR-Operations_JR-212480",
+   "posted": "2026-11-21",
+   "description": "This is where  your work makes a difference.\n \n At Baxter, we believe every person—regardless of who they are or where they are from—deserves a chance to live a healthy life. It was our founding belief in 1931 and continues to be our guiding principle. We are redefining healthcare delivery to make a greater impact today, tomorrow, and beyond.\n \n Our Baxter colleagues are united by our Mission to S",
+   "source": "Company site",
+   "score": 21,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:baxter:/job/Bangalore-Karnataka/Consultant--IT_JR-211379",
+   "title": "Consultant, Information Technology - Workday",
+   "company": "Baxter",
+   "location": "Bangalore, Karnataka, India",
+   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Bangalore-Karnataka/Consultant--IT_JR-211379",
+   "posted": "Posted 17 Days Ago",
+   "description": "",
+   "source": "Company site",
+   "score": 14,
+   "categories": [
+    "Business analytics / consulting"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:abbott:/job/India--Village-Mauza--Baddi/Officer-Quality-Assurance_31164037-1",
+   "title": "Executive Quality Assurance",
+   "company": "Abbott",
+   "location": "India > Village Mauza : Baddi",
+   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India--Village-Mauza--Baddi/Officer-Quality-Assurance_31164037-1",
+   "posted": "2026-12-07",
+   "description": "JOB DESCRIPTION: Followings will be the responsibilities of the position holder:\n  \n 1.            Compliance of current Good Manufacturing Practices in the Oral dosage facility & to follow GDP with data-integrity compliance.\n\n 2.            Manufacturing and Packing process compliance in accordance with approved BMR/BPR.\n\n 3.            To carry out line clearance, In-process checks at the differ",
+   "source": "Company site",
+   "score": 12,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  }
+ ]
+}
