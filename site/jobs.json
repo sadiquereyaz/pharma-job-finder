@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T18:51+00:00",
+ "updated": "2026-12-08T19:04+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -46,9 +46,9 @@
   {
    "source": "Abbott",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 146,
-   "kept": 4
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from abbott.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
   },
   {
    "source": "Bristol Myers Squibb",
@@ -90,7 +90,7 @@
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 422 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"33BDEEMXF2D56B\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}"
+   "error": "HTTP 429 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
   },
   {
    "source": "Thermo Fisher / PPD",
@@ -142,25 +142,6 @@
  },
  "jobs": [
   {
-   "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
-   "title": "Associate Contracts & Pricing",
-   "company": "Amgen",
-   "location": "India - Hyderabad",
-   "url": "https://amgen.wd1.myworkdayjobs.com/en-US/Careers/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
-   "posted": "2026-12-01",
-   "description": "Career Category Finance Job Description Join Amgen’s Mission of Serving Patients \n At Amgen, if you feel like you’re part of something bigger, it’s because you are. Our shared mission—to serve patients living with serious illnesses—drives all that we do.\n Since 1980, we’ve helped pioneer the world of biotech in our fight against the world’s toughest diseases. With our focus on four therapeutic are",
-   "source": "Company site",
-   "score": 56,
-   "categories": [
-    "Market access / HEOR / pricing",
-    "Business analytics / consulting",
-    "Quality / compliance"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
    "id": "sr:Drreddyslaboratorieslimited:744000165190659",
    "title": "Management Intern - DPEx RA",
    "company": "Dr. Reddy's Laboratories",
@@ -175,44 +156,6 @@
     "Management trainee / MBA programme"
    ],
    "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:gsk:/job/Bengaluru-Luxor-North-Tower/TEST-JR-do-not-apply_449693",
-   "title": "TEST JR-do not apply",
-   "company": "GSK",
-   "location": "Bengaluru Luxor North Tower, India",
-   "url": "https://gsk.wd5.myworkdayjobs.com/en-US/GSKCareers/job/Bengaluru-Luxor-North-Tower/TEST-JR-do-not-apply_449693",
-   "posted": "2026-10-14",
-   "description": "Business Introduction\nGSK remains committed to achieving bold commercial ambitions for the future. By 2031, we aim to deliver £40 billion in annual sales, leveraging our existing strong performance momentum to significantly increase our positive impact on the health of billions of patients globally. Our Ahead Together strategy is centred on early intervention to prevent and alter the course of dis",
-   "source": "Company site",
-   "score": 48,
-   "categories": [
-    "Regulatory affairs",
-    "Business analytics / consulting",
-    "Quality / compliance"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Analytics-Engineer-I--Commercialization_R1607232",
-   "title": "Analytics Engineer I, Commercialization",
-   "company": "Bristol Myers Squibb",
-   "location": "Hyderabad - TS - IN, India",
-   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Analytics-Engineer-I--Commercialization_R1607232",
-   "posted": "2026-12-01",
-   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
-   "source": "Company site",
-   "score": 46,
-   "categories": [
-    "Business analytics / consulting",
-    "Medical writing / affairs",
-    "Market access / HEOR / pricing"
-   ],
-   "experience": "1+ yrs",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
   },
@@ -254,82 +197,6 @@
    "last_seen": "2026-12-08"
   },
   {
-   "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
-   "title": "Clinical Data Management",
-   "company": "IQVIA",
-   "location": "Bangalore, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/DTL-ADTL_R1525505",
-   "posted": "2026-07-19",
-   "description": "Job Overview\nManage end-to-end delivery of data management services for single/multi-service projects with minimal guidance, ensuring quality deliverables on time and within budget, to customer satisfaction. Provide comprehensive data management expertise to Data Management (DM) team to provide high quality data management products that meet customer needs. Provide leadership to the team in the ar",
-   "source": "Company site",
-   "score": 39,
-   "categories": [
-    "Clinical research / data",
-    "Business analytics / consulting",
-    "Quality / compliance"
-   ],
-   "experience": "1+ yrs",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:pfizer:/job/India---Vizag/Assistant-Associate-Warehouse_4962333-1",
-   "title": "Assistant Associate-Warehouse",
-   "company": "Pfizer",
-   "location": "India - Vizag",
-   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Vizag/Assistant-Associate-Warehouse_4962333-1",
-   "posted": "2026-08-26",
-   "description": "Use Your Power for Purpose Our manufacturing logistics and supply team ensures that customers and patients receive the medicines they need precisely when they need them. By embracing challenges, imagining new possibilities, and taking decisive action, you'll help accelerate the delivery of medicines to the world. Your role is crucial in making sure that life-saving treatments are available promptl",
-   "source": "Company site",
-   "score": 37,
-   "categories": [
-    "Regulatory affairs",
-    "Quality / compliance",
-    "Supply chain / operations"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:iqvia:/job/Mumbai-India/External-Consultant_R1412408",
-   "title": "External Consultant",
-   "company": "IQVIA",
-   "location": "Mumbai, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Mumbai-India/External-Consultant_R1412408",
-   "posted": "2024-03-18",
-   "description": "Medical Science Liaison\n Roles & responsibilities:\n · Foster professional relationships; build advocacy and scientific partnerships with Key Opinion Leaders (KOL)/ Key Medical Experts (KME)/ decision makers, through regular field-based interactions. Engaging with the KOLs in various Scientific activities like CMEs, webinars for improving the quality of patient care\n · Provide and discuss scientifi",
-   "source": "Company site",
-   "score": 36,
-   "categories": [
-    "Business analytics / consulting",
-    "Medical writing / affairs",
-    "Clinical research / data"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
-   "title": "Cost Intelligence & AI Analytics - Capital Projects",
-   "company": "Bristol Myers Squibb",
-   "location": "Hyderabad - TS - IN, India",
-   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
-   "posted": "2026-12-02",
-   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
-   "source": "Company site",
-   "score": 36,
-   "categories": [
-    "Business analytics / consulting",
-    "Regulatory affairs",
-    "Quality / compliance"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
    "id": "sr:Drreddyslaboratorieslimited:744000165963107",
    "title": "Team Member - Quality Control",
    "company": "Dr. Reddy's Laboratories",
@@ -348,55 +215,17 @@
    "last_seen": "2026-12-08"
   },
   {
-   "id": "wd:pfizer:/job/India---Chennai/Internship_4968945",
-   "title": "Internship",
-   "company": "Pfizer",
-   "location": "India - Chennai",
-   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Chennai/Internship_4968945",
-   "posted": "2026-12-04",
-   "description": "Role Summary\n The internship role is intended to support the Smart Document System (SDS) project, which focuses on migrating paper-based logbooks and forms into a controlled digital platform. The intern will assist in creating, formatting, testing, and validating digital logbooks/forms in SDS to support paperless lab operations, improved documentation control, enhanced compliance, and faster recor",
-   "source": "Company site",
-   "score": 33,
-   "categories": [
-    "Quality / compliance"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:abbott:/job/India---Gurgaon/Safety-Specialist_31157354",
-   "title": "Safety Specialist",
-   "company": "Abbott",
-   "location": "India - Gurgaon",
-   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India---Gurgaon/Safety-Specialist_31157354",
-   "posted": "2026-12-03",
-   "description": "JOB DESCRIPTION: MAIN PURPOSE OF THE ROLE \nIndividual contributor that works under limited supervision.\nApplies subject matter knowledge.\nRequires capacity to understand specific needs or requirements to apply skills/knowledge.\n\n MAIN RESPONSIBILITIES \n• Plans, directs, creates and communicates clinical study time-lines.\n• Gathers input from cross-functional teams and creates plans that help the t",
-   "source": "Company site",
-   "score": 32,
-   "categories": [
-    "Pharmacovigilance / drug safety",
-    "Clinical research / data",
-    "Quality / compliance"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:abbott:/job/India---Remote/Trainee-TBM_31119200",
-   "title": "Trainee TBM",
-   "company": "Abbott",
-   "location": "India - Remote",
-   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India---Remote/Trainee-TBM_31119200",
-   "posted": "2025-05-27",
-   "description": "JOB DESCRIPTION: Abbott is a global healthcare leader that helps people live more fully at all stages of life. Our portfolio\n of life-changing technologies spans the spectrum of healthcare, with leading businesses and products\n in diagnostics, medical devices, nutritionals, and branded generic medicines. Our 109,000 colleagues\n serve people in more than 160 countries.\n \n CORE JOB RESPONSIBILITIES ",
+   "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
+   "title": "Associate Contracts & Pricing",
+   "company": "Amgen",
+   "location": "India - Hyderabad",
+   "url": "https://amgen.wd1.myworkdayjobs.com/en-US/Careers/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
+   "posted": "2026-12-01",
+   "description": "Career Category Finance Job Description Join Amgen’s Mission of Serving Patients \n At Amgen, if you feel like you’re part of something bigger, it’s because you are. Our shared mission—to serve patients living with serious illnesses—drives all that we do.\n Since 1980, we’ve helped pioneer the world of biotech in our fight against the world’s toughest diseases. With our focus on four therapeutic are",
    "source": "Company site",
    "score": 31,
    "categories": [
-    "Product / brand management",
-    "Business analytics / consulting",
-    "Quality / compliance"
+    "Market access / HEOR / pricing"
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
@@ -414,62 +243,6 @@
    "score": 31,
    "categories": [
     "Market access / HEOR / pricing"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:iqvia:/job/Kochi-India/Global-data-analyst-1_R1572439",
-   "title": "Global data analyst 1",
-   "company": "IQVIA",
-   "location": "Kochi, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Kochi-India/Global-data-analyst-1_R1572439",
-   "posted": "2026-12-03",
-   "description": "Delivering reports, dashboards and presentations using Sales/Rx/Patient data for US Supplier Services \n • Analyze, Synthesize complicated data into actionable insights, strategies, and tactics and summarize findings in deliverable formats \n • Strong problem-solving skills with an inclination for research & investigation\n • Proactively develop a deep understanding of relevant IQVIA proprietary data",
-   "source": "Company site",
-   "score": 30,
-   "categories": [
-    "Clinical research / data",
-    "Business analytics / consulting",
-    "Quality / compliance"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:iqvia:/job/Hyderabad-Telangana-India/Database-Management-Analyst_R1563315",
-   "title": "Database Management Analyst",
-   "company": "IQVIA",
-   "location": "Hyderabad, Telangana, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Hyderabad-Telangana-India/Database-Management-Analyst_R1563315",
-   "posted": "2026-12-02",
-   "description": "Job Overview\n Under broad guidance, designs or modifies database designs to solve database processing problems considering computer equipment capacity and limitations, operating time and form of desired results.\n Essential Functions\n • Designs or modifies database designs to solve database processing problems considering computer equipment capacity and limitations, operating time and form of desir",
-   "source": "Company site",
-   "score": 30,
-   "categories": [
-    "Clinical research / data",
-    "Business analytics / consulting"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:iqvia:/job/Bangalore-India/Analyst_R1580181",
-   "title": "Analyst",
-   "company": "IQVIA",
-   "location": "Bangalore, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/Analyst_R1580181",
-   "posted": "2026-11-26",
-   "description": "Analyst\nLevel: Early Talent (On Campus)\nAs Analyst within IQVIA, our steadfast mission drives the acceleration of patients' treatment access through \ninsightful data analysis. Our unique role enables precise deliveries for customers. Each Analyst contribution \npropels this mission—facilitating patient interactions, providing essential internal support, and fostering \ninnovation. Supported by 60 ye",
-   "source": "Company site",
-   "score": 30,
-   "categories": [
-    "Clinical research / data",
-    "Business analytics / consulting",
-    "Quality / compliance"
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
@@ -511,109 +284,20 @@
    "last_seen": "2026-12-08"
   },
   {
-   "id": "wd:gsk:/job/Bengaluru-Luxor-North-Tower/Associate---Skills-and-Learning-Operations_452377",
-   "title": "Associate - Skills and Learning Operations",
-   "company": "GSK",
-   "location": "Bengaluru Luxor North Tower, India",
-   "url": "https://gsk.wd5.myworkdayjobs.com/en-US/GSKCareers/job/Bengaluru-Luxor-North-Tower/Associate---Skills-and-Learning-Operations_452377",
-   "posted": "2026-11-27",
-   "description": "We are looking for a digitally savvy and operations-focused Learning Operations Associate to support the administration, governance, and continuous improvement of GSK’s enterprise learning ecosystem, including SuccessFactors Learning, Degreed, ServiceNow, and connected learning technologies.\n\n This role is critical in ensuring seamless learner experiences, operational excellence, data accuracy, co",
+   "id": "wd:abbott:/job/India---Gurgaon/Safety-Specialist_31157354",
+   "title": "Safety Specialist",
+   "company": "Abbott",
+   "location": "India - Gurgaon",
+   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India---Gurgaon/Safety-Specialist_31157354",
+   "posted": "2026-12-03",
+   "description": "JOB DESCRIPTION: MAIN PURPOSE OF THE ROLE \nIndividual contributor that works under limited supervision.\nApplies subject matter knowledge.\nRequires capacity to understand specific needs or requirements to apply skills/knowledge.\n\n MAIN RESPONSIBILITIES \n• Plans, directs, creates and communicates clinical study time-lines.\n• Gathers input from cross-functional teams and creates plans that help the t",
    "source": "Company site",
-   "score": 28,
+   "score": 26,
    "categories": [
-    "Business analytics / consulting",
-    "Quality / compliance",
-    "Supply chain / operations"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:baxter:/job/Bangalore-Karnataka/Apprentice-Trainee_JR-214634",
-   "title": "Apprentice Trainee",
-   "company": "Baxter",
-   "location": "Bangalore, Karnataka, India",
-   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Bangalore-Karnataka/Apprentice-Trainee_JR-214634",
-   "posted": "2026-12-07",
-   "description": "This is where  your work makes a difference.\n \n At Baxter, we believe every person—regardless of who they are or where they are from—deserves a chance to live a healthy life. It was our founding belief in 1931 and continues to be our guiding principle. We are redefining healthcare delivery to make a greater impact today, tomorrow, and beyond.\n \n Our Baxter colleagues are united by our Mission to S",
-   "source": "Company site",
-   "score": 28,
-   "categories": [
-    "Business analytics / consulting",
-    "Quality / compliance"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:jj:/job/Aurangabad-Maharashtra-India/HR-Leader--Aurangabad-Supply-Chain_R-100200",
-   "title": "HR Leader, Aurangabad Supply Chain",
-   "company": "Johnson & Johnson",
-   "location": "Aurangabad, Maharashtra, India",
-   "url": "https://jj.wd5.myworkdayjobs.com/en-US/JJ/job/Aurangabad-Maharashtra-India/HR-Leader--Aurangabad-Supply-Chain_R-100200",
-   "posted": "2026-09-23",
-   "description": "At Johnson & Johnson, we believe health is everything. Our strength in healthcare innovation empowers us to build a world where complex diseases are prevented, treated, and cured, where treatments are smarter and less invasive, and solutions are personal. Through our expertise in Innovative Medicine and MedTech, we are uniquely positioned to innovate across the full spectrum of healthcare solution",
-   "source": "Company site",
-   "score": 23,
-   "categories": [
-    "Supply chain / operations",
-    "Business analytics / consulting",
-    "Quality / compliance"
+    "Pharmacovigilance / drug safety",
+    "Clinical research / data"
    ],
    "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:abbott:/job/INDIA---PUNJAB---LUDHIANA/Associate---Vaccine---Ludhiana_31164559",
-   "title": "Associate - Vaccine - Ludhiana",
-   "company": "Abbott",
-   "location": "INDIA - PUNJAB - LUDHIANA, India",
-   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/INDIA---PUNJAB---LUDHIANA/Associate---Vaccine---Ludhiana_31164559",
-   "posted": "2026-10-12",
-   "description": "JOB DESCRIPTION: Primary Job Function • Achieving assigned territory/ geography wise sales target\n • Carrying out effective field work without direct day-to-day supervision\n • Report field work in daily basis on assigned online system\n • Meeting Call Average, Coverage, Frequency coverage Norms of assigned division\n  \n Core Job Responsibilities • Generate maximum prescriptions & increase market sha",
-   "source": "Company site",
-   "score": 22,
-   "categories": [
-    "Business analytics / consulting"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:baxter:/job/Gurgaon-Haryana/Associate---HR-Operations_JR-214637",
-   "title": "Associate – HR Operations",
-   "company": "Baxter",
-   "location": "Gurgaon, Haryana, India",
-   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Gurgaon-Haryana/Associate---HR-Operations_JR-214637",
-   "posted": "2026-12-07",
-   "description": "This is where  your work makes a difference.\n \n At Baxter, we believe every person—regardless of who they are or where they are from—deserves a chance to live a healthy life. It was our founding belief in 1931 and continues to be our guiding principle. We are redefining healthcare delivery to make a greater impact today, tomorrow, and beyond.\n \n Our Baxter colleagues are united by our Mission to S",
-   "source": "Company site",
-   "score": 21,
-   "categories": [
-    "Quality / compliance"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
-   "id": "wd:baxter:/job/Gurgaon-Haryana/Analyst--HR-Operations_JR-212480",
-   "title": "Analyst, HR Operations- Employee Data Management",
-   "company": "Baxter",
-   "location": "Gurgaon, Haryana, India",
-   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Gurgaon-Haryana/Analyst--HR-Operations_JR-212480",
-   "posted": "2026-11-21",
-   "description": "This is where  your work makes a difference.\n \n At Baxter, we believe every person—regardless of who they are or where they are from—deserves a chance to live a healthy life. It was our founding belief in 1931 and continues to be our guiding principle. We are redefining healthcare delivery to make a greater impact today, tomorrow, and beyond.\n \n Our Baxter colleagues are united by our Mission to S",
-   "source": "Company site",
-   "score": 21,
-   "categories": [
-    "Quality / compliance"
-   ],
-   "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
   },
@@ -636,6 +320,23 @@
    "last_seen": "2026-12-08"
   },
   {
+   "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
+   "title": "Clinical Data Management",
+   "company": "IQVIA",
+   "location": "Bangalore, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/DTL-ADTL_R1525505",
+   "posted": "2026-07-19",
+   "description": "Job Overview\nManage end-to-end delivery of data management services for single/multi-service projects with minimal guidance, ensuring quality deliverables on time and within budget, to customer satisfaction. Provide comprehensive data management expertise to Data Management (DM) team to provide high quality data management products that meet customer needs. Provide leadership to the team in the ar",
+   "source": "Company site",
+   "score": 16,
+   "categories": [
+    "Clinical research / data"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
    "id": "wd:iqvia:/job/Thane-Maharashtra-India/CRA-_R1569327",
    "title": "CRA`",
    "company": "IQVIA",
@@ -647,6 +348,40 @@
    "score": 16,
    "categories": [
     "Clinical research / data"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:iqvia:/job/Mumbai-India/External-Consultant_R1412408",
+   "title": "External Consultant",
+   "company": "IQVIA",
+   "location": "Mumbai, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Mumbai-India/External-Consultant_R1412408",
+   "posted": "2024-03-18",
+   "description": "Medical Science Liaison\n Roles & responsibilities:\n · Foster professional relationships; build advocacy and scientific partnerships with Key Opinion Leaders (KOL)/ Key Medical Experts (KME)/ decision makers, through regular field-based interactions. Engaging with the KOLs in various Scientific activities like CMEs, webinars for improving the quality of patient care\n · Provide and discuss scientifi",
+   "source": "Company site",
+   "score": 14,
+   "categories": [
+    "Business analytics / consulting"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "title": "Cost Intelligence & AI Analytics - Capital Projects",
+   "company": "Bristol Myers Squibb",
+   "location": "Hyderabad - TS - IN, India",
+   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "posted": "2026-12-02",
+   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
+   "source": "Company site",
+   "score": 14,
+   "categories": [
+    "Business analytics / consulting"
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
