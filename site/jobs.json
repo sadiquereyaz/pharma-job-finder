@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:41+00:00",
+ "updated": "2026-12-08T17:27+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -25,9 +25,9 @@
   {
    "source": "GSK",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from gsk.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;         "
+   "ok": true,
+   "fetched": 81,
+   "kept": 2
   },
   {
    "source": "Sanofi",
@@ -39,58 +39,58 @@
   {
    "source": "IQVIA",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from iqvia.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
+   "ok": true,
+   "fetched": 44,
+   "kept": 6
   },
   {
    "source": "Abbott",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 40,
-   "kept": 2
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from abbott.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
    "ok": true,
-   "fetched": 40,
+   "fetched": 50,
    "kept": 2
   },
   {
    "source": "MSD",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 22,
-   "kept": 0
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from msd.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;         "
   },
   {
    "source": "Johnson & Johnson",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from jj.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;          "
+   "ok": true,
+   "fetched": 116,
+   "kept": 2
   },
   {
    "source": "Amgen",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 40,
-   "kept": 2
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from amgen.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
   },
   {
    "source": "Takeda",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 429 from takeda.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+   "error": "HTTP 422 from takeda.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"BB55FCMXEZE5OZ\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}"
   },
   {
    "source": "Eli Lilly",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 429 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
+   "error": "HTTP 422 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"F8AF49MXEZET5U\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}"
   },
   {
    "source": "Thermo Fisher / PPD",
@@ -104,21 +104,14 @@
    "kind": "Workday",
    "ok": true,
    "fetched": 26,
-   "kept": 4
+   "kept": 3
   },
   {
    "source": "Medtronic",
    "kind": "Workday",
    "ok": true,
-   "fetched": 40,
+   "fetched": 80,
    "kept": 0
-  },
-  {
-   "source": "Viatris",
-   "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "HTTP 404 from viatris.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"S21\",\"errorCaseId\":\"8A89E3MXEXWW3I\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID\\u003dVia"
   },
   {
    "source": "Adzuna (job board API)",
@@ -156,6 +149,25 @@
    "last_seen": "2026-12-08"
   },
   {
+   "id": "wd:gsk:/job/Bengaluru-Luxor-North-Tower/TEST-JR-do-not-apply_449693",
+   "title": "TEST JR-do not apply",
+   "company": "GSK",
+   "location": "Bengaluru Luxor North Tower, India",
+   "url": "https://gsk.wd5.myworkdayjobs.com/en-US/GSKCareers/job/Bengaluru-Luxor-North-Tower/TEST-JR-do-not-apply_449693",
+   "posted": "2026-10-14",
+   "description": "Business Introduction\nGSK remains committed to achieving bold commercial ambitions for the future. By 2031, we aim to deliver £40 billion in annual sales, leveraging our existing strong performance momentum to significantly increase our positive impact on the health of billions of patients globally. Our Ahead Together strategy is centred on early intervention to prevent and alter the course of dis",
+   "source": "Company site",
+   "score": 48,
+   "categories": [
+    "Regulatory affairs",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
    "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Analytics-Engineer-I--Commercialization_R1607232",
    "title": "Analytics Engineer I, Commercialization",
    "company": "Bristol Myers Squibb",
@@ -169,6 +181,25 @@
     "Business analytics / consulting",
     "Medical writing / affairs",
     "Market access / HEOR / pricing"
+   ],
+   "experience": "1+ yrs",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
+   "title": "Clinical Data Management",
+   "company": "IQVIA",
+   "location": "Bangalore, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/DTL-ADTL_R1525505",
+   "posted": "2026-07-19",
+   "description": "Job Overview\nManage end-to-end delivery of data management services for single/multi-service projects with minimal guidance, ensuring quality deliverables on time and within budget, to customer satisfaction. Provide comprehensive data management expertise to Data Management (DM) team to provide high quality data management products that meet customer needs. Provide leadership to the team in the ar",
+   "source": "Company site",
+   "score": 39,
+   "categories": [
+    "Clinical research / data",
+    "Business analytics / consulting",
+    "Quality / compliance"
    ],
    "experience": "1+ yrs",
    "first_seen": "2026-12-08",
@@ -190,6 +221,25 @@
     "Supply chain / operations"
    ],
    "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:iqvia:/job/Mumbai-India/External-Consultant_R1412408",
+   "title": "External Consultant",
+   "company": "IQVIA",
+   "location": "Mumbai, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Mumbai-India/External-Consultant_R1412408",
+   "posted": "2024-03-18",
+   "description": "Medical Science Liaison\n Roles & responsibilities:\n · Foster professional relationships; build advocacy and scientific partnerships with Key Opinion Leaders (KOL)/ Key Medical Experts (KME)/ decision makers, through regular field-based interactions. Engaging with the KOLs in various Scientific activities like CMEs, webinars for improving the quality of patient care\n · Provide and discuss scientifi",
+   "source": "Company site",
+   "score": 36,
+   "categories": [
+    "Business analytics / consulting",
+    "Medical writing / affairs",
+    "Clinical research / data"
+   ],
+   "experience": "Not stated",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
   },
@@ -249,6 +299,79 @@
    "last_seen": "2026-12-08"
   },
   {
+   "id": "wd:jj:/job/PENJERLA-Telangana-India/IMFT-Product-Analyst---Transfer-Pricing_R-113073",
+   "title": "IMFT Product Analyst - Transfer Pricing",
+   "company": "Johnson & Johnson",
+   "location": "PENJERLA, Telangana, India",
+   "url": "https://jj.wd5.myworkdayjobs.com/en-US/JJ/job/PENJERLA-Telangana-India/IMFT-Product-Analyst---Transfer-Pricing_R-113073",
+   "posted": "Posted 5 Days Ago",
+   "description": "",
+   "source": "Company site",
+   "score": 31,
+   "categories": [
+    "Market access / HEOR / pricing"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:iqvia:/job/Kochi-India/Global-data-analyst-1_R1572439",
+   "title": "Global data analyst 1",
+   "company": "IQVIA",
+   "location": "Kochi, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Kochi-India/Global-data-analyst-1_R1572439",
+   "posted": "2026-12-03",
+   "description": "Delivering reports, dashboards and presentations using Sales/Rx/Patient data for US Supplier Services \n • Analyze, Synthesize complicated data into actionable insights, strategies, and tactics and summarize findings in deliverable formats \n • Strong problem-solving skills with an inclination for research & investigation\n • Proactively develop a deep understanding of relevant IQVIA proprietary data",
+   "source": "Company site",
+   "score": 30,
+   "categories": [
+    "Clinical research / data",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:iqvia:/job/Hyderabad-Telangana-India/Database-Management-Analyst_R1563315",
+   "title": "Database Management Analyst",
+   "company": "IQVIA",
+   "location": "Hyderabad, Telangana, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Hyderabad-Telangana-India/Database-Management-Analyst_R1563315",
+   "posted": "2026-12-02",
+   "description": "Job Overview\n Under broad guidance, designs or modifies database designs to solve database processing problems considering computer equipment capacity and limitations, operating time and form of desired results.\n Essential Functions\n • Designs or modifies database designs to solve database processing problems considering computer equipment capacity and limitations, operating time and form of desir",
+   "source": "Company site",
+   "score": 30,
+   "categories": [
+    "Clinical research / data",
+    "Business analytics / consulting"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:iqvia:/job/Bangalore-India/Analyst_R1580181",
+   "title": "Analyst",
+   "company": "IQVIA",
+   "location": "Bangalore, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/Analyst_R1580181",
+   "posted": "2026-11-26",
+   "description": "Analyst\nLevel: Early Talent (On Campus)\nAs Analyst within IQVIA, our steadfast mission drives the acceleration of patients' treatment access through \ninsightful data analysis. Our unique role enables precise deliveries for customers. Each Analyst contribution \npropels this mission—facilitating patient interactions, providing essential internal support, and fostering \ninnovation. Supported by 60 ye",
+   "source": "Company site",
+   "score": 30,
+   "categories": [
+    "Clinical research / data",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
    "id": "wd:amgen:/job/India---Hyderabad/Business-Performance---Analytics-Analyst_R-251235",
    "title": "Business Performance & Analytics Analyst",
    "company": "Amgen",
@@ -260,6 +383,25 @@
    "score": 29,
    "categories": [
     "Business analytics / consulting"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:gsk:/job/Bengaluru-Luxor-North-Tower/Associate---Skills-and-Learning-Operations_452377",
+   "title": "Associate - Skills and Learning Operations",
+   "company": "GSK",
+   "location": "Bengaluru Luxor North Tower, India",
+   "url": "https://gsk.wd5.myworkdayjobs.com/en-US/GSKCareers/job/Bengaluru-Luxor-North-Tower/Associate---Skills-and-Learning-Operations_452377",
+   "posted": "2026-11-27",
+   "description": "We are looking for a digitally savvy and operations-focused Learning Operations Associate to support the administration, governance, and continuous improvement of GSK’s enterprise learning ecosystem, including SuccessFactors Learning, Degreed, ServiceNow, and connected learning technologies.\n\n This role is critical in ensuring seamless learner experiences, operational excellence, data accuracy, co",
+   "source": "Company site",
+   "score": 28,
+   "categories": [
+    "Business analytics / consulting",
+    "Quality / compliance",
+    "Supply chain / operations"
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
@@ -280,6 +422,25 @@
     "Quality / compliance"
    ],
    "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:jj:/job/Aurangabad-Maharashtra-India/HR-Leader--Aurangabad-Supply-Chain_R-100200",
+   "title": "HR Leader, Aurangabad Supply Chain",
+   "company": "Johnson & Johnson",
+   "location": "Aurangabad, Maharashtra, India",
+   "url": "https://jj.wd5.myworkdayjobs.com/en-US/JJ/job/Aurangabad-Maharashtra-India/HR-Leader--Aurangabad-Supply-Chain_R-100200",
+   "posted": "2026-09-23",
+   "description": "At Johnson & Johnson, we believe health is everything. Our strength in healthcare innovation empowers us to build a world where complex diseases are prevented, treated, and cured, where treatments are smarter and less invasive, and solutions are personal. Through our expertise in Innovative Medicine and MedTech, we are uniquely positioned to innovate across the full spectrum of healthcare solution",
+   "source": "Company site",
+   "score": 23,
+   "categories": [
+    "Supply chain / operations",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
   },
@@ -318,17 +479,17 @@
    "last_seen": "2026-12-08"
   },
   {
-   "id": "wd:baxter:/job/Bangalore-Karnataka/Consultant--IT_JR-211379",
-   "title": "Consultant, Information Technology - Workday",
-   "company": "Baxter",
-   "location": "Bangalore, Karnataka, India",
-   "url": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Bangalore-Karnataka/Consultant--IT_JR-211379",
-   "posted": "Posted 17 Days Ago",
+   "id": "wd:iqvia:/job/Thane-Maharashtra-India/CRA-_R1569327",
+   "title": "CRA`",
+   "company": "IQVIA",
+   "location": "Thane, Maharashtra, India, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Thane-Maharashtra-India/CRA-_R1569327",
+   "posted": "Posted Yesterday",
    "description": "",
    "source": "Company site",
-   "score": 14,
+   "score": 16,
    "categories": [
-    "Business analytics / consulting"
+    "Clinical research / data"
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
