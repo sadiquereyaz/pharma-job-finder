@@ -1,0 +1,109 @@
+"""Daily run: fetch every source, filter, score, merge with yesterday's list, write site/jobs.json.
+
+Usage:  python -m finder.collect            (from the repo root)
+"""
+import json
+import pathlib
+import re
+import sys
+import time
+import traceback
+from datetime import datetime, timedelta, timezone
+
+from finder import config, filters, sources
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "site" / "jobs.json"
+
+
+def worth_detail(job):
+    """Cheap title check before downloading a full job description."""
+    t = job["title"]
+    if not filters.location_ok(job["location"] or "india", config.LOCATION_MUST_CONTAIN):
+        return False
+    if filters.is_sales(t) or filters.is_too_senior_title(t):
+        return False
+    hits, _ = filters.categorise(t)
+    return bool(hits) or bool(filters.FRESHER_RE.search(t))
+
+
+def norm_key(job):
+    """Same job posted on two sites -> one entry."""
+    t = re.sub(r"[^a-z0-9]+", " ", job["title"].lower()).strip()
+    c = re.sub(r"[^a-z0-9]+", " ", (job["company"] or "").lower()).strip()
+    return f"{c}|{t}"
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    previous = {}
+    if OUT.exists():
+        try:
+            previous = {j["id"]: j for j in json.loads(OUT.read_text())["jobs"]}
+        except Exception:
+            previous = {}
+
+    tasks = []
+    for name, host, tenant, site in config.WORKDAY_COMPANIES:
+        tasks.append((name, "Workday", lambda h=host, t=tenant, s=site, n=name: sources.fetch_workday(n, h, t, s, prefilter=worth_detail)))
+    for name, token, api in config.GREENHOUSE_COMPANIES:
+        tasks.append((name, "Greenhouse", lambda n=name, t=token, a=api: sources.fetch_greenhouse(n, t, a)))
+    for name, slug in config.LEVER_COMPANIES:
+        tasks.append((name, "Lever", lambda n=name, s=slug: sources.fetch_lever(n, s)))
+    tasks.append(("Adzuna (job board API)", "API", lambda: sources.fetch_adzuna(config.SEARCH_KEYWORDS)))
+    tasks.append(("Jooble (job board API)", "API", lambda: sources.fetch_jooble(config.SEARCH_KEYWORDS)))
+
+    kept, status, failed_sources = {}, [], set()
+    for name, kind, fn in tasks:
+        t0 = time.time()
+        try:
+            raw = fn()
+            n_keep = 0
+            reasons = {}
+            for job in raw:
+                ok, why = filters.evaluate(job, config.LOCATION_MUST_CONTAIN)
+                reasons[why] = reasons.get(why, 0) + 1
+                if ok:
+                    job["description"] = job["description"][:400]
+                    kept[job["id"]] = job
+                    n_keep += 1
+            status.append({"source": name, "kind": kind, "ok": True, "fetched": len(raw), "kept": n_keep})
+            print(f"[ok]   {name:28s} fetched {len(raw):4d} kept {n_keep:3d}  {reasons}  ({time.time()-t0:.0f}s)")
+        except Exception as e:
+            msg = str(e)
+            skipped = msg.startswith("skipped")
+            status.append({"source": name, "kind": kind, "ok": False, "skipped": skipped, "error": msg[:200]})
+            failed_sources.add(name)
+            print(f"[{'skip' if skipped else 'FAIL'}] {name:28s} {msg[:200]}")
+            if not skipped:
+                traceback.print_exc(limit=1)
+
+    # Keep yesterday's jobs from sources that failed today, so a hiccup doesn't empty the page.
+    cutoff = (now - timedelta(days=config.MAX_AGE_DAYS)).strftime("%Y-%m-%d")
+    for jid, old in previous.items():
+        if jid not in kept and old.get("company") in failed_sources and old.get("last_seen", "") >= cutoff:
+            kept[jid] = old
+
+    # Carry first_seen forward, stamp last_seen, dedupe across sources.
+    by_key = {}
+    for jid, job in kept.items():
+        old = previous.get(jid, {})
+        job["first_seen"] = old.get("first_seen", today)
+        job.setdefault("last_seen", today)
+        if job.get("company") not in failed_sources:
+            job["last_seen"] = today
+        k = norm_key(job)
+        if k not in by_key or job["source"] == "Company site":
+            by_key[k] = job
+
+    jobs = sorted(by_key.values(), key=lambda j: (-j["score"], j["first_seen"]), reverse=False)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({"updated": now.isoformat(timespec="minutes"), "sources": status, "jobs": jobs}, indent=1, ensure_ascii=False))
+    print(f"\nWrote {len(jobs)} jobs to {OUT}")
+    if all(not s["ok"] for s in status if not s.get("skipped")):
+        sys.exit("Every source failed")
+
+
+if __name__ == "__main__":
+    main()
