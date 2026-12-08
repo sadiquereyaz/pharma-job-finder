@@ -7,9 +7,12 @@ on:
   push:
     branches: [main]
     paths: ["finder/**", "site/index.html", ".github/workflows/update.yml"]
+  issues:
+    types: [opened, edited]
 
 permissions:
   contents: write
+  issues: read
   pages: write
   id-token: write
 
@@ -36,6 +39,7 @@ jobs:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           JOOBLE_KEY: ${{ secrets.JOOBLE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m finder.collect
       - name: Save job list
         run: |

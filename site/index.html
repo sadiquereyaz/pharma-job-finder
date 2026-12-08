@@ -68,6 +68,17 @@
     <summary>Quick searches on job boards (opens their own filtered search)</summary>
     <div class="links" id="links"></div>
   </details>
+  <details id="compBox">
+    <summary>Companies: careers pages and one-click searches</summary>
+    <form id="addForm" class="row" style="margin-top:10px">
+      <input id="cName" placeholder="Company name" required style="flex:1;min-width:150px;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">
+      <input id="cUrl" type="url" placeholder="Careers page link (optional)" style="flex:2;min-width:200px;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">
+      <button class="chip on" type="submit">Add company</button>
+    </form>
+    <div class="sub" style="margin-top:6px">Companies you add are saved in this browser. Press <b>Track daily</b> next to one to also have its jobs collected automatically (opens a GitHub form; needs access to the repo).</div>
+    <input id="cFilter" type="search" placeholder="Find a company…" style="margin-top:10px">
+    <table id="comps"></table>
+  </details>
   <details>
     <summary>Sources checked today</summary>
     <table id="src"></table>
@@ -155,11 +166,56 @@ function buildSources(){
     data.sources.map(s => `<tr><td>${esc(s.source)}</td><td class="${s.ok?"":"bad"}">${s.ok?"OK":(s.skipped?"Not set up":"Failed")}</td><td>${s.fetched??"–"}</td><td>${s.kept??"–"}</td></tr>`).join("");
 }
 
-buildLinks();
+// Companies that hire for these roles. careers = official careers page where known.
+const REPO = "sadiquereyaz/pharma-job-finder";
+const COMPANIES = [
+  ["Sun Pharmaceutical Industries","https://careers.sunpharma.com/"],["Divi's Laboratories"],["Dr. Reddy's Laboratories","https://careers.drreddys.com/"],
+  ["Cipla"],["Aurobindo Pharma"],["Torrent Pharmaceuticals"],["Zydus Lifesciences","https://www.zyduslife.com/career"],["Lupin","https://careers.lupin.com/"],
+  ["Mankind Pharma"],["Alkem Laboratories"],["Biocon"],["Glenmark Pharmaceuticals","https://career.glenmarkpharma.com/"],["Abbott India"],
+  ["GSK India"],["Ipca Laboratories"],["Emcure Pharmaceuticals"],["Ajanta Pharma"],["Piramal Pharma"],["Natco Pharma"],
+  ["Intas Pharmaceuticals"],["Laurus Labs"],["Gland Pharma"],["Wockhardt"],["Alembic Pharmaceuticals"],["Granules India"],
+  ["Strides Pharma Science"],["J.B. Chemicals & Pharmaceuticals"],["Hetero Labs"],["Macleods Pharmaceuticals"],["Micro Labs"],
+  ["Aristo Pharmaceuticals"],["USV Private Limited"],["Serum Institute of India"],["Bharat Biotech"],["Biological E"],
+  ["Eris Lifesciences"],["Syngene International","https://careers.syngeneintl.com/"],["Jubilant Pharmova"],["Sanofi India"],["Pfizer India"],
+  ["Suven Pharmaceuticals"],["Neuland Laboratories"],["Caplin Point Laboratories"],["Indoco Remedies"],["FDC Limited"],
+  ["Marksans Pharma"],["Blue Cross Laboratories"],["Unichem Laboratories"],["Akums Drugs & Pharmaceuticals"],["Sai Life Sciences"],
+  ["Tata 1mg"],["ZS Associates"],["Accenture"],["Parexel","https://jobs.parexel.com/en/india-spotlight-location"],["AstraZeneca"],
+  ["Cognizant"],["Optum"],["Siemens Healthineers"],["Novo Nordisk"],["Syneos Health"],["IQVIA"],["Novartis"],["Boehringer Ingelheim"],
+];
+let mine = JSON.parse(localStorage.getItem("myCompanies") || "[]");
+function buildCompanies(){
+  const f = ($("#cFilter").value||"").toLowerCase();
+  const tracked = new Set((data.added||[]).map(a => a.name.toLowerCase()));
+  const auto = new Set((data.sources||[]).filter(s=>s.ok).map(s => s.source.toLowerCase()));
+  const rows = [...mine.map(m=>[m.name,m.url,true]), ...COMPANIES.map(c=>[c[0],c[1],false])]
+    .filter(r => !f || r[0].toLowerCase().includes(f));
+  const enc = encodeURIComponent;
+  $("#comps").innerHTML = rows.map(([n,u,isMine]) => {
+    const q = enc(n.replace(/ (Limited|Private Limited|Industries|Laboratories|Pharmaceuticals?)$/i,""));
+    const issue = `https://github.com/${REPO}/issues/new?title=${enc("Track: "+n)}&body=${enc((u||"<paste the careers page link here>")+"\n\nAdded from the job page.")}`;
+    const status = auto.has(n.toLowerCase()) ? '<span class="tag">Auto-collected</span>' : tracked.has(n.toLowerCase()) ? '<span class="tag">Requested</span>' : "";
+    return `<tr><td>${esc(n)} ${isMine?'<span class="tag new">Mine</span>':""} ${status}</td><td>
+      ${u?`<a target="_blank" rel="noopener" href="${esc(u)}">Careers</a> · `:""}
+      <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${q}&location=India&f_E=1%2C2">LinkedIn</a> ·
+      <a target="_blank" rel="noopener" href="https://www.naukri.com/${q.toLowerCase().replace(/%20/g,"-")}-jobs?experience=0">Naukri</a>
+      ${isMine?` · <a target="_blank" rel="noopener" href="${issue}">Track daily</a> · <a href="#" data-del="${esc(n)}">Remove</a>`:""}
+    </td></tr>`;
+  }).join("");
+}
+$("#addForm").onsubmit = e => { e.preventDefault();
+  const name = $("#cName").value.trim(), url = $("#cUrl").value.trim();
+  if (!name) return;
+  mine = mine.filter(m => m.name.toLowerCase() !== name.toLowerCase()); mine.unshift({name, url});
+  localStorage.setItem("myCompanies", JSON.stringify(mine)); $("#cName").value = $("#cUrl").value = ""; buildCompanies(); };
+$("#comps").addEventListener("click", e => { const d = e.target.dataset.del; if (!d) return; e.preventDefault();
+  mine = mine.filter(m => m.name !== d); localStorage.setItem("myCompanies", JSON.stringify(mine)); buildCompanies(); });
+$("#cFilter").oninput = buildCompanies;
+
+buildLinks(); buildCompanies();
 fetch("jobs.json?" + Date.now()).then(r => r.json()).then(d => {
   data = d;
   $("#upd").textContent = "Last update: " + new Date(d.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}) + ".";
-  buildCats(); buildSources(); render();
+  buildCats(); buildSources(); buildCompanies(); render();
 }).catch(() => { $("#list").innerHTML = '<div class="empty">Job list not built yet. It appears after the first daily run.</div>'; });
 </script>
 </body>

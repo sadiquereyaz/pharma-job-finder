@@ -10,7 +10,7 @@ import time
 import traceback
 from datetime import datetime, timedelta, timezone
 
-from finder import config, filters, sources
+from finder import config, filters, sources, requests_from_issues
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "jobs.json"
@@ -51,12 +51,41 @@ def main():
         tasks.append((name, "Greenhouse", lambda n=name, t=token, a=api: sources.fetch_greenhouse(n, t, a)))
     for name, slug in config.LEVER_COMPANIES:
         tasks.append((name, "Lever", lambda n=name, s=slug: sources.fetch_lever(n, s)))
+    for name, host in config.SUCCESSFACTORS_COMPANIES:
+        tasks.append((name, "SuccessFactors", lambda n=name, h=host: sources.fetch_successfactors(n, h)))
+    for name, cid in config.SMARTRECRUITERS_COMPANIES:
+        tasks.append((name, "SmartRecruiters", lambda n=name, c=cid: sources.fetch_smartrecruiters(n, c, prefilter=worth_detail)))
+
+    # Companies she added from the page (GitHub issues titled "Track: <company>").
+    added = []
+    try:
+        reqs = requests_from_issues.open_requests()
+    except Exception as e:
+        print(f"[FAIL] reading company requests: {e}")
+        reqs = []
+    known = {t[0].lower() for t in tasks}
+    for r in reqs:
+        kind, args = requests_from_issues.detect(r["url"])
+        added.append({"name": r["name"], "url": r["url"], "kind": kind})
+        if r["name"].lower() in known or not kind:
+            continue
+        n = r["name"]
+        fn = {
+            "workday": lambda n=n, a=args: sources.fetch_workday(n, *a, prefilter=worth_detail),
+            "smartrecruiters": lambda n=n, a=args: sources.fetch_smartrecruiters(n, *a, prefilter=worth_detail),
+            "greenhouse": lambda n=n, a=args: sources.fetch_greenhouse(n, *a),
+            "lever": lambda n=n, a=args: sources.fetch_lever(n, *a),
+            "successfactors": lambda n=n, a=args: sources.fetch_successfactors(n, *a),
+        }[kind]
+        tasks.append((n, f"Added by you ({kind})", fn))
+
     tasks.append(("Adzuna (job board API)", "API", lambda: sources.fetch_adzuna(config.SEARCH_KEYWORDS)))
     tasks.append(("Jooble (job board API)", "API", lambda: sources.fetch_jooble(config.SEARCH_KEYWORDS)))
 
     kept, status, failed_sources = {}, [], set()
     for name, kind, fn in tasks:
         t0 = time.time()
+        time.sleep(2)  # space out sites so no one gets a burst
         try:
             raw = fn()
             n_keep = 0
@@ -99,10 +128,10 @@ def main():
 
     jobs = sorted(by_key.values(), key=lambda j: (-j["score"], j["first_seen"]), reverse=False)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"updated": now.isoformat(timespec="minutes"), "sources": status, "jobs": jobs}, indent=1, ensure_ascii=False))
+    OUT.write_text(json.dumps({"updated": now.isoformat(timespec="minutes"), "sources": status, "added": added, "jobs": jobs}, indent=1, ensure_ascii=False))
     print(f"\nWrote {len(jobs)} jobs to {OUT}")
     if all(not s["ok"] for s in status if not s.get("skipped")):
-        sys.exit("Every source failed")
+        print("::warning::Every source failed today; kept yesterday's jobs")
 
 
 if __name__ == "__main__":

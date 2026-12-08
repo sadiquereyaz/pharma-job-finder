@@ -57,3 +57,9 @@ LOCATION_MUST_CONTAIN = ["india", "remote"]
 
 # Drop jobs not seen for this many days (closed postings).
 MAX_AGE_DAYS = 45
+
+# SAP SuccessFactors career sites (job URLs look like https://<host>/job/<City-Title>/<id>/). (name, host)
+SUCCESSFACTORS_COMPANIES = []
+
+# SmartRecruiters company ids (from https://careers.smartrecruiters.com/<id>). (name, id)
+SMARTRECRUITERS_COMPANIES = []
