@@ -11,13 +11,14 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 UA = "pharma-job-finder/1.0 (personal job alert; runs once a day)"
 TIMEOUT = 30
 
 
-def _request(url, data=None, headers=None, method=None):
-    hdrs = {"User-Agent": UA, "Accept": "application/json"}
+def _request(url, data=None, headers=None, method=None, raw=False):
+    hdrs = {"User-Agent": UA, "Accept": "*/*" if raw else "application/json"}
     if data is not None:
         hdrs["Content-Type"] = "application/json"
         data = json.dumps(data).encode()
@@ -26,7 +27,8 @@ def _request(url, data=None, headers=None, method=None):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                return json.loads(r.read().decode("utf-8", "replace"))
+                body = r.read().decode("utf-8", "replace")
+                return body if raw else json.loads(body)
         except urllib.error.HTTPError as e:
             if e.code == 429 and attempt < 2:  # rate limited: wait as asked, then retry
                 time.sleep(min(int(e.headers.get("Retry-After") or 0) or 10 * (attempt + 1), 60))
@@ -137,6 +139,72 @@ def fetch_lever(name, slug):
         "description": (j.get("descriptionPlain") or "")[:6000],
         "source": "Company site",
     } for j in data]
+
+
+# --------------------------------------------------------------------------- SmartRecruiters
+def fetch_smartrecruiters(name, company_id, prefilter=None):
+    base = f"https://api.smartrecruiters.com/v1/companies/{company_id}/postings"
+    postings, offset = [], 0
+    while True:
+        page = _request(f"{base}?limit=100&offset={offset}&country=in")
+        items = page.get("content", []) or []
+        postings.extend(items)
+        offset += 100
+        if not items or offset >= (page.get("totalFound") or 0) or offset >= 1000:
+            break
+        time.sleep(0.5)
+    jobs, details = [], 0
+    for p in postings:
+        loc = p.get("location") or {}
+        job = {
+            "id": f"sr:{company_id}:{p.get('id')}",
+            "title": p.get("name", ""),
+            "company": name,
+            "location": ", ".join(x for x in [loc.get("city"), "Remote" if loc.get("remote") else None, "India"] if x),
+            "url": f"https://jobs.smartrecruiters.com/{company_id}/{p.get('id')}",
+            "posted": (p.get("releasedDate") or "")[:10],
+            "description": "",
+            "source": "Company site",
+        }
+        if (prefilter and not prefilter(job)) or details >= 150:
+            jobs.append(job)
+            continue
+        try:
+            details += 1
+            d = _request(f"{base}/{p.get('id')}")
+            sec = (d.get("jobAd") or {}).get("sections") or {}
+            job["description"] = strip_html(" ".join((sec.get(k) or {}).get("text", "") for k in ("jobDescription", "qualifications")))[:6000]
+            time.sleep(0.3)
+        except Exception:
+            pass
+        jobs.append(job)
+    return jobs
+
+
+# --------------------------------------------------------------------------- SAP SuccessFactors career sites (RSS)
+def fetch_successfactors(name, host):
+    """Career sites at https://<host>/job/<City-Title>/<id>/ publish an RSS feed of every opening."""
+    xml = _request(f"https://{host}/services/rss/job/?locale=en_US&keywords=()", raw=True)
+    root = ET.fromstring(xml.encode("utf-8"))
+    jobs = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", title)  # "Executive QA (Baroda, GJ, IN, 390012)"
+        title, loc = (m.group(1), m.group(2)) if m else (title, "")
+        loc = re.sub(r",\s*IN\b", ", India", loc)
+        loc = re.sub(r",\s*\d{6}$", "", loc)
+        link = (it.findtext("link") or "").strip()
+        jobs.append({
+            "id": f"sf:{host}:{link.rstrip('/').rsplit('/', 1)[-1]}",
+            "title": title,
+            "company": name,
+            "location": loc or "India",
+            "url": link,
+            "posted": (it.findtext("pubDate") or "")[5:16],
+            "description": strip_html(it.findtext("description") or "")[:6000],
+            "source": "Company site",
+        })
+    return jobs
 
 
 # --------------------------------------------------------------------------- Job-board APIs (optional keys)
