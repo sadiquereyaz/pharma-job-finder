@@ -76,8 +76,6 @@ def main():
             status.append({"source": name, "kind": kind, "ok": False, "skipped": skipped, "error": msg[:200]})
             failed_sources.add(name)
             print(f"[{'skip' if skipped else 'FAIL'}] {name:28s} {msg[:200]}")
-            if not skipped:
-                traceback.print_exc(limit=1)
 
     # Keep yesterday's jobs from sources that failed today, so a hiccup doesn't empty the page.
     cutoff = (now - timedelta(days=config.MAX_AGE_DAYS)).strftime("%Y-%m-%d")

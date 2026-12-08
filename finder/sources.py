@@ -8,6 +8,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -22,8 +23,17 @@ def _request(url, data=None, headers=None, method=None):
         data = json.dumps(data).encode()
     hdrs.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 2:  # rate limited: wait as asked, then retry
+                time.sleep(min(int(e.headers.get("Retry-After") or 0) or 10 * (attempt + 1), 60))
+                continue
+            body = e.read()[:200].decode("utf-8", "replace").replace("\n", " ")
+            raise RuntimeError(f"HTTP {e.code} from {urllib.parse.urlsplit(url).netloc} "
+                               f"(server={e.headers.get('Server')}, retry-after={e.headers.get('Retry-After')}): {body}") from None
 
 
 def strip_html(s):

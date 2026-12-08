@@ -31,9 +31,7 @@ WORKDAY_COMPANIES = [
 ]
 
 # Companies on Greenhouse (public job board API). (name, board token, api host)
-GREENHOUSE_COMPANIES = [
-    ("ClinChoice", "clinchoice", "boards-api.eu.greenhouse.io"),
-]
+GREENHOUSE_COMPANIES = []
 
 # Companies on Lever (public postings API). (name, company slug)
 LEVER_COMPANIES = []
