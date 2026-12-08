@@ -45,3 +45,15 @@ class Filters(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CustomKeywords(unittest.TestCase):
+    def tearDown(self):
+        filters.set_custom_keywords([], [])
+
+    def test_include_and_exclude(self):
+        self.assertFalse(filters.evaluate(job("Formulation Scientist Trainee", "pharmaceutical"), IN)[0])
+        filters.set_custom_keywords(["formulation"], ["quality control"])
+        ok, _ = filters.evaluate(job("Formulation Scientist Trainee", "pharmaceutical"), IN)
+        self.assertTrue(ok)
+        self.assertFalse(filters.evaluate(job("Quality Control Associate", "pharmaceutical fresher"), IN)[0])

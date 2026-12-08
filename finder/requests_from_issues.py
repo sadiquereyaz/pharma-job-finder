@@ -6,8 +6,9 @@ The careers link decides how the company is read:
   *.smartrecruiters.com/<company>   -> SmartRecruiters
   *greenhouse.io/<board>            -> Greenhouse
   jobs.lever.co/<company>           -> Lever
-  anything else                     -> tried as a SuccessFactors career site (RSS); if that fails,
-                                       the company is still listed on the page as a link
+  anything else                     -> listed on the page as a link only
+
+Also "Keyword: <words>" adds a role keyword, and "Exclude: <words>" hides titles containing it.
 """
 import json
 import os
@@ -18,7 +19,7 @@ import urllib.request
 TRUSTED = {"OWNER", "COLLABORATOR", "MEMBER"}
 
 
-def open_requests():
+def _issues():
     repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     if not repo:
         return []
@@ -27,11 +28,21 @@ def open_requests():
         headers={"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {token}"} if token else {})},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
-        issues = json.loads(r.read())
+        return [i for i in json.loads(r.read()) if "pull_request" not in i and i.get("author_association") in TRUSTED]
+
+
+def keyword_requests(issues):
+    inc, exc = [], []
+    for i in issues:
+        m = re.match(r"\s*(keyword|exclude)\s*:\s*(.+)", i.get("title", ""), re.I)
+        if m:
+            (inc if m.group(1).lower() == "keyword" else exc).append(m.group(2).strip().lower())
+    return inc, exc
+
+
+def open_requests(issues):
     out = []
     for i in issues:
-        if "pull_request" in i or i.get("author_association") not in TRUSTED:
-            continue
         m = re.match(r"\s*track\s*:\s*(.+)", i.get("title", ""), re.I)
         if not m:
             continue
@@ -57,6 +68,4 @@ def detect(url):
         return "greenhouse", (parts[0], api)
     if host == "jobs.lever.co" and parts:
         return "lever", (parts[0],)
-    if host:
-        return "successfactors", (host,)
     return None, None

@@ -54,6 +54,19 @@ YEARS_RE = re.compile(
 )
 
 
+CUSTOM_EXCLUDE = []
+
+
+def set_custom_keywords(include, exclude):
+    """Extra role keywords and title exclusions requested from the page."""
+    global CATEGORY_RES, CUSTOM_EXCLUDE
+    base = [c for c in CATEGORY_RES if c[0] != "Your keywords"]
+    if include:
+        base.insert(0, ("Your keywords", 9, re.compile("|".join(re.escape(k) for k in include), re.I)))
+    CATEGORY_RES = base
+    CUSTOM_EXCLUDE = [k.lower() for k in exclude]
+
+
 def min_years_required(text: str):
     """Smallest 'N years' figure that sits near the word experience. None if not stated."""
     if not text:
@@ -107,6 +120,8 @@ def evaluate(job: dict, must_contain=()):
         return False, "sales"
     if OFF_FIELD_RE.search(title):
         return False, "off-field"
+    if any(k in title.lower() for k in CUSTOM_EXCLUDE):
+        return False, "excluded keyword"
     if is_too_senior_title(title):
         return False, "senior title"
 
@@ -122,7 +137,7 @@ def evaluate(job: dict, must_contain=()):
     if years is not None and years > 2 and not mentions_fresher(desc):
         return False, f"needs {years}+ yrs"
 
-    weights = {l: w for l, w, _ in CATEGORY_RES}
+    weights = {l: wt for l, wt, _ in CATEGORY_RES}
     score = 0
     score += sum(weights[l] for l in title_hits[:2]) * 2
     score += sum(weights[l] for l in desc_hits[:2])

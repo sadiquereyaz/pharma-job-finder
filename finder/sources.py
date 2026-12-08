@@ -11,7 +11,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 
 UA = "pharma-job-finder/1.0 (personal job alert; runs once a day)"
 TIMEOUT = 30
@@ -178,32 +177,6 @@ def fetch_smartrecruiters(name, company_id, prefilter=None):
         except Exception:
             pass
         jobs.append(job)
-    return jobs
-
-
-# --------------------------------------------------------------------------- SAP SuccessFactors career sites (RSS)
-def fetch_successfactors(name, host):
-    """Career sites at https://<host>/job/<City-Title>/<id>/ publish an RSS feed of every opening."""
-    xml = _request(f"https://{host}/services/rss/job/?locale=en_US&keywords=()", raw=True)
-    root = ET.fromstring(xml.encode("utf-8"))
-    jobs = []
-    for it in root.iter("item"):
-        title = (it.findtext("title") or "").strip()
-        m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", title)  # "Executive QA (Baroda, GJ, IN, 390012)"
-        title, loc = (m.group(1), m.group(2)) if m else (title, "")
-        loc = re.sub(r",\s*IN\b", ", India", loc)
-        loc = re.sub(r",\s*\d{6}$", "", loc)
-        link = (it.findtext("link") or "").strip()
-        jobs.append({
-            "id": f"sf:{host}:{link.rstrip('/').rsplit('/', 1)[-1]}",
-            "title": title,
-            "company": name,
-            "location": loc or "India",
-            "url": link,
-            "posted": (it.findtext("pubDate") or "")[5:16],
-            "description": strip_html(it.findtext("description") or "")[:6000],
-            "source": "Company site",
-        })
     return jobs
 
 

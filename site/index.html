@@ -16,6 +16,9 @@
   .controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
   input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:15px}
   .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  #cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  #cats .chip{white-space:nowrap}
+  @media (max-width:600px){.controls{position:static}}
   .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
   .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
   select{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px}
@@ -55,6 +58,7 @@
     <div class="row">
       <button class="chip" id="fNew">New (3 days)</button>
       <button class="chip" id="fFresh">Fresher-friendly only</button>
+      <button class="chip" id="fMine">My keywords</button>
       <button class="chip" id="fSaved">Saved ★</button>
       <button class="chip" id="fHide">Hide applied</button>
       <select id="sort"><option value="score">Best match</option><option value="new">Newest first</option><option value="company">Company A–Z</option></select>
@@ -63,6 +67,19 @@
 
   <div class="count" id="count"></div>
   <div id="list"></div>
+
+  <details id="kwBox">
+    <summary>My keywords</summary>
+    <div class="sub" style="margin-top:8px"><b>Look for</b>: used for the job-board searches below and the "My keywords" filter. <b>Hide</b>: jobs with these words in the title are hidden. Saved in this browser. Press ⟳ on a keyword to also use it in the daily collection (opens a GitHub form).</div>
+    <form id="kwForm" class="row" style="margin-top:8px">
+      <input id="kwText" placeholder="e.g. formulation, medical coding" required style="flex:1;min-width:180px;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">
+      <select id="kwType"><option value="inc">Look for</option><option value="exc">Hide</option></select>
+      <button class="chip on" type="submit">Add</button>
+      <button class="chip" type="button" id="kwReset">Reset to defaults</button>
+    </form>
+    <div style="margin-top:8px"><b style="font-size:13px">Look for</b><div class="row" id="kwInc"></div></div>
+    <div style="margin-top:8px"><b style="font-size:13px">Hide</b><div class="row" id="kwExc"></div></div>
+  </details>
 
   <details>
     <summary>Quick searches on job boards (opens their own filtered search)</summary>
@@ -90,7 +107,7 @@ const $ = s => document.querySelector(s);
 const store = {get:k=>JSON.parse(localStorage.getItem(k)||"{}"), set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
 let applied = store.get("applied"), saved = store.get("saved");
 let data = {jobs:[], sources:[]}, cat = null;
-const flags = {fNew:false, fFresh:false, fSaved:false, fHide:false};
+const flags = {fNew:false, fFresh:false, fMine:false, fSaved:false, fHide:false};
 
 const daysAgo = d => d ? Math.floor((Date.now() - new Date(d)) / 864e5) : 999;
 const esc = s => (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -101,6 +118,9 @@ function render(){
     if (cat && !(j.categories||[]).includes(cat)) return false;
     if (flags.fNew && daysAgo(j.first_seen) > 3) return false;
     if (flags.fFresh && j.experience !== "Fresher friendly") return false;
+    const hay = (j.title+" "+(j.categories||[]).join(" ")).toLowerCase();
+    if (kw.exc.some(k => j.title.toLowerCase().includes(k))) return false;
+    if (flags.fMine && !kw.inc.some(k => hay.includes(k) || (j.description||"").toLowerCase().includes(k))) return false;
     if (flags.fSaved && !saved[j.id]) return false;
     if (flags.fHide && applied[j.id]) return false;
     if (q && !(j.title+" "+j.company+" "+j.location+" "+(j.categories||[]).join(" ")).toLowerCase().includes(q)) return false;
@@ -149,8 +169,28 @@ function buildCats(){
 }
 
 // Pre-filled searches on the big boards (these sites can't be fetched automatically).
-const ROLES = ["regulatory affairs","pharmacovigilance","drug safety associate","medical writer","clinical research","product management trainee","management trainee pharma","market access","healthcare business analyst","pharma market research","quality assurance pharma"];
+const DEFAULT_KW = {inc:["regulatory affairs","pharmacovigilance","drug safety associate","medical writer","clinical research","product management trainee","management trainee pharma","market access","healthcare business analyst","pharma market research","quality assurance pharma"], exc:[]};
+let kw = JSON.parse(localStorage.getItem("keywords") || "null") || structuredClone(DEFAULT_KW);
+const saveKw = () => { localStorage.setItem("keywords", JSON.stringify(kw)); buildKw(); buildLinks(); render(); };
+function buildKw(){
+  const server = data.keywords || {include:[], exclude:[]};
+  const chip = (k, t) => {
+    const live = (t==="inc"?server.include:server.exclude).includes(k);
+    const issue = `https://github.com/sadiquereyaz/pharma-job-finder/issues/new?title=${encodeURIComponent((t==="inc"?"Keyword: ":"Exclude: ")+k)}&body=${encodeURIComponent("Added from the job page.")}`;
+    return `<span class="chip" style="cursor:default">${esc(k)}${live?' <span title="Used in daily collection">✓</span>':` <a href="${issue}" target="_blank" rel="noopener" title="Use in daily collection" style="text-decoration:none">⟳</a>`} <a href="#" data-kw="${esc(k)}" data-t="${t}" title="Remove" style="text-decoration:none;color:var(--mute)">×</a></span>`;
+  };
+  $("#kwInc").innerHTML = kw.inc.map(k=>chip(k,"inc")).join("") || '<span class="sub">None</span>';
+  $("#kwExc").innerHTML = kw.exc.map(k=>chip(k,"exc")).join("") || '<span class="sub">None</span>';
+}
+$("#kwForm").onsubmit = e => { e.preventDefault();
+  const t = $("#kwType").value;
+  $("#kwText").value.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(k => { if (!kw[t].includes(k)) kw[t].push(k); });
+  $("#kwText").value = ""; saveKw(); };
+$("#kwBox").addEventListener("click", e => { const a = e.target.closest("a[data-kw]"); if (!a) return; e.preventDefault();
+  kw[a.dataset.t] = kw[a.dataset.t].filter(k => k !== a.dataset.kw); saveKw(); });
+$("#kwReset").onclick = () => { kw = structuredClone(DEFAULT_KW); saveKw(); };
 function buildLinks(){
+  const ROLES = kw.inc;
   const enc = encodeURIComponent, slug = r => r.replace(/\s+/g,"-");
   $("#links").innerHTML = ROLES.map(r => `
     <div><b>${r}</b><br>
@@ -211,11 +251,11 @@ $("#comps").addEventListener("click", e => { const d = e.target.dataset.del; if 
   mine = mine.filter(m => m.name !== d); localStorage.setItem("myCompanies", JSON.stringify(mine)); buildCompanies(); });
 $("#cFilter").oninput = buildCompanies;
 
-buildLinks(); buildCompanies();
+buildKw(); buildLinks(); buildCompanies();
 fetch("jobs.json?" + Date.now()).then(r => r.json()).then(d => {
   data = d;
   $("#upd").textContent = "Last update: " + new Date(d.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}) + ".";
-  buildCats(); buildSources(); buildCompanies(); render();
+  buildCats(); buildSources(); buildCompanies(); buildKw(); render();
 }).catch(() => { $("#list").innerHTML = '<div class="empty">Job list not built yet. It appears after the first daily run.</div>'; });
 </script>
 </body>
