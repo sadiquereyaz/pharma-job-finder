@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T17:27+00:00",
+ "updated": "2026-12-08T18:51+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 23,
-   "kept": 2
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from pfizer.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
   },
   {
    "source": "AstraZeneca",
@@ -25,9 +25,9 @@
   {
    "source": "GSK",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 81,
-   "kept": 2
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from gsk.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;         "
   },
   {
    "source": "Sanofi",
@@ -39,23 +39,23 @@
   {
    "source": "IQVIA",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 44,
-   "kept": 6
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from iqvia.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
   },
   {
    "source": "Abbott",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from abbott.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+   "ok": true,
+   "fetched": 146,
+   "kept": 4
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 50,
-   "kept": 2
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from bristolmyerssquibb.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             marg"
   },
   {
    "source": "MSD",
@@ -67,9 +67,9 @@
   {
    "source": "Johnson & Johnson",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 116,
-   "kept": 2
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from jj.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;          "
   },
   {
    "source": "Amgen",
@@ -83,14 +83,14 @@
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 422 from takeda.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"BB55FCMXEZE5OZ\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}"
+   "error": "HTTP 429 from takeda.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
   },
   {
    "source": "Eli Lilly",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 422 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"F8AF49MXEZET5U\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}"
+   "error": "HTTP 422 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): {\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"33BDEEMXF2D56B\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}"
   },
   {
    "source": "Thermo Fisher / PPD",
@@ -102,16 +102,23 @@
   {
    "source": "Baxter",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 26,
-   "kept": 3
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from baxter.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
   },
   {
    "source": "Medtronic",
    "kind": "Workday",
+   "ok": false,
+   "skipped": false,
+   "error": "HTTP 429 from medtronic.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;   "
+  },
+  {
+   "source": "Dr. Reddy's Laboratories",
+   "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 80,
-   "kept": 0
+   "fetched": 93,
+   "kept": 6
   },
   {
    "source": "Adzuna (job board API)",
@@ -128,6 +135,11 @@
    "error": "skipped: add JOOBLE_KEY secret to enable"
   }
  ],
+ "added": [],
+ "keywords": {
+  "include": [],
+  "exclude": []
+ },
  "jobs": [
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -143,6 +155,24 @@
     "Market access / HEOR / pricing",
     "Business analytics / consulting",
     "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000165190659",
+   "title": "Management Intern - DPEx RA",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Hyderabad, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165190659",
+   "posted": "2026-12-04",
+   "description": "Project 1- ANDA Dossier Input Documents Tracker Automation \n Project Background:- \n Ever wondered how a medicine reaches your local pharmacy?\n Behind every generic tablet is a ~5,000-page dossier submitted to the US FDA. But here's the catch: every product needs a different set of documents. A tablet needs ~200 docs. An injectable needs ~350. A modified-release product needs even more. Today, RA t",
+   "source": "Company site",
+   "score": 52,
+   "categories": [
+    "Regulatory affairs",
+    "Management trainee / MBA programme"
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
@@ -183,6 +213,43 @@
     "Market access / HEOR / pricing"
    ],
    "experience": "1+ yrs",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000165226390",
+   "title": "Quality Control Associate - Bioassay",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Hyderabad, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165226390",
+   "posted": "2026-12-04",
+   "description": "Job Summary\n We are seeking an individual to test samples and release results within Turnaround Time (TAT) for commercial and stability batches, adhering to GMP (Good Manufacturing Practices). This role involves calibrating and maintaining assigned equipment within departmental and organizational guidelines, processes, and procedures. The primary objective is to ensure accuracy in results provided",
+   "source": "Company site",
+   "score": 44,
+   "categories": [
+    "Quality / compliance",
+    "Regulatory affairs",
+    "Business analytics / consulting"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000165677549",
+   "title": "Quality Control Associate",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Hyderabad, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165677549",
+   "posted": "2026-12-07",
+   "description": "We are seeking a Quality Control Associate for Microbiology for managing daily Environmental monitoring operations in the Manufacturing facility as well as in microbiology laboratory. The qualified individual shall ensure that cleanrooms and classified manufacturing environments meet microbial and particulate cleanliness standards through the design, execution, and oversight of the Environmental M",
+   "source": "Company site",
+   "score": 43,
+   "categories": [
+    "Quality / compliance",
+    "Regulatory affairs"
+   ],
+   "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
   },
@@ -263,6 +330,24 @@
    "last_seen": "2026-12-08"
   },
   {
+   "id": "sr:Drreddyslaboratorieslimited:744000165963107",
+   "title": "Team Member - Quality Control",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Pydibimavaram, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165963107",
+   "posted": "2026-12-08",
+   "description": "Job Summary \n\nWe are seeking an associate for the Quality team responsible for conducting sampling and analysis of packaging and raw material samples. The role involves ensuring accuracy in documentation, adherence to safety procedures, reporting discrepancies, and maintaining lab safety.\n\n\n\n Roles & Responsibilities \n\n• You will be responsible for conducting sampling and analysis of packaging and",
+   "source": "Company site",
+   "score": 34,
+   "categories": [
+    "Quality / compliance",
+    "Regulatory affairs"
+   ],
+   "experience": "2+ yrs",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
    "id": "wd:pfizer:/job/India---Chennai/Internship_4968945",
    "title": "Internship",
    "company": "Pfizer",
@@ -295,6 +380,25 @@
     "Quality / compliance"
    ],
    "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:abbott:/job/India---Remote/Trainee-TBM_31119200",
+   "title": "Trainee TBM",
+   "company": "Abbott",
+   "location": "India - Remote",
+   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India---Remote/Trainee-TBM_31119200",
+   "posted": "2025-05-27",
+   "description": "JOB DESCRIPTION: Abbott is a global healthcare leader that helps people live more fully at all stages of life. Our portfolio\n of life-changing technologies spans the spectrum of healthcare, with leading businesses and products\n in diagnostics, medical devices, nutritionals, and branded generic medicines. Our 109,000 colleagues\n serve people in more than 160 countries.\n \n CORE JOB RESPONSIBILITIES ",
+   "source": "Company site",
+   "score": 31,
+   "categories": [
+    "Product / brand management",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
   },
@@ -389,6 +493,24 @@
    "last_seen": "2026-12-08"
   },
   {
+   "id": "sr:Drreddyslaboratorieslimited:744000165201968",
+   "title": "Intern – DPEx",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Bachupalle, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165201968",
+   "posted": "2026-12-04",
+   "description": "Key Responsibilities \n Data & Analytics Support \n Assist in collecting, cleaning, and formatting datasets for analysis.\n Support creation of dashboards and visualizations under guidance (Power BI / Looker).\n Help build or modify basic SQL queries for reporting and validation purposes.\n Conduct exploratory data checks to ensure accuracy and completeness.\n Cloud & Platform Assistance \n Help maintain",
+   "source": "Company site",
+   "score": 28,
+   "categories": [
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
    "id": "wd:gsk:/job/Bengaluru-Luxor-North-Tower/Associate---Skills-and-Learning-Operations_452377",
    "title": "Associate - Skills and Learning Operations",
    "company": "GSK",
@@ -445,6 +567,23 @@
    "last_seen": "2026-12-08"
   },
   {
+   "id": "wd:abbott:/job/INDIA---PUNJAB---LUDHIANA/Associate---Vaccine---Ludhiana_31164559",
+   "title": "Associate - Vaccine - Ludhiana",
+   "company": "Abbott",
+   "location": "INDIA - PUNJAB - LUDHIANA, India",
+   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/INDIA---PUNJAB---LUDHIANA/Associate---Vaccine---Ludhiana_31164559",
+   "posted": "2026-10-12",
+   "description": "JOB DESCRIPTION: Primary Job Function • Achieving assigned territory/ geography wise sales target\n • Carrying out effective field work without direct day-to-day supervision\n • Report field work in daily basis on assigned online system\n • Meeting Call Average, Coverage, Frequency coverage Norms of assigned division\n  \n Core Job Responsibilities • Generate maximum prescriptions & increase market sha",
+   "source": "Company site",
+   "score": 22,
+   "categories": [
+    "Business analytics / consulting"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
    "id": "wd:baxter:/job/Gurgaon-Haryana/Associate---HR-Operations_JR-214637",
    "title": "Associate – HR Operations",
    "company": "Baxter",
@@ -475,6 +614,24 @@
     "Quality / compliance"
    ],
    "experience": "Fresher friendly",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000165904138",
+   "title": "Team Member - Quality Control Microbiologist",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Visakhapatnam, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165904138",
+   "posted": "2026-12-08",
+   "description": "Roles & Responsibilities\n You will be responsible for recognizing potential hazards during critical maintenance activities and coordinating safety requirements through work permits, LOTO procedures, and JSA reviews to ensure full compliance with SH&E norms.\n You will be responsible for planning and monitoring predictive, preventive, and shutdown maintenance activities, maintaining good housekeepin",
+   "source": "Company site",
+   "score": 19,
+   "categories": [
+    "Quality / compliance",
+    "Business analytics / consulting"
+   ],
+   "experience": "Not stated",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
   },
