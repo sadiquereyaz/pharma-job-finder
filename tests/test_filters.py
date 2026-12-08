@@ -32,6 +32,10 @@ class Filters(unittest.TestCase):
 
     def test_off_field_dropped(self):
         self.drop("Java Developer", "Build backend services")
+        self.drop("TEST JR-do not apply", "pharmaceutical fresher")
+        self.drop("Associate - HR Operations", "pharmaceutical")
+        self.drop("Analytics Engineer I, Commercialization", "pharmaceutical")
+        self.drop("HR Leader, Supply Chain")
         self.drop("Regulatory Affairs Associate", loc="Boston, MA, United States")
 
     def test_years(self):

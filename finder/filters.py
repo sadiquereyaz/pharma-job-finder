@@ -10,10 +10,18 @@ SALES_RE = re.compile(
     re.I,
 )
 
+# Off-field roles that pharma companies also post (HR, IT, warehouse...), and test postings.
+OFF_FIELD_RE = re.compile(
+    r"\bhr\b|human resource|talent|recruit|payroll|learning operations|skills and learning|warehouse|driver"
+    r"|engineer|developer|software|\bit\b|cyber|devops|mechanic|electric|maintenance|facilit|security guard"
+    r"|do not apply|\btest\b|accounts payable|accountant",
+    re.I,
+)
+
 # Titles that are clearly above fresher level.
 SENIOR_RE = re.compile(
     r"\bsenior\b|\bsr\.?\b|\blead\b|\bhead\b|director|\bvp\b|vice president|principal|chief"
-    r"|\bmanager\b|\bmgr\b|\bII\b|\bIII\b|\bIV\b|\b(level|lvl) ?[3-9]\b|expert|architect",
+    r"|\bmanager\b|\bmgr\b|leader|\bII\b|\bIII\b|\bIV\b|\b(level|lvl) ?[3-9]\b|expert|architect",
     re.I,
 )
 # ...unless the title says it is a trainee / graduate / entry programme.
@@ -97,6 +105,8 @@ def evaluate(job: dict, must_contain=()):
         return False, "location"
     if is_sales(title):
         return False, "sales"
+    if OFF_FIELD_RE.search(title):
+        return False, "off-field"
     if is_too_senior_title(title):
         return False, "senior title"
 

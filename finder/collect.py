@@ -65,6 +65,8 @@ def main():
                 ok, why = filters.evaluate(job, config.LOCATION_MUST_CONTAIN)
                 reasons[why] = reasons.get(why, 0) + 1
                 if ok:
+                    parts = [x.strip() for x in job["location"].split(",") if x.strip()]
+                    job["location"] = ", ".join(x for i, x in enumerate(parts) if i == 0 or x.lower() != parts[i - 1].lower())
                     job["description"] = job["description"][:400]
                     kept[job["id"]] = job
                     n_keep += 1
