@@ -27,7 +27,6 @@ WORKDAY_COMPANIES = [
     ("Thermo Fisher / PPD",      "thermofisher.wd5.myworkdayjobs.com",   "thermofisher",      "ThermoFisherCareers"),
     ("Baxter",                   "baxter.wd1.myworkdayjobs.com",         "baxter",            "baxter"),
     ("Medtronic",                "medtronic.wd1.myworkdayjobs.com",      "medtronic",         "MedtronicCareers"),
-    ("Viatris",                  "viatris.wd5.myworkdayjobs.com",        "viatris",           "Viatris"),
 ]
 
 # Companies on Greenhouse (public job board API). (name, board token, api host)

@@ -67,12 +67,12 @@ def fetch_workday(name, host, tenant, site, prefilter=None, max_pages=40):
     else:
         applied, search = {}, "India"
 
-    postings, offset = [], 0
+    postings, offset, total = [], 0, 0
     while offset // 20 < max_pages:
         page = _request(base + "/jobs", {"appliedFacets": applied, "limit": 20, "offset": offset, "searchText": search})
         items = page.get("jobPostings", []) or []
         postings.extend(items)
-        total = page.get("total") or 0
+        total = page.get("total") or total  # Workday only sends the total on the first page
         offset += 20
         if not items or offset >= total:
             break
