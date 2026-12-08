@@ -113,7 +113,8 @@ def main():
     cutoff = (now - timedelta(days=config.MAX_AGE_DAYS)).strftime("%Y-%m-%d")
     for jid, old in previous.items():
         if jid not in kept and old.get("company") in failed_sources and old.get("last_seen", "") >= cutoff:
-            kept[jid] = old
+            if filters.evaluate(old, config.LOCATION_MUST_CONTAIN)[0]:  # re-check with today's filters
+                kept[jid] = old
 
     # Carry first_seen forward, stamp last_seen, dedupe across sources.
     by_key = {}
