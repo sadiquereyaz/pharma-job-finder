@@ -1,123 +1,112 @@
 {
- "updated": "2026-12-08T19:04+00:00",
+ "updated": "2026-12-09T04:51+00:00",
  "sources": [
   {
    "source": "Novartis",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 429 from novartis.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;    "
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from pfizer.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+   "ok": true,
+   "fetched": 20,
+   "kept": 1
   },
   {
    "source": "AstraZeneca",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 429 from astrazeneca.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0; "
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 429 from gsk.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;         "
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "HTTP 429 from sanofi.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "IQVIA",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from iqvia.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Abbott",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from abbott.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from bristolmyerssquibb.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             marg"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "MSD",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from msd.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;         "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Johnson & Johnson",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from jj.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;          "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Amgen",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from amgen.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Takeda",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from takeda.wd3.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Eli Lilly",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from lilly.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;       "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Thermo Fisher / PPD",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from thermofisher.wd5.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Baxter",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from baxter.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;      "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Medtronic",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "HTTP 429 from medtronic.wd1.myworkdayjobs.com (server=cloudflare, retry-after=None): <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;   "
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 93,
+   "fetched": 94,
    "kept": 6
   },
   {
@@ -157,7 +146,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
+   "last_seen": "2026-12-09"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165226390",
@@ -176,7 +165,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
+   "last_seen": "2026-12-09"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165677549",
@@ -194,7 +183,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
+   "last_seen": "2026-12-09"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165963107",
@@ -212,7 +201,24 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
+   "last_seen": "2026-12-09"
+  },
+  {
+   "id": "wd:pfizer:/job/India---Chennai/Internship_4968945",
+   "title": "Internship",
+   "company": "Pfizer",
+   "location": "India - Chennai",
+   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Chennai/Internship_4968945",
+   "posted": "2026-12-04",
+   "description": "Role Summary\n The internship role is intended to support the Smart Document System (SDS) project, which focuses on migrating paper-based logbooks and forms into a controlled digital platform. The intern will assist in creating, formatting, testing, and validating digital logbooks/forms in SDS to support paperless lab operations, improved documentation control, enhanced compliance, and faster recor",
+   "source": "Company site",
+   "score": 33,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -281,7 +287,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
+   "last_seen": "2026-12-09"
   },
   {
    "id": "wd:abbott:/job/India---Gurgaon/Safety-Specialist_31157354",
@@ -317,7 +323,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
+   "last_seen": "2026-12-09"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
