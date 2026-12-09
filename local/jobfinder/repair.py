@@ -97,14 +97,15 @@ def _describe(el):
     return " ".join(bits)
 
 
-def _ask(page, els, tried, aiS):
+def _ask(page, els, tried, aiS, context=""):
     text = page.inner_text("body")[:1500].replace("\n", " ")
     prompt = (
         "You are helping find the list of job openings on a company careers website.\n"
         "Goal: reach a page that lists individual job openings (job titles), ideally for India.\n"
         "Rules: never sign in, never create an account, never fill in personal details, never try to solve a CAPTCHA. "
         "You may only type short search words (like 'India' or 'regulatory') into search boxes.\n\n"
-        f"PAGE TITLE: {page.title()}\nURL: {page.url}\nTEXT (start): {text}\n\n"
+        + (context + "\n\n" if context else "")
+        + f"PAGE TITLE: {page.title()}\nURL: {page.url}\nTEXT (start): {text}\n\n"
         "ELEMENTS:\n" + "\n".join(_describe(e) for e in els) + "\n\n"
         + ("STEPS ALREADY TRIED:\n" + "\n".join(tried) + "\n\n" if tried else "")
         + "Choose ONE next step. Reply with JSON only:\n"
@@ -115,7 +116,7 @@ def _ask(page, els, tried, aiS):
     return ai.ask_json(prompt, aiS, local_only=True)
 
 
-def repair_site(ctx, site, aiS, log):
+def repair_site(ctx, site, aiS, log, max_steps=MAX_STEPS, context=""):
     """Returns (outcome, steps, notes). outcome: fixed / blocked / login / robots / gave_up / error."""
     page = ctx.new_page()
     payloads = readers.watch_json(page)
@@ -123,7 +124,7 @@ def repair_site(ctx, site, aiS, log):
     try:
         page.goto(site["url"], wait_until="domcontentloaded", timeout=60000)
         readers.settle(page, 1500)
-        for n in range(MAX_STEPS):
+        for n in range(max_steps):
             prob = readers.page_problem(page)
             if prob:
                 return prob, steps, notes + [f"Stopped: page shows a {'bot check' if prob == 'blocked' else 'sign-in'}"]
@@ -133,7 +134,7 @@ def repair_site(ctx, site, aiS, log):
             if found:
                 return "fixed", steps, notes + [f"Job list reached ({len(found)} jobs via {method}) at {page.url}"]
             els = readers.page_elements(page)
-            choice = _ask(page, els, notes, aiS)
+            choice = _ask(page, els, notes, aiS, context)
             if not isinstance(choice, dict) or "action" not in choice:
                 return "error", steps, notes + ["The local AI gave no usable answer"]
             act = str(choice.get("action")).lower()
@@ -160,7 +161,7 @@ def repair_site(ctx, site, aiS, log):
                 notes.append(desc + f" -> now at {page.url}")
             except Exception as e:
                 notes.append(desc + f" -> failed ({str(e).splitlines()[0][:80]})")
-        return "gave_up", steps, notes + [f"No job list after {MAX_STEPS} steps"]
+        return "gave_up", steps, notes + [f"No job list after {max_steps} steps"]
     except Exception as e:
         return "error", steps, notes + [f"Error: {str(e).splitlines()[0][:150]}"]
     finally:

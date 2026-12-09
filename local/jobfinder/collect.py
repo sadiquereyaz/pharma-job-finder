@@ -36,6 +36,18 @@ def norm_key(job):
     return f"{c}|{t}"
 
 
+def make_wanted(must):
+    def wanted(job):  # cheap title check before downloading a full description
+        t = job["title"]
+        if not filters.location_ok(job.get("location", ""), must) or filters.is_sales(t) or filters.is_too_senior_title(t):
+            return False
+        if filters.OFF_FIELD_RE.search(t):
+            return False
+        hits, _ = filters.categorise(t)
+        return bool(hits) or bool(filters.FRESHER_RE.search(t))
+    return wanted
+
+
 def run(daily=False):
     for stream in (sys.stdout, sys.stderr):  # Windows consoles can't print every character
         if stream is not None and hasattr(stream, "reconfigure"):
@@ -87,14 +99,7 @@ def _run(S, log, daily):
     log(f"AI: Gemini {'on' if aiS.get('gemini_api_key') else 'off (no key)'} (reads difficult sites), "
         f"Ollama {aiS.get('ollama_model')} {'ready' if ai.ollama_available(aiS) else 'not available'} (fit check)")
 
-    def wanted(job):  # cheap title check before downloading a full description
-        t = job["title"]
-        if not filters.location_ok(job.get("location", ""), must) or filters.is_sales(t) or filters.is_too_senior_title(t):
-            return False
-        if filters.OFF_FIELD_RE.search(t):
-            return False
-        hits, _ = filters.categorise(t)
-        return bool(hits) or bool(filters.FRESHER_RE.search(t))
+    wanted = make_wanted(must)
 
     kept, status, failed = {}, [], set()
     from jobfinder import repair

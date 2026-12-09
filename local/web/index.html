@@ -30,6 +30,11 @@
   @media (max-width:860px){.layout{grid-template-columns:1fr} aside{position:static}
     #cats{flex-direction:row;flex-wrap:wrap} #cats .chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--card)}}
   .edit input{width:100%;margin:2px 0}
+  .sidebox{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px}
+  .sidebox .btn{width:100%;margin-top:8px;padding:7px 10px;font-size:13px}
+  .retrybtn{background:var(--acc2);color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .retrybtn:disabled{opacity:.5;cursor:default}
+  .why{color:var(--ink);margin-top:4px;padding:6px 8px;border-left:3px solid var(--new);background:var(--bg);border-radius:4px;font-size:12px}
   .linkbtn{background:none;border:0;color:var(--acc);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
   .linkbtn.del{color:var(--new)}
   .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -86,6 +91,12 @@
       <summary>Role types</summary>
       <div id="cats"></div>
     </details>
+    <div class="sidebox">
+      <b>Job Finder updates</b>
+      <div class="sub" id="sideVer">Version …</div>
+      <button class="btn" id="fetchBtn">Fetch latest code</button>
+      <div class="sub" id="fetchMsg" style="margin-top:6px"></div>
+    </div>
   </aside>
   <section>
   <div class="controls">
@@ -284,7 +295,8 @@ function buildCompanies(){
   const st = Object.fromEntries((data.sources||[]).map(s => [s.source.toLowerCase(), s]));
   const rows = S().companies.map((c,i)=>[c,i]).filter(([c]) => !f || c.name.toLowerCase().includes(f))
     .sort((a,b) => (!!b[0].url - !!a[0].url) || a[0].name.localeCompare(b[0].name));
-  $("#comps").innerHTML = "<tr><th>Company</th><th>Status</th><th>Links</th></tr>" + rows.map(([c,i]) => {
+  const R = data.retries || {}, anyRetry = Object.values(R).some(r => r.state === "working");
+  $("#comps").innerHTML = "<tr><th></th><th>Company</th><th>Status</th><th>Links</th></tr>" + rows.map(([c,i]) => {
     const s = st[c.name.toLowerCase()];
     const q = enc(c.name.replace(/ (Limited|Private Limited|Industries|Laboratories|Pharmaceuticals?)$/i,""));
     const rl = (data.repair_log||{})[c.name], last = rl && rl[0], rec = (data.recipes||{})[c.name];
@@ -301,8 +313,15 @@ function buildCompanies(){
         : last && last.outcome !== "fixed" ? '<span class="bad">Needs a look</span><div class="sub">The local AI couldn\'t find the job list.</div>'
         : '<span class="bad">Needs a look</span><div class="sub">Opened, but no job list was found.</div>';
     } else status = `<span class="bad">${esc(PROB[s.problem] || "Needs a look")}</span><div class="sub">${esc(s.error)}</div>`;
+    const r = R[c.name], fresh = r && (r.state === "working" || !data.updated || r.at > data.updated);
+    const failed = c.url && ((s && !s.ok) || (fresh && r.state === "failed") || (!s && last && last.outcome !== "fixed" && !rec));
+    if (fresh && r.state === "working") status = `<span class="bad">Retrying with the local AI…</span><div class="sub">${esc(r.step||"")}</div>`;
+    else if (fresh && r.state === "fixed") status = `<span class="ok">Retry ${esc(r.result||"worked")}</span>`;
+    if (fresh && r.state === "failed" && r.summary) status += `<div class="why"><b>Why it failed (AI summary):</b> ${esc(r.summary)}</div>`;
+    const retryCell = r && r.state === "working" && fresh ? '<button class="retrybtn" disabled>Retrying…</button>'
+      : failed ? `<button class="retrybtn" data-retry="${esc(c.name)}" ${anyRetry || data.running ? "disabled" : ""} title="Try this site again now, with the local AI guiding each step">↻ Retry</button>` : "";
     if (last) status += `<details style="margin:4px 0 0;padding:4px 8px;border:0"><summary style="font-weight:400;font-size:12px">Repair notes (${esc(last.date)}: ${esc(last.outcome)})</summary><div class="sub">${(last.notes||[]).map(esc).join("<br>")}</div></details>`;
-    return `<tr><td>${esc(c.name)}</td><td>${status}</td><td>
+    return `<tr><td>${retryCell}</td><td>${esc(c.name)}</td><td>${status}</td><td>
       ${c.url?`<a target="_blank" rel="noopener" href="${esc(c.url)}">Careers</a> · `:""}
       <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${q}&location=India&f_E=1%2C2">LinkedIn</a> ·
       <a target="_blank" rel="noopener" href="https://www.naukri.com/${q.toLowerCase().replace(/%20/g,"-")}-jobs?experience=0">Naukri</a> ·
@@ -316,9 +335,16 @@ $("#addForm").onsubmit = async e => { e.preventDefault();
 let editing = null;
 $("#comps").addEventListener("click", async e => {
   const t = e.target;
+  if (t.dataset.retry) {
+    t.disabled = true; t.textContent = "Starting…";
+    const r = await api("/api/retry", {name: t.dataset.retry});
+    if (!r.ok) { alertRow(t, r.error); return; }
+    data.retries = {...(data.retries||{}), [t.dataset.retry]: {state:"working", step:"Starting…", at:new Date().toISOString()}};
+    buildCompanies(); return;
+  }
   if (t.dataset.edit != null) {
     editing = +t.dataset.edit; const c = S().companies[editing], tr = t.closest("tr");
-    tr.innerHTML = `<td colspan="3" class="edit">
+    tr.innerHTML = `<td colspan="4" class="edit">
       <input id="eName" value="${esc(c.name)}" placeholder="Company name">
       <input id="eUrl" value="${esc(c.url||"")}" placeholder="Careers page link (leave empty for search links only)">
       <div class="row"><button class="btn" data-act="save">Save</button><button class="btn light" data-act="cancel">Cancel</button>
@@ -335,6 +361,7 @@ $("#comps").addEventListener("click", async e => {
   buildCompanies();
 });
 $("#cFilter").oninput = buildCompanies;
+function alertRow(btn, msg){ const td = btn.closest("tr").children[2]; td.insertAdjacentHTML("beforeend", `<div class="sub bad">${esc(msg)}</div>`); btn.textContent = "↻ Retry"; btn.disabled = false; }
 
 // ---------------------------------------------------------------- settings + run
 function fillSettings(){
@@ -364,20 +391,40 @@ async function poll(){
   wasRepairing = st.repairing;
   if (wasRunning && !st.running) load();
   wasRunning = st.running;
+  const rs = JSON.stringify(st.retries || {});
+  if (data && rs !== lastRetries) {
+    const wasWorking = Object.values(JSON.parse(lastRetries || "{}")).some(r => r.state === "working");
+    const nowWorking = Object.values(st.retries || {}).some(r => r.state === "working");
+    lastRetries = rs;
+    if (wasWorking && !nowWorking) load();  // finished: new jobs and statuses
+    else if (editing == null) { data.retries = st.retries; buildCompanies(); }
+  }
 }
+let lastRetries = null;
 $("#runBtn").onclick = async () => { await api("/api/run", {}); $("#logBox").open = true; setTimeout(poll, 800); };
 setInterval(poll, 4000);
 
 // ---- Updates from GitHub (her settings, jobs and saved paths are kept) ----
 async function checkUpdate(fresh){
   let v; try { v = await api("/api/version" + (fresh ? "?fresh=1" : "")); } catch(e){ return; }
+  $("#sideVer").textContent = `Version ${v.local}` + (v.available ? ` · ${v.remote} available` : "");
   $("#verInfo").textContent = `Version ${v.local}` + (v.remote === null ? " (couldn't check for updates: offline?)" : v.available ? `. Version ${v.remote} is available.` : ". Up to date.");
   if (v.available) { $("#updBar").style.display = ""; $("#updMsg").innerHTML = `<b>A new version of Job Finder is ready</b> (${v.remote}). Your settings, jobs and saved paths are kept.`; $("#updBtn").style.display = ""; }
   else if (fresh) $("#updBar").style.display = "none";
   return v;
 }
 $("#chkUpd").onclick = () => checkUpdate(true);
+$("#fetchBtn").onclick = async () => {
+  $("#fetchBtn").disabled = true; $("#fetchMsg").textContent = "Checking GitHub…";
+  const v = await checkUpdate(true);
+  $("#fetchBtn").disabled = false;
+  if (!v || v.remote === null) { $("#fetchMsg").textContent = "Couldn't reach GitHub. Check the internet and try again."; return; }
+  if (!v.available) { $("#fetchMsg").textContent = `You already have the latest code (version ${v.local}).`; return; }
+  $("#fetchMsg").textContent = "Updating; see the bar at the top.";
+  $("#updBtn").click();
+};
 $("#updBtn").onclick = async () => {
+  $("#updBar").style.display = "";
   const before = (await api("/api/version")).local;
   const r = await api("/api/update", {});
   if (!r.ok) { $("#updMsg").textContent = r.error; return; }

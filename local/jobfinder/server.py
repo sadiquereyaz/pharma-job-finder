@@ -52,13 +52,15 @@ class Handler(BaseHTTPRequestHandler):
             from jobfinder import repair
             return self._send(200, {**jobs, "settings": settings_mod.load(), "running": running(),
                                     "recipes": repair.load_recipes(), "repair_log": repair._read(repair.REPAIR_LOG, {}),
-                                    "repair_queue": repair._read(repair.QUEUE, []), "repairing": repair.running()})
+                                    "repair_queue": repair._read(repair.QUEUE, []), "repairing": repair.running(),
+                                    "retries": _retries()})
         if path == "/api/status":
             log = settings_mod.LOG.read_text(encoding="utf-8")[-6000:] if settings_mod.LOG.exists() else ""
             S = settings_mod.load()
             from jobfinder import repair
             return self._send(200, {"running": running(), "log": log, "repairing": repair.running(),
-                                    "ollama": ai.ollama_available(S["ai"]), "gemini": bool(S["ai"].get("gemini_api_key"))})
+                                    "ollama": ai.ollama_available(S["ai"]), "gemini": bool(S["ai"].get("gemini_api_key")),
+                                    "retries": _retries()})
         if path == "/api/version":
             from jobfinder import updater
             return self._send(200, {**updater.check(use_cache="fresh" not in self.path), "update": _update})
@@ -84,6 +86,20 @@ class Handler(BaseHTTPRequestHandler):
                 _run_proc = subprocess.Popen([sys.executable, "-m", "jobfinder.collect"], cwd=str(settings_mod.ROOT),
                                              creationflags=0x08000000 if sys.platform == "win32" else 0)  # no console window
             return self._send(200, {"ok": True})
+        if self.path == "/api/retry":
+            from jobfinder import repair, retry
+            name = str(body.get("name", ""))
+            if not any(c["name"] == name for c in settings_mod.load()["companies"]):
+                return self._send(200, {"ok": False, "error": "Unknown company."})
+            if running():
+                return self._send(200, {"ok": False, "error": "A search is running. Retry after it finishes."})
+            if any(retry.busy(n) for n in retry.read_status()):
+                return self._send(200, {"ok": False, "error": "Another retry is running. One at a time, please."})
+            repair.stop_if_running()  # her retry comes first; the nightly repair picks up again after the next search
+            retry.set_status(name, state="working", step="Starting…", summary="", result="")
+            subprocess.Popen([sys.executable, "-m", "jobfinder.retry", name], cwd=str(settings_mod.ROOT),
+                             creationflags=0x08000000 if sys.platform == "win32" else 0)
+            return self._send(200, {"ok": True})
         if self.path == "/api/update":
             from jobfinder import repair
             if running():
@@ -95,6 +111,15 @@ class Handler(BaseHTTPRequestHandler):
             threading.Thread(target=_do_update, args=(self.server,), daemon=True).start()
             return self._send(200, {"ok": True})
         return self._send(404, {"error": "not found"})
+
+
+def _retries():
+    from jobfinder import retry
+    st = retry.read_status()
+    for n, v in st.items():  # a retry whose process died shows as failed, not "working" forever
+        if v.get("state") == "working" and not retry.busy(n):
+            v.update(state="failed", summary=v.get("summary") or "The retry stopped unexpectedly. Try again.")
+    return st
 
 
 def _do_update(srv):
