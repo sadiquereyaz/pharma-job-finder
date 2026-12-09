@@ -84,11 +84,20 @@ def main():
     tasks.append(("Jooble (job board API)", "API", lambda: sources.fetch_jooble(config.SEARCH_KEYWORDS)))
 
     kept, status, failed_sources = {}, [], set()
+    blocked_in_a_row = 0
     for name, kind, fn in tasks:
+        if kind == "Workday" and blocked_in_a_row >= 3:
+            # Workday's firewall is refusing this server today; don't keep knocking.
+            status.append({"source": name, "kind": kind, "ok": False, "error": "skipped today: Workday is blocking GitHub's servers"})
+            failed_sources.add(name)
+            print(f"[skip] {name:28s} Workday blocking today")
+            continue
         t0 = time.time()
         time.sleep(2)  # space out sites so no one gets a burst
         try:
             raw = fn()
+            if kind == "Workday":
+                blocked_in_a_row = 0
             n_keep = 0
             reasons = {}
             for job in raw:
@@ -105,6 +114,9 @@ def main():
         except Exception as e:
             msg = str(e)
             skipped = msg.startswith("skipped")
+            if kind == "Workday" and "429" in msg and "cloudflare" in msg:
+                msg = "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+                blocked_in_a_row += 1
             status.append({"source": name, "kind": kind, "ok": False, "skipped": skipped, "error": msg[:200]})
             failed_sources.add(name)
             print(f"[{'skip' if skipped else 'FAIL'}] {name:28s} {msg[:200]}")

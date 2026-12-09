@@ -59,7 +59,7 @@ def _find_india_facet(facets):
     return None
 
 
-def fetch_workday(name, host, tenant, site, prefilter=None, max_pages=40):
+def fetch_workday(name, host, tenant, site, prefilter=None, max_pages=10):
     base = f"https://{host}/wday/cxs/{tenant}/{site}"
     first = _request(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
     facet = _find_india_facet(first.get("facets"))
@@ -92,7 +92,7 @@ def fetch_workday(name, host, tenant, site, prefilter=None, max_pages=40):
             "description": "",
             "source": "Company site",
         }
-        if (prefilter and not prefilter(job)) or details >= 150:
+        if (prefilter and not prefilter(job)) or details >= 60:
             jobs.append(job)  # rejected cheaply on title; caller drops it
             continue
         try:  # pull the description only for jobs that survive the title check

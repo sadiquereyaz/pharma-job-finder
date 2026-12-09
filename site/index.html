@@ -203,7 +203,7 @@ function buildLinks(){
 
 function buildSources(){
   $("#src").innerHTML = "<tr><th>Source</th><th>Status</th><th>Found</th><th>Kept</th></tr>" +
-    data.sources.map(s => `<tr><td>${esc(s.source)}</td><td class="${s.ok?"":"bad"}">${s.ok?"OK":(s.skipped?"Not set up":"Failed")}</td><td>${s.fetched??"–"}</td><td>${s.kept??"–"}</td></tr>`).join("");
+    data.sources.map(s => `<tr><td>${esc(s.source)}</td><td class="${s.ok?"":"bad"}" title="${esc(s.error||"")}">${s.ok?"OK":s.skipped?"Not set up":/block/i.test(s.error||"")?"Blocked today (jobs from earlier days kept)":"Failed"}</td><td>${s.fetched??"–"}</td><td>${s.kept??"–"}</td></tr>`).join("");
 }
 
 // Companies that hire for these roles. careers = official careers page where known.

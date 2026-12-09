@@ -2,7 +2,8 @@ name: Update job list
 
 on:
   schedule:
-    - cron: "30 1 * * *"   # 7:00 AM IST every day
+    - cron: "17 1 * * *"   # ~6:47 AM IST (GitHub may start scheduled runs late)
+    - cron: "43 7 * * *"   # ~1:13 PM IST second daily try
   workflow_dispatch:        # "Run workflow" button for a manual refresh
   push:
     branches: [main]
