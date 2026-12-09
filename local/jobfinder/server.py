@@ -60,6 +60,7 @@ class Handler(BaseHTTPRequestHandler):
             from jobfinder import repair
             return self._send(200, {"running": running(), "log": log, "repairing": repair.running(),
                                     "ollama": ai.ollama_available(S["ai"]), "gemini": bool(S["ai"].get("gemini_api_key")),
+                                    "stopping": (settings_mod.DATA / "stop.flag").exists(),
                                     "retries": _retries()})
         if path == "/api/version":
             from jobfinder import updater
@@ -100,6 +101,8 @@ class Handler(BaseHTTPRequestHandler):
             subprocess.Popen([sys.executable, "-m", "jobfinder.retry", name], cwd=str(settings_mod.ROOT),
                              creationflags=0x08000000 if sys.platform == "win32" else 0)
             return self._send(200, {"ok": True})
+        if self.path == "/api/stop":
+            return self._send(200, stop_everything())
         if self.path == "/api/update":
             from jobfinder import repair
             if running():
@@ -111,6 +114,45 @@ class Handler(BaseHTTPRequestHandler):
             threading.Thread(target=_do_update, args=(self.server,), daemon=True).start()
             return self._send(200, {"ok": True})
         return self._send(404, {"error": "not found"})
+
+
+def stop_everything():
+    """Stop button: a search stops after the current site and saves what it found; a retry or the
+    background repair is ended right away (repair results are saved after each site)."""
+    from jobfinder import collect, repair, retry
+    stopping = False
+    if running():
+        stopping = True
+        collect.STOP.write_text(str(time.time()))
+        threading.Thread(target=_force_stop_later, daemon=True).start()
+    if repair.running():
+        repair.stop_if_running()
+        stopping = True
+    for name, r in retry.read_status().items():
+        if r.get("state") == "working":
+            if r.get("pid"):
+                repair.kill_pid(int(r["pid"]))
+            retry.set_status(name, state="stopped", step="", summary="")
+            stopping = True
+    return {"ok": True, "stopping": stopping}
+
+
+def _force_stop_later():
+    """If the search hasn't wrapped up within 2 minutes (a site that hangs), end it."""
+    from jobfinder import collect, repair
+    lock = settings_mod.DATA / "running.lock"
+    for _ in range(120):
+        if not lock.exists():
+            return
+        time.sleep(1)
+    try:
+        repair.kill_pid(int(lock.read_text().split()[1]))
+    except Exception:
+        pass
+    if _run_proc is not None and _run_proc.poll() is None:
+        _run_proc.kill()
+    lock.unlink(missing_ok=True)
+    collect.STOP.unlink(missing_ok=True)
 
 
 def _retries():

@@ -74,14 +74,22 @@ def stop_if_running():
     if not running():
         return
     try:
-        pid = int(LOCK.read_text().split()[0])
+        kill_pid(int(LOCK.read_text().split()[0]))
+    except Exception:
+        pass
+    LOCK.unlink(missing_ok=True)
+
+
+def kill_pid(pid):
+    """End a Job Finder process and the browser it started."""
+    try:
         if sys.platform == "win32":
-            subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True)
+            subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True,
+                           creationflags=0x08000000)
         else:
             os.kill(pid, signal.SIGTERM)
     except Exception:
         pass
-    LOCK.unlink(missing_ok=True)
 
 
 def _describe(el):

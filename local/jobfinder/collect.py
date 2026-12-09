@@ -16,6 +16,19 @@ from datetime import datetime, timedelta
 from jobfinder import ai, filters, readers, settings as settings_mod
 
 LOCK = settings_mod.DATA / "running.lock"
+STOP = settings_mod.DATA / "stop.flag"  # the page's Stop button creates this
+
+
+class Stopped(BaseException):
+    """Raised inside a site read when she presses Stop (BaseException so readers' error handling lets it through)."""
+
+
+_armed = [False]  # only interrupt while a site is being read
+_stopped = [False]
+
+
+def stop_requested():
+    return STOP.exists()
 
 
 def classify(e):
@@ -61,21 +74,30 @@ def run(daily=False):
         print(line, flush=True)
         logf.write(line + "\n")
         logf.flush()
+        if _armed[0] and STOP.exists():
+            _armed[0] = False
+            raise Stopped()
 
     if LOCK.exists() and time.time() - LOCK.stat().st_mtime < 3 * 3600:
         log("Another search is already running.")
         return 0
     from jobfinder import repair
     repair.stop_if_running()  # a new search takes priority over fixing sites
-    LOCK.write_text(str(time.time()))
+    STOP.unlink(missing_ok=True)
+    _stopped[0] = False
+    LOCK.write_text(f"{time.time()} {os.getpid()}")
     try:
         result = _run(S, log, daily)
     except Exception:
         log("Search stopped with an error:\n" + traceback.format_exc())
         result = 0
     finally:
+        _armed[0] = False
         LOCK.unlink(missing_ok=True)
+        STOP.unlink(missing_ok=True)
         logf.close()
+    if _stopped[0]:
+        return result  # she stopped it: don't start fixing sites in the background either
     repair.start_in_background()  # fix failed sites now that the search is done
     return result
 
@@ -83,10 +105,12 @@ def run(daily=False):
 def _run(S, log, daily):
     now = datetime.now()
     today = now.strftime("%Y-%m-%d")
-    previous = {}
+    previous, previous_sources = {}, []
     if settings_mod.JOBS.exists():
         try:
-            previous = {j["id"]: j for j in json.loads(settings_mod.JOBS.read_text(encoding="utf-8"))["jobs"]}
+            _prev_data = json.loads(settings_mod.JOBS.read_text(encoding="utf-8"))
+            previous = {j["id"]: j for j in _prev_data["jobs"]}
+            previous_sources = _prev_data.get("sources", [])
         except Exception:
             pass
 
@@ -125,7 +149,11 @@ def _run(S, log, daily):
         ctx = browser.new_context(locale="en-IN", timezone_id="Asia/Kolkata", viewport={"width": 1366, "height": 900})
         companies = [c for c in S["companies"] if c.get("url") and c.get("enabled", True)]
         log(f"Checking {len(companies)} careers sites…")
+        checked = set()
         for c in companies:
+            if stop_requested():
+                _stopped[0] = True
+                break
             name, url = c["name"], c["url"].strip()
             kind = readers.detect(url)
             t0 = time.time()
@@ -139,12 +167,20 @@ def _run(S, log, daily):
             recipe = recipes.get(name) if kind == "Website" else None
             try:
                 fn = readers.READERS[kind]
+                _armed[0] = True
                 raw = fn(ctx, name, url, wanted, log, aiS, recipe) if kind == "Website" else fn(ctx, name, url, wanted, log)
+                _armed[0] = False
                 take(name, kind, raw, t0)
+                checked.add(name)
                 if recipe:
                     recipe.update({"last_ok": today, "fails": 0})
                     status[-1]["fixed"] = recipe.get("saved")
+            except Stopped:
+                _stopped[0] = True
+                break
             except Exception as e:
+                _armed[0] = False
+                checked.add(name)
                 msg = str(e).splitlines()[0][:200]
                 prob = classify(e)
                 status.append({"source": name, "kind": kind, "ok": False, "url": url, "problem": prob, "error": msg})
@@ -156,13 +192,19 @@ def _run(S, log, daily):
                     repair_queue.append({"name": name, "url": url, "problem": prob})
             time.sleep(random.uniform(4, 8))  # slow and polite
         browser.close()
+    if _stopped[0]:
+        # Sites not reached keep their earlier status and jobs.
+        rest = {c["name"] for c in companies} - checked
+        failed |= rest
+        status.extend(p for p in previous_sources if p.get("source") in rest)
+        log(f"Stopped by you after {len(checked)} of {len(companies)} sites. Saving the jobs found so far…")
     repair.save_recipes(recipes)
     repair.save_queue(repair_queue)
     if repair_queue:
         log(f"{len(repair_queue)} site(s) opened but showed no jobs; they'll be looked at after this search.")
 
     allkw = kw.get("include", [])
-    for label, key_ok, fn in (
+    for label, key_ok, fn in () if _stopped[0] else (
         ("Adzuna (job boards)", S.get("adzuna_app_id") and S.get("adzuna_app_key"), lambda: readers.read_adzuna(S["adzuna_app_id"], S["adzuna_app_key"], allkw)),
         ("Jooble (job boards)", S.get("jooble_key"), lambda: readers.read_jooble(S["jooble_key"], allkw)),
     ):
@@ -213,13 +255,13 @@ def _run(S, log, daily):
     log(f"Found {len(jobs)} jobs, {new_today} new today. Page updated.")
 
     # AI fit check for jobs not scored yet: best matches first, a limited number per run, at most ~15 minutes, on this laptop only (Ollama).
-    if aiS.get("fit_check") and ai.ollama_available(aiS):
+    if aiS.get("fit_check") and ai.ollama_available(aiS) and not _stopped[0]:
         todo = [j for j in jobs if "ai_fit" not in j][: int(aiS.get("fit_check_max_per_run", 25))]
         if todo:
             log(f"AI fit check for {len(todo)} jobs...")
             t_end, done = time.time() + 900, 0
             for j in todo:
-                if not ai.ollama_available(aiS) or time.time() > t_end:
+                if not ai.ollama_available(aiS) or time.time() > t_end or stop_requested():
                     break
                 try:
                     res = ai.fit_check(j, aiS)
@@ -228,6 +270,9 @@ def _run(S, log, daily):
                 if res:
                     j["ai_fit"], j["ai_reason"] = res
                     done += 1
+            if stop_requested():
+                _stopped[0] = True
+                log("AI fit check stopped by you.")
             log(f"AI fit check done: {done} of {len(todo)} scored." + ("" if done == len(todo) else " The rest will be tried next time."))
             save()
 

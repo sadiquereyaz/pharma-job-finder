@@ -128,7 +128,7 @@ def retry(name):
 
     ai.reset()
     ai.set_logger(lambda m: None)
-    set_status(name, state="working", step="Opening the careers page…", summary="")
+    set_status(name, state="working", step="Opening the careers page…", summary="", pid=os.getpid())
     problem, msg, raw = "no_jobs", "", None
     recipes = repair.load_recipes()
     if not readers.robots_allows(url):
