@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T04:51+00:00",
+ "updated": "2026-12-09T22:45+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 20,
-   "kept": 1
+   "ok": false,
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "AstraZeneca",
@@ -26,15 +26,13 @@
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "IQVIA",
@@ -106,8 +104,8 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 94,
-   "kept": 6
+   "fetched": 89,
+   "kept": 5
   },
   {
    "source": "Adzuna (job board API)",
@@ -149,25 +147,6 @@
    "last_seen": "2026-12-09"
   },
   {
-   "id": "sr:Drreddyslaboratorieslimited:744000165226390",
-   "title": "Quality Control Associate - Bioassay",
-   "company": "Dr. Reddy's Laboratories",
-   "location": "Hyderabad, India",
-   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165226390",
-   "posted": "2026-12-04",
-   "description": "Job Summary\n We are seeking an individual to test samples and release results within Turnaround Time (TAT) for commercial and stability batches, adhering to GMP (Good Manufacturing Practices). This role involves calibrating and maintaining assigned equipment within departmental and organizational guidelines, processes, and procedures. The primary objective is to ensure accuracy in results provided",
-   "source": "Company site",
-   "score": 44,
-   "categories": [
-    "Quality / compliance",
-    "Regulatory affairs",
-    "Business analytics / consulting"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-09"
-  },
-  {
    "id": "sr:Drreddyslaboratorieslimited:744000165677549",
    "title": "Quality Control Associate",
    "company": "Dr. Reddy's Laboratories",
@@ -186,35 +165,19 @@
    "last_seen": "2026-12-09"
   },
   {
-   "id": "sr:Drreddyslaboratorieslimited:744000165963107",
-   "title": "Team Member - Quality Control",
+   "id": "sr:Drreddyslaboratorieslimited:744000166130228",
+   "title": "TCM / TPM Associate- Consumer Health",
    "company": "Dr. Reddy's Laboratories",
-   "location": "Pydibimavaram, India",
-   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000165963107",
-   "posted": "2026-12-08",
-   "description": "Job Summary \n\nWe are seeking an associate for the Quality team responsible for conducting sampling and analysis of packaging and raw material samples. The role involves ensuring accuracy in documentation, adherence to safety procedures, reporting discrepancies, and maintaining lab safety.\n\n\n\n Roles & Responsibilities \n\n• You will be responsible for conducting sampling and analysis of packaging and",
+   "location": "Begumpet, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000166130228",
+   "posted": "2026-12-09",
+   "description": "Job Description\n 1. Trade Claims Processing\n Receive, review, and validate customer trade claims.\n Verify claims against approved schemes, contracts, promotions, rebates, and trade agreements.\n Ensure complete supporting documentation is available before processing.\n Process credit notes, deductions, rebates, and settlements within defined SLAs.\n 2. Claims Validation & Controls\n Validate customer ",
    "source": "Company site",
    "score": 34,
    "categories": [
+    "Business analytics / consulting",
     "Quality / compliance",
-    "Regulatory affairs"
-   ],
-   "experience": "2+ yrs",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-09"
-  },
-  {
-   "id": "wd:pfizer:/job/India---Chennai/Internship_4968945",
-   "title": "Internship",
-   "company": "Pfizer",
-   "location": "India - Chennai",
-   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Chennai/Internship_4968945",
-   "posted": "2026-12-04",
-   "description": "Role Summary\n The internship role is intended to support the Smart Document System (SDS) project, which focuses on migrating paper-based logbooks and forms into a controlled digital platform. The intern will assist in creating, formatting, testing, and validating digital logbooks/forms in SDS to support paperless lab operations, improved documentation control, enhanced compliance, and faster recor",
-   "source": "Company site",
-   "score": 33,
-   "categories": [
-    "Quality / compliance"
+    "Management trainee / MBA programme"
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
