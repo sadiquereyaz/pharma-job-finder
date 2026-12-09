@@ -1,0 +1,2 @@
+<html><body><h1>Careers</h1><div id="l">Loading…</div>
+<script>fetch('/jobs-api.json').then(r=>r.json()).then(d=>{document.getElementById('l').innerHTML=d.data.results.map(j=>`<div>${j.jobTitle}</div>`).join('')})</script></body></html>

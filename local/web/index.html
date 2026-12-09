@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#626b7a;--line:#e3e6eb;--acc:#0f6e6e;--acc2:#e6f2f2;--new:#c2410c;--good:#15803d}
+  @media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--mute:#9aa3b0;--line:#2c323b;--acc:#4fb3b3;--acc2:#1f3434;--new:#fb923c;--good:#4ade80}}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:20px 16px 8px;max-width:980px;margin:auto;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--mute);font-size:13px}
+  main{max-width:980px;margin:auto;padding:0 16px 40px}
+  .controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+  @media (max-width:700px){.controls{position:static}}
+  input,select,textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+  input[type=search]{width:100%}
+  .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  main{max-width:1180px}
+  .layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+  aside{position:sticky;top:10px}
+  aside details{margin:10px 0 0}
+  #cats{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+  #cats .chip{border:0;border-radius:8px;text-align:left;white-space:normal;background:transparent;padding:6px 10px;display:flex;justify-content:space-between;gap:8px}
+  #cats .chip:hover{background:var(--acc2)}
+  #cats .chip.on{background:var(--acc);color:#fff}
+  #cats .n{opacity:.7}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside{position:static}
+    #cats{flex-direction:row;flex-wrap:wrap} #cats .chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--card)}}
+  .edit input{width:100%;margin:2px 0}
+  .linkbtn{background:none;border:0;color:var(--acc);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
+  .linkbtn.del{color:var(--new)}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .chip.on,.btn{background:var(--acc);border-color:var(--acc);color:#fff}
+  .btn{border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn.light{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .count{color:var(--mute);font-size:13px;margin:12px 0 6px}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+  .job.applied{opacity:.55}
+  .job a.t{font-weight:600;color:var(--ink);text-decoration:none;font-size:16px}
+  .job a.t:hover{color:var(--acc);text-decoration:underline}
+  .meta{color:var(--mute);font-size:13px;margin-top:2px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .tag{background:var(--acc2);color:var(--acc);border-radius:5px;padding:1px 7px;font-size:12px}
+  .tag.new{background:transparent;color:var(--new);border:1px solid var(--new)}
+  .tag.ai{background:transparent;color:var(--good);border:1px solid var(--good)}
+  .why{font-size:13px;margin-top:5px;color:var(--good)}
+  .snip{color:var(--mute);font-size:13px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .acts{margin-top:8px;display:flex;gap:8px}
+  .acts button{font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .acts button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .score{float:right;font-size:12px;color:var(--mute)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+  summary{cursor:pointer;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+  td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+  a{color:var(--acc)}
+  .bad{color:var(--new)} .ok{color:var(--good)}
+  .empty{text-align:center;color:var(--mute);padding:40px 0}
+  pre#log{white-space:pre-wrap;font-size:12px;max-height:260px;overflow:auto;background:var(--bg);padding:8px;border-radius:6px}
+  label.f{display:block;margin-top:10px;font-size:13px;font-weight:600}
+  label.f input,label.f textarea,label.f select{display:block;width:100%;margin-top:4px;font-weight:400}
+</style>
+</head>
+<body>
+<header style="max-width:1180px">
+  <div>
+    <h1>Job Finder</h1>
+    <div class="sub">Fresher pharma jobs from company careers sites. No field sales or MR roles. <span id="upd"></span></div>
+  </div>
+  <div style="text-align:right">
+    <button class="btn" id="runBtn">Search now</button>
+    <div class="sub" id="runState" style="margin-top:4px"></div>
+  </div>
+</header>
+<div id="updBar" style="display:none;max-width:1180px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--acc)">
+  <span id="updMsg"></span> <button class="btn" id="updBtn" style="margin-left:8px;padding:6px 12px">Update now</button>
+</div>
+<main>
+ <div class="layout">
+  <aside>
+    <details id="catBox" open>
+      <summary>Role types</summary>
+      <div id="cats"></div>
+    </details>
+  </aside>
+  <section>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search title, company, city…">
+    <div class="row">
+      <button class="chip" id="fNew">New (3 days)</button>
+      <button class="chip" id="fFresh">Fresher-friendly only</button>
+      <button class="chip" id="fMine">My keywords</button>
+      <button class="chip" id="fSaved">Saved ★</button>
+      <button class="chip" id="fHide">Hide applied</button>
+      <select id="sort"><option value="score">Best match</option><option value="ai">AI fit</option><option value="new">Newest first</option><option value="company">Company A–Z</option></select>
+    </div>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+  </section>
+ </div>
+
+  <details id="kwBox">
+    <summary>My keywords</summary>
+    <div class="sub" style="margin-top:8px"><b>Look for</b>: extra role words the search should accept, also used for the job-board links and the "My keywords" filter. <b>Hide</b>: jobs with these words in the title are left out. Click a keyword to edit it, or × to remove it. Changes apply on the next search.</div>
+    <form id="kwForm" class="row">
+      <input id="kwText" placeholder="e.g. formulation, medical coding" required style="flex:1;min-width:180px">
+      <select id="kwType"><option value="include">Look for</option><option value="exclude">Hide</option></select>
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <div style="margin-top:10px"><b style="font-size:13px">Look for</b><div class="row" id="kwInc"></div></div>
+    <div style="margin-top:10px"><b style="font-size:13px">Hide</b><div class="row" id="kwExc"></div></div>
+  </details>
+
+  <details id="compBox">
+    <summary>Companies and careers sites</summary>
+    <div class="sub" style="margin-top:8px">Companies with a careers link are checked every day. Without a link, they still get one-click LinkedIn and Naukri searches. Tip: if a careers site has a search page, filter it to India first and paste that link.</div>
+    <form id="addForm" class="row">
+      <input id="cName" placeholder="Company name" required style="flex:1;min-width:150px">
+      <input id="cUrl" type="url" placeholder="Careers page link (optional)" style="flex:2;min-width:220px">
+      <button class="btn" type="submit">Add company</button>
+    </form>
+    <input id="cFilter" type="search" placeholder="Find a company…" style="margin-top:10px">
+    <table id="comps"></table>
+  </details>
+
+  <details>
+    <summary>Quick searches on job boards</summary>
+    <div class="row" id="links" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+  </details>
+
+  <details id="setBox">
+    <summary>Settings (AI, job-board keys)</summary>
+    <div class="sub" style="margin-top:8px">AI is optional. Gemini (then Ollama) reads careers pages the normal readers can't. The fit score for each job uses only Ollama on this laptop, so job details and "About me" stay here. <span id="aiState"></span></div>
+    <label class="f">Gemini API key (free from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>)
+      <input id="sGem" type="password" placeholder="Paste key here" autocomplete="off"></label>
+    <label class="f">Ollama model for the fit score (recommended qwen3:4b; install Ollama from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com</a>)
+      <input id="sOll" placeholder="qwen3:4b"></label>
+    <label class="f" style="font-weight:400"><input id="sFit" type="checkbox" style="display:inline;width:auto"> Give each new job an AI fit score</label>
+    <label class="f">About me (used for the AI fit score)
+      <textarea id="sProf" rows="4"></textarea></label>
+    <label class="f">Adzuna App ID and Key (optional, free at <a href="https://developer.adzuna.com" target="_blank" rel="noopener">developer.adzuna.com</a>)
+      <span class="row" style="margin-top:4px"><input id="sAzId" placeholder="App ID" style="flex:1"><input id="sAzKey" type="password" placeholder="App Key" style="flex:2"></span></label>
+    <label class="f">Jooble key (optional, free at <a href="https://jooble.org/api/about" target="_blank" rel="noopener">jooble.org/api/about</a>)
+      <input id="sJb" type="password"></label>
+    <label class="f" style="font-weight:400"><input id="sShow" type="checkbox" style="display:inline;width:auto"> Show the browser window while searching</label>
+    <label class="f" style="font-weight:400"><input id="sOpen" type="checkbox" style="display:inline;width:auto"> Open this page after the daily search when there are new jobs</label>
+    <label class="f" style="font-weight:400"><input id="sAuto" type="checkbox" style="display:inline;width:auto"> Install Job Finder updates automatically before the daily search</label>
+    <div class="row" style="margin-top:12px"><button class="btn" id="saveSet">Save settings</button><span class="sub" id="setMsg"></span></div>
+    <div class="row" style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px">
+      <span class="sub" id="verInfo">Version …</span>
+      <button class="chip" id="chkUpd">Check for updates</button></div>
+  </details>
+
+  <details id="logBox">
+    <summary>Last search: details</summary>
+    <pre id="log"></pre>
+  </details>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc = encodeURIComponent;
+const store = {get:k=>JSON.parse(localStorage.getItem(k)||"{}"), set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+let applied = store.get("applied"), saved = store.get("saved");
+let data = {jobs:[], sources:[], settings:{keywords:{include:[],exclude:[]}, companies:[], ai:{}}}, cat = null;
+const flags = {fNew:false, fFresh:false, fMine:false, fSaved:false, fHide:false};
+const daysAgo = d => d ? Math.floor((Date.now() - new Date(d)) / 864e5) : 999;
+const S = () => data.settings;
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  return r.json();
+}
+async function saveSettings(part){ await api("/api/settings", part); Object.assign(data.settings, part); }
+
+// ---------------------------------------------------------------- jobs
+function render(){
+  const q = $("#q").value.trim().toLowerCase(), kw = S().keywords;
+  let jobs = data.jobs.filter(j => {
+    if (cat && !(j.categories||[]).includes(cat)) return false;
+    if (flags.fNew && daysAgo(j.first_seen) > 3) return false;
+    if (flags.fFresh && j.experience !== "Fresher friendly") return false;
+    if (flags.fMine && !kw.include.some(k => (j.title+" "+(j.description||"")).toLowerCase().includes(k))) return false;
+    if (flags.fSaved && !saved[j.id]) return false;
+    if (flags.fHide && applied[j.id]) return false;
+    if (q && !(j.title+" "+j.company+" "+j.location+" "+(j.categories||[]).join(" ")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const s = $("#sort").value;
+  jobs.sort(s==="new" ? (a,b)=>b.first_seen.localeCompare(a.first_seen)||b.score-a.score
+          : s==="company" ? (a,b)=>a.company.localeCompare(b.company)
+          : s==="ai" ? (a,b)=>(b.ai_fit??-1)-(a.ai_fit??-1)||b.score-a.score
+          : (a,b)=>b.score-a.score);
+  $("#count").textContent = `${jobs.length} of ${data.jobs.length} jobs`;
+  $("#list").innerHTML = jobs.length ? jobs.map(j => `
+    <div class="job ${applied[j.id]?"applied":""}">
+      <span class="score" title="Keyword match with her profile">${j.score}% match</span>
+      <a class="t" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+      <div class="meta">${esc(j.company)}${j.location?" · "+esc(j.location):""} · ${esc(j.source)}</div>
+      <div class="tags">
+        ${daysAgo(j.first_seen)<=3?'<span class="tag new">New</span>':""}
+        ${j.ai_fit!=null?`<span class="tag ai">AI fit ${j.ai_fit}%</span>`:""}
+        <span class="tag">${esc(j.experience)}</span>
+        ${(j.categories||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join("")}
+      </div>
+      ${j.ai_reason?`<div class="why">${esc(j.ai_reason)}</div>`:""}
+      ${j.description?`<div class="snip">${esc(j.description)}</div>`:""}
+      <div class="acts">
+        <button data-k="saved" data-id="${esc(j.id)}" class="${saved[j.id]?"on":""}">${saved[j.id]?"★ Saved":"☆ Save"}</button>
+        <button data-k="applied" data-id="${esc(j.id)}" class="${applied[j.id]?"on":""}">${applied[j.id]?"✓ Applied "+applied[j.id]:"Mark applied"}</button>
+      </div>
+    </div>`).join("") : `<div class="empty">${data.updated ? "No jobs match these filters." : "No search yet. Press <b>Search now</b> (takes 10–20 minutes)."}</div>`;
+}
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  const k = b.dataset.k, id = b.dataset.id, m = k==="saved"?saved:applied;
+  if (m[id]) delete m[id]; else m[id] = new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  store.set(k, m); render();
+});
+Object.keys(flags).forEach(id => $("#"+id).onclick = () => { flags[id]=!flags[id]; $("#"+id).classList.toggle("on", flags[id]); render(); });
+$("#q").oninput = render; $("#sort").onchange = render;
+// Sidebar on wide screens; on phones/narrow windows the role list folds into a "Role types" dropdown.
+const fitCats = () => { $("#catBox").open = window.innerWidth > 860; };
+fitCats(); window.addEventListener("resize", fitCats);
+
+function buildCats(){
+  const counts = {};
+  data.jobs.forEach(j => (j.categories||[]).forEach(c => counts[c]=(counts[c]||0)+1));
+  $("#cats").innerHTML = `<button class="chip ${cat?"":"on"}" data-c=""><span>All roles</span><span class="n">${data.jobs.length}</span></button>` +
+    Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}"><span>${esc(c)}</span><span class="n">${n}</span></button>`).join("");
+  $("#cats").onclick = e => { const b=e.target.closest(".chip"); if(!b) return; cat=b.dataset.c||null;
+    if (window.innerWidth <= 860) $("#catBox").open = false;
+    $("#cats").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x===b)); render(); };
+}
+
+// ---------------------------------------------------------------- keywords
+function buildKw(){
+  const kw = S().keywords;
+  const chip = (k,t) => `<span class="chip"><span data-ekw="${esc(k)}" data-t="${t}" title="Click to edit">${esc(k)}</span> <a href="#" data-kw="${esc(k)}" data-t="${t}" title="Remove" style="text-decoration:none;color:var(--mute)">×</a></span>`;
+  $("#kwInc").innerHTML = kw.include.map(k=>chip(k,"include")).join("") || '<span class="sub">None</span>';
+  $("#kwExc").innerHTML = kw.exclude.map(k=>chip(k,"exclude")).join("") || '<span class="sub">None</span>';
+}
+$("#kwForm").onsubmit = async e => { e.preventDefault();
+  const kw = S().keywords, t = $("#kwType").value;
+  $("#kwText").value.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(k => { if (!kw[t].includes(k)) kw[t].push(k); });
+  $("#kwText").value = ""; await saveSettings({keywords:kw}); buildKw(); buildLinks(); render(); };
+$("#kwBox").addEventListener("click", e => {
+  const sp = e.target.closest("span[data-ekw]"); if (!sp || sp.querySelector("input")) return;
+  const old = sp.dataset.ekw, t = sp.dataset.t;
+  sp.innerHTML = `<input value="${esc(old)}" style="padding:2px 6px;font-size:13px;width:${Math.max(10, old.length+2)}ch">`;
+  const inp = sp.querySelector("input"); inp.focus(); inp.select();
+  let fired = false;
+  const done = async ok => { if (fired) return; fired = true; const v = inp.value.trim().toLowerCase(); const kw = S().keywords;
+    if (ok && v && v !== old) { kw[t] = kw[t].map(k => k === old ? v : k).filter((k,i,a) => a.indexOf(k) === i); await saveSettings({keywords:kw}); buildLinks(); render(); }
+    buildKw(); };
+  inp.onkeydown = ev => { if (ev.key === "Enter") done(true); if (ev.key === "Escape") done(false); };
+  inp.onblur = () => done(true);
+});
+$("#kwBox").addEventListener("click", async e => { const a = e.target.closest("a[data-kw]"); if (!a) return; e.preventDefault();
+  const kw = S().keywords; kw[a.dataset.t] = kw[a.dataset.t].filter(k => k !== a.dataset.kw);
+  await saveSettings({keywords:kw}); buildKw(); buildLinks(); render(); });
+
+function buildLinks(){
+  const slug = r => r.replace(/\s+/g,"-");
+  $("#links").innerHTML = S().keywords.include.map(r => `
+    <div><b>${esc(r)}</b><br>
+      <a target="_blank" rel="noopener" href="https://www.naukri.com/${enc(slug(r))}-jobs?experience=0">Naukri</a> ·
+      <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${enc(r)}&location=India&f_E=1%2C2&f_TPR=r604800">LinkedIn</a> ·
+      <a target="_blank" rel="noopener" href="https://in.indeed.com/jobs?q=${enc(r+" fresher")}&fromage=7">Indeed</a> ·
+      <a target="_blank" rel="noopener" href="https://www.foundit.in/srp/results?query=${enc(r)}&experienceRanges=0~1">Foundit</a>
+    </div>`).join("");
+}
+
+// ---------------------------------------------------------------- companies
+function buildCompanies(){
+  const f = ($("#cFilter").value||"").toLowerCase();
+  const st = Object.fromEntries((data.sources||[]).map(s => [s.source.toLowerCase(), s]));
+  const rows = S().companies.map((c,i)=>[c,i]).filter(([c]) => !f || c.name.toLowerCase().includes(f))
+    .sort((a,b) => (!!b[0].url - !!a[0].url) || a[0].name.localeCompare(b[0].name));
+  $("#comps").innerHTML = "<tr><th>Company</th><th>Status</th><th>Links</th></tr>" + rows.map(([c,i]) => {
+    const s = st[c.name.toLowerCase()];
+    const q = enc(c.name.replace(/ (Limited|Private Limited|Industries|Laboratories|Pharmaceuticals?)$/i,""));
+    const rl = (data.repair_log||{})[c.name], last = rl && rl[0], rec = (data.recipes||{})[c.name];
+    const queued = (data.repair_queue||[]).some(q => q.name === c.name);
+    const PROB = {robots:"Blocked: the site asks tools not to visit (robots.txt)", blocked:"Blocked: the site shows a bot check",
+      login:"Needs sign-in to see jobs", down:"Site didn't load (down or very slow)", error:"Something went wrong"};
+    let status;
+    if (!c.url) status = `<span class="sub">${c.note ? esc(c.note) : "Search links only (no official careers page found)"}</span>`;
+    else if (!s) status = rec ? '<span class="ok">Fixed: saved path will be used on the next search</span>' : '<span class="sub">Checked on next search</span>';
+    else if (s.ok) status = `<span class="ok">${s.fixed ? "Fixed (saved path) · " : "OK: "}${s.kept} matching of ${s.fetched}</span>`;
+    else if (["no_jobs","recipe_broke"].includes(s.problem)) {
+      status = rec ? '<span class="ok">Fixed: saved path will be used on the next search</span>'
+        : queued ? `<span class="bad">${data.repairing ? "Fixing now…" : "Will be looked at after the next search"}</span>`
+        : last && last.outcome !== "fixed" ? '<span class="bad">Needs a look</span><div class="sub">The local AI couldn\'t find the job list.</div>'
+        : '<span class="bad">Needs a look</span><div class="sub">Opened, but no job list was found.</div>';
+    } else status = `<span class="bad">${esc(PROB[s.problem] || "Needs a look")}</span><div class="sub">${esc(s.error)}</div>`;
+    if (last) status += `<details style="margin:4px 0 0;padding:4px 8px;border:0"><summary style="font-weight:400;font-size:12px">Repair notes (${esc(last.date)}: ${esc(last.outcome)})</summary><div class="sub">${(last.notes||[]).map(esc).join("<br>")}</div></details>`;
+    return `<tr><td>${esc(c.name)}</td><td>${status}</td><td>
+      ${c.url?`<a target="_blank" rel="noopener" href="${esc(c.url)}">Careers</a> · `:""}
+      <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${q}&location=India&f_E=1%2C2">LinkedIn</a> ·
+      <a target="_blank" rel="noopener" href="https://www.naukri.com/${q.toLowerCase().replace(/%20/g,"-")}-jobs?experience=0">Naukri</a> ·
+      <button class="linkbtn" data-edit="${i}">Edit</button></td></tr>`;
+  }).join("");
+}
+$("#addForm").onsubmit = async e => { e.preventDefault();
+  const name = $("#cName").value.trim(), url = $("#cUrl").value.trim(); if (!name) return;
+  const list = S().companies.filter(c => c.name.toLowerCase() !== name.toLowerCase()); list.push({name, url});
+  await saveSettings({companies:list}); $("#cName").value = $("#cUrl").value = ""; buildCompanies(); };
+let editing = null;
+$("#comps").addEventListener("click", async e => {
+  const t = e.target;
+  if (t.dataset.edit != null) {
+    editing = +t.dataset.edit; const c = S().companies[editing], tr = t.closest("tr");
+    tr.innerHTML = `<td colspan="3" class="edit">
+      <input id="eName" value="${esc(c.name)}" placeholder="Company name">
+      <input id="eUrl" value="${esc(c.url||"")}" placeholder="Careers page link (leave empty for search links only)">
+      <div class="row"><button class="btn" data-act="save">Save</button><button class="btn light" data-act="cancel">Cancel</button>
+      <span style="flex:1"></span><button class="linkbtn del" data-act="delete">Delete company</button></div></td>`;
+    tr.querySelector("#eName").focus(); return;
+  }
+  const act = t.dataset.act; if (!act || editing == null) return;
+  const list = S().companies.slice();
+  if (act === "save") { const name = $("#eName").value.trim(), url = $("#eUrl").value.trim(); if (!name) return;
+    list[editing] = {...list[editing], name, url, _cleared: !url && !!list[editing].url ? true : list[editing]._cleared}; }
+  if (act === "delete") list.splice(editing, 1);
+  editing = null;
+  if (act !== "cancel") await saveSettings({companies:list});
+  buildCompanies();
+});
+$("#cFilter").oninput = buildCompanies;
+
+// ---------------------------------------------------------------- settings + run
+function fillSettings(){
+  const a = S().ai || {};
+  $("#sGem").value = a.gemini_api_key || ""; $("#sOll").value = a.ollama_model || ""; $("#sFit").checked = !!a.fit_check;
+  $("#sProf").value = a.profile || ""; $("#sAzId").value = S().adzuna_app_id || ""; $("#sAzKey").value = S().adzuna_app_key || "";
+  $("#sJb").value = S().jooble_key || ""; $("#sShow").checked = !!S().show_browser; $("#sOpen").checked = !!S().open_page_after_daily_run; $("#sAuto").checked = S().auto_update !== false;
+}
+$("#saveSet").onclick = async () => {
+  await saveSettings({ai:{...S().ai, gemini_api_key:$("#sGem").value.trim(), ollama_model:$("#sOll").value.trim()||"qwen3:4b",
+      fit_check:$("#sFit").checked, profile:$("#sProf").value.trim()},
+    adzuna_app_id:$("#sAzId").value.trim(), adzuna_app_key:$("#sAzKey").value.trim(), jooble_key:$("#sJb").value.trim(),
+    show_browser:$("#sShow").checked, open_page_after_daily_run:$("#sOpen").checked, auto_update:$("#sAuto").checked});
+  $("#setMsg").textContent = "Saved."; setTimeout(()=>$("#setMsg").textContent="", 2500); poll();
+};
+let wasRunning = false, wasRepairing = false;
+async function poll(){
+  const st = await api("/api/status");
+  $("#log").textContent = st.log || "No search yet.";
+  $("#aiState").innerHTML = `Now: Gemini <b>${st.gemini?"on":"off"}</b>, Ollama <b>${st.ollama?"ready":"not found"}</b>.`;
+  $("#runBtn").disabled = st.running;
+  $("#runBtn").textContent = st.running ? "Searching…" : "Search now";
+  const last = (st.log||"").trim().split("\n").pop() || "";
+  $("#runState").textContent = st.running ? last.replace(/^\d\d:\d\d:\d\d /,"").slice(0,70) : "";
+  if (!st.running && st.repairing) $("#runState").textContent = "Fixing sites that failed, in the background…";
+  if (wasRepairing && !st.repairing) load();
+  wasRepairing = st.repairing;
+  if (wasRunning && !st.running) load();
+  wasRunning = st.running;
+}
+$("#runBtn").onclick = async () => { await api("/api/run", {}); $("#logBox").open = true; setTimeout(poll, 800); };
+setInterval(poll, 4000);
+
+// ---- Updates from GitHub (her settings, jobs and saved paths are kept) ----
+async function checkUpdate(fresh){
+  let v; try { v = await api("/api/version" + (fresh ? "?fresh=1" : "")); } catch(e){ return; }
+  $("#verInfo").textContent = `Version ${v.local}` + (v.remote === null ? " (couldn't check for updates: offline?)" : v.available ? `. Version ${v.remote} is available.` : ". Up to date.");
+  if (v.available) { $("#updBar").style.display = ""; $("#updMsg").innerHTML = `<b>A new version of Job Finder is ready</b> (${v.remote}). Your settings, jobs and saved paths are kept.`; $("#updBtn").style.display = ""; }
+  else if (fresh) $("#updBar").style.display = "none";
+  return v;
+}
+$("#chkUpd").onclick = () => checkUpdate(true);
+$("#updBtn").onclick = async () => {
+  const before = (await api("/api/version")).local;
+  const r = await api("/api/update", {});
+  if (!r.ok) { $("#updMsg").textContent = r.error; return; }
+  $("#updBtn").style.display = "none"; $("#updMsg").textContent = "Updating… please keep this page open (about a minute).";
+  const t = setInterval(async () => {
+    let v; try { v = await api("/api/version"); } catch(e){ $("#updMsg").textContent = "Restarting Job Finder…"; return; }
+    const u = v.update || {};
+    if (u.state === "working" || u.state === "restarting") { $("#updMsg").textContent = (u.log||[]).slice(-1)[0] || "Updating…"; return; }
+    clearInterval(t);
+    if (u.state === "failed" || u.state === "done") { $("#updMsg").textContent = (u.log||[]).slice(-1)[0] || "Done."; $("#updBtn").style.display = "none"; return; }
+    // a fresh server answered: the update finished
+    $("#updMsg").textContent = v.local !== before ? `Updated to version ${v.local}. Reloading…` : "Reloading…";
+    setTimeout(() => location.reload(), 1200);
+  }, 2000);
+};
+
+async function load(){
+  data = await api("/api/data");
+  $("#upd").textContent = data.updated ? "Last search: " + new Date(data.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}) + "." : "";
+  buildCats(); buildKw(); buildLinks(); buildCompanies(); fillSettings(); render(); poll();
+}
+load();
+checkUpdate(false);
+</script>
+</body>
+</html>

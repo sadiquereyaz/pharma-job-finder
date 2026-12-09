@@ -34,3 +34,10 @@ python -m unittest discover -s tests
 python -m finder.collect        # writes site/jobs.json
 python -m http.server -d site   # open http://localhost:8000
 ```
+
+## Laptop version (`local/`)
+
+`local/` holds the Windows laptop version of Job Finder (real browser, works on sites that block GitHub's servers, optional AI).
+It is installed once from a zip; after that it updates itself from this folder: the **Update now** button on its page,
+`4 - Update Job Finder.bat`, or automatically before each daily search. Updates replace only app files and keep `data\`
+(settings, jobs, saved repair paths) and `.venv\`. To publish an update, change files in `local/` and raise the number in `local/VERSION`.

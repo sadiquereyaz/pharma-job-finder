@@ -1,0 +1,4 @@
+# Keep Windows line endings in the laptop app scripts
+local/**/*.bat -text
+local/*.bat -text
+local/**/*.ps1 -text
