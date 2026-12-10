@@ -57,3 +57,30 @@ class CustomKeywords(unittest.TestCase):
         ok, _ = filters.evaluate(job("Formulation Scientist Trainee", "pharmaceutical"), IN)
         self.assertTrue(ok)
         self.assertFalse(filters.evaluate(job("Quality Control Associate", "pharmaceutical fresher"), IN)[0])
+
+
+class CommercePack(unittest.TestCase):
+    def setUp(self):
+        filters.use_pack("commerce", 3, ["bengaluru"])
+        filters.set_custom_keywords([], [])
+
+    def tearDown(self):
+        filters.use_pack("pharma")
+
+    def check(self, title, location="Bengaluru", desc=""):
+        return filters.evaluate({"title": title, "location": location, "description": desc}, [])[0]
+
+    def test_wanted_roles(self):
+        for t in ("Banking Operations Associate", "Accounts Payable Analyst", "Fund Accounting Associate",
+                  "Senior Process Associate - Reconciliation", "Mortgage Operations Associate", "Cash Applications Specialist"):
+            self.assertTrue(self.check(t), t)
+
+    def test_unwanted_roles(self):
+        for t in ("Telecaller", "Relationship Manager", "Insurance Advisor", "Software Engineer", "Vice President - Operations",
+                  "Collection Executive"):
+            self.assertFalse(self.check(t), t)
+
+    def test_years_and_abroad(self):
+        self.assertTrue(self.check("KYC Analyst", desc="2-3 years experience"))
+        self.assertFalse(self.check("KYC Analyst", desc="minimum 5 years experience"))
+        self.assertFalse(self.check("KYC Analyst", location="Gold Coast, AU"))

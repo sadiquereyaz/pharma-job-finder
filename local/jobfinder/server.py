@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {**jobs, "settings": settings_mod.load(), "running": running(),
                                     "recipes": repair.load_recipes(), "repair_log": repair._read(repair.REPAIR_LOG, {}),
                                     "repair_queue": repair._read(repair.QUEUE, []), "repairing": repair.running(),
-                                    "retries": _retries()})
+                                    "retries": _retries(), "pack": _pack_info()})
         if path == "/api/status":
             log = settings_mod.LOG.read_text(encoding="utf-8")[-6000:] if settings_mod.LOG.exists() else ""
             S = settings_mod.load()
@@ -85,7 +85,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/run":
             if not running():
                 _run_proc = subprocess.Popen([sys.executable, "-m", "jobfinder.collect"], cwd=str(settings_mod.ROOT),
-                                             creationflags=0x08000000 if sys.platform == "win32" else 0)  # no console window
+                                             start_new_session=sys.platform != "win32", creationflags=0x08000000 if sys.platform == "win32" else 0)  # no console window
             return self._send(200, {"ok": True})
         if self.path == "/api/retry":
             from jobfinder import repair, retry
@@ -99,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             repair.stop_if_running()  # her retry comes first; the nightly repair picks up again after the next search
             retry.set_status(name, state="working", step="Starting…", summary="", result="")
             subprocess.Popen([sys.executable, "-m", "jobfinder.retry", name], cwd=str(settings_mod.ROOT),
-                             creationflags=0x08000000 if sys.platform == "win32" else 0)
+                             start_new_session=sys.platform != "win32", creationflags=0x08000000 if sys.platform == "win32" else 0)
             return self._send(200, {"ok": True})
         if self.path == "/api/stop":
             return self._send(200, stop_everything())
@@ -155,6 +155,13 @@ def _force_stop_later():
     collect.STOP.unlink(missing_ok=True)
 
 
+def _pack_info():
+    from jobfinder import packs
+    S = settings_mod.load()
+    p = packs.get(S.get("pack", "pharma"))
+    return {"name": p.NAME, "tagline": p.TAGLINE, "max_years": S.get("max_years", p.MAX_YEARS)}
+
+
 def _retries():
     from jobfinder import retry
     st = retry.read_status()
@@ -178,7 +185,7 @@ def _do_update(srv):
     # Start the new version of this page server, then step aside so it can take the port.
     _update["state"] = "restarting"
     flags = 0x00000008 | 0x00000200 if sys.platform == "win32" else 0  # DETACHED_PROCESS | NEW_PROCESS_GROUP
-    subprocess.Popen([sys.executable, "-m", "jobfinder.server", "--wait-port"], cwd=str(settings_mod.ROOT), creationflags=flags)
+    subprocess.Popen([sys.executable, "-m", "jobfinder.server", "--wait-port"], cwd=str(settings_mod.ROOT), start_new_session=sys.platform != "win32", creationflags=flags)
     time.sleep(1.5)  # let the page see "restarting"
     srv.shutdown()
     srv.server_close()

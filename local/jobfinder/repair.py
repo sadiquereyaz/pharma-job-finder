@@ -61,13 +61,13 @@ def running():
 
 def start_in_background():
     S = settings_mod.load()
-    if not _read(QUEUE, []) or running() or not ai.ollama_available(S["ai"]):
+    if not _read(QUEUE, []) or running() or not ai.thinker_available(S["ai"]):
         return
     exe = sys.executable
     if sys.platform == "win32" and exe.lower().endswith("python.exe"):
         exe = exe[:-10] + "pythonw.exe"  # no console window
     flags = 0x00000008 | 0x00000200 if sys.platform == "win32" else 0
-    subprocess.Popen([exe, "-m", "jobfinder.repair"], cwd=str(settings_mod.ROOT), creationflags=flags)
+    subprocess.Popen([exe, "-m", "jobfinder.repair"], cwd=str(settings_mod.ROOT), start_new_session=sys.platform != "win32", creationflags=flags)
 
 
 def stop_if_running():
@@ -121,7 +121,7 @@ def _ask(page, els, tried, aiS, context=""):
         '"text": "<search words or option, if any>", "reason": "<short>"}\n'
         'Use "done" if this page already lists job openings. Use "give_up" if it needs signing in or there is no way forward.'
     )
-    return ai.ask_json(prompt, aiS, local_only=True)
+    return ai.ask_json(prompt, aiS, local_only=ai.local_only(aiS))
 
 
 def repair_site(ctx, site, aiS, log, max_steps=MAX_STEPS, context=""):
@@ -194,8 +194,8 @@ def main():
     recipes, history = load_recipes(), _read(REPAIR_LOG, {})
     today, t_end = datetime.now().strftime("%Y-%m-%d"), time.time() + TIME_CAP
     try:
-        if not ai.ollama_available(aiS):
-            log("Ollama isn't running; repair skipped.")
+        if not ai.thinker_available(aiS):
+            log("No AI available (Ollama isn't running); repair skipped.")
             return
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:

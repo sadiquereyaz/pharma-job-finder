@@ -74,7 +74,7 @@
 <header style="max-width:1180px">
   <div>
     <h1>Job Finder</h1>
-    <div class="sub">Fresher pharma jobs from company careers sites. No field sales or MR roles. <span id="upd"></span></div>
+    <div class="sub"><span id="tagline"></span> <span id="upd"></span></div>
   </div>
   <div style="text-align:right">
     <button class="btn light" id="stopBtn" style="display:none;margin-right:6px" title="Stops after the current site and keeps the jobs found so far">■ Stop</button><button class="btn" id="runBtn">Search now</button>
@@ -280,12 +280,13 @@ $("#kwBox").addEventListener("click", async e => { const a = e.target.closest("a
 
 function buildLinks(){
   const slug = r => r.replace(/\s+/g,"-");
+  const my = (data.pack && data.pack.max_years) || 2, fresh = my <= 2;
   $("#links").innerHTML = S().keywords.include.map(r => `
     <div><b>${esc(r)}</b><br>
-      <a target="_blank" rel="noopener" href="https://www.naukri.com/${enc(slug(r))}-jobs?experience=0">Naukri</a> ·
-      <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${enc(r)}&location=India&f_E=1%2C2&f_TPR=r604800">LinkedIn</a> ·
-      <a target="_blank" rel="noopener" href="https://in.indeed.com/jobs?q=${enc(r+" fresher")}&fromage=7">Indeed</a> ·
-      <a target="_blank" rel="noopener" href="https://www.foundit.in/srp/results?query=${enc(r)}&experienceRanges=0~1">Foundit</a>
+      <a target="_blank" rel="noopener" href="https://www.naukri.com/${enc(slug(r))}-jobs?experience=${fresh ? 0 : 2}">Naukri</a> ·
+      <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${enc(r)}&location=India&f_E=${fresh ? "1%2C2" : "2%2C3"}&f_TPR=r604800">LinkedIn</a> ·
+      <a target="_blank" rel="noopener" href="https://in.indeed.com/jobs?q=${enc(fresh ? r+" fresher" : r)}&fromage=7">Indeed</a> ·
+      <a target="_blank" rel="noopener" href="https://www.foundit.in/srp/results?query=${enc(r)}&experienceRanges=0~${my}">Foundit</a>
     </div>`).join("");
 }
 
@@ -310,17 +311,18 @@ function buildCompanies(){
     else if (["no_jobs","recipe_broke"].includes(s.problem)) {
       status = rec ? '<span class="ok">Fixed: saved path will be used on the next search</span>'
         : queued ? `<span class="bad">${data.repairing ? "Fixing now…" : "Will be looked at after the next search"}</span>`
-        : last && last.outcome !== "fixed" ? '<span class="bad">Needs a look</span><div class="sub">The local AI couldn\'t find the job list.</div>'
+        : last && last.outcome !== "fixed" ? '<span class="bad">Needs a look</span><div class="sub">The AI couldn\'t find the job list.</div>'
         : '<span class="bad">Needs a look</span><div class="sub">Opened, but no job list was found.</div>';
     } else status = `<span class="bad">${esc(PROB[s.problem] || "Needs a look")}</span><div class="sub">${esc(s.error)}</div>`;
+    if (c.url && c.note) status += `<div class="sub">${esc(c.note)}</div>`;
     const r = R[c.name], fresh = r && (r.state === "working" || !data.updated || r.at > data.updated);
     const failed = c.url && ((s && !s.ok) || (fresh && r.state === "failed") || (!s && last && last.outcome !== "fixed" && !rec));
-    if (fresh && r.state === "working") status = `<span class="bad">Retrying with the local AI…</span><div class="sub">${esc(r.step||"")}</div>`;
+    if (fresh && r.state === "working") status = `<span class="bad">Retrying with AI help…</span><div class="sub">${esc(r.step||"")}</div>`;
     else if (fresh && r.state === "stopped") status += '<div class="sub">Retry stopped.</div>';
     else if (fresh && r.state === "fixed") status = `<span class="ok">Retry ${esc(r.result||"worked")}</span>`;
     if (fresh && r.state === "failed" && r.summary) status += `<div class="why"><b>Why it failed (AI summary):</b> ${esc(r.summary)}</div>`;
     const retryCell = r && r.state === "working" && fresh ? '<button class="retrybtn" disabled>Retrying…</button>'
-      : failed ? `<button class="retrybtn" data-retry="${esc(c.name)}" ${anyRetry || data.running ? "disabled" : ""} title="Try this site again now, with the local AI guiding each step">↻ Retry</button>` : "";
+      : failed ? `<button class="retrybtn" data-retry="${esc(c.name)}" ${anyRetry || data.running ? "disabled" : ""} title="Try this site again now, with the AI guiding each step">↻ Retry</button>` : "";
     if (last) status += `<details style="margin:4px 0 0;padding:4px 8px;border:0"><summary style="font-weight:400;font-size:12px">Repair notes (${esc(last.date)}: ${esc(last.outcome)})</summary><div class="sub">${(last.notes||[]).map(esc).join("<br>")}</div></details>`;
     return `<tr><td>${retryCell}</td><td>${esc(c.name)}</td><td>${status}</td><td>
       ${c.url?`<a target="_blank" rel="noopener" href="${esc(c.url)}">Careers</a> · `:""}
@@ -453,6 +455,7 @@ $("#updBtn").onclick = async () => {
 
 async function load(){
   data = await api("/api/data");
+  if (data.pack) $("#tagline").textContent = data.pack.tagline;
   $("#upd").textContent = data.updated ? "Last search: " + new Date(data.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}) + "." : "";
   buildCats(); buildKw(); buildLinks(); buildCompanies(); fillSettings(); render(); poll();
 }

@@ -165,6 +165,17 @@ def available(ai):
     return not gave_up(ai)
 
 
+def local_only(ai):
+    """Fit scores, repairs and failure summaries use only the model on this computer, unless the
+    person chose to let Gemini help (e.g. a Mac too old for Ollama)."""
+    return ai.get("local_ai_only", True)
+
+
+def thinker_available(ai):
+    """Can the AI for fit scores / repairs / summaries be used right now?"""
+    return ollama_available(ai) if local_only(ai) else available(ai)
+
+
 def extract_jobs(page_text, links, page_url, ai):
     """Ask the AI to list job openings found on a careers page."""
     link_lines = "\n".join(f"- {t} -> {u}" for t, u in links[:150])
@@ -183,14 +194,14 @@ def extract_jobs(page_text, links, page_url, ai):
 
 def fit_check(job, ai):
     prompt = (
-        "You help a fresh graduate find suitable jobs.\n"
+        "You help a job seeker early in their career find suitable jobs.\n"
         f"CANDIDATE: {ai.get('profile', '')}\n\n"
         f"JOB: {job.get('title')} at {job.get('company')} ({job.get('location')})\n"
         f"DESCRIPTION: {(job.get('description') or '')[:3000]}\n\n"
         "How well does this job fit the candidate (0-100)? Consider field, required experience and seniority.\n"
         'Reply with JSON only: {"fit": <number>, "reason": "<one short sentence>"}'
     )
-    data = ask_json(prompt, ai, local_only=True)  # fit check stays on this laptop
+    data = ask_json(prompt, ai, local_only=local_only(ai))  # by default the fit check stays on this laptop
     if isinstance(data, dict) and "fit" in data:
         try:
             return max(0, min(100, int(float(data["fit"])))), str(data.get("reason", ""))[:200]

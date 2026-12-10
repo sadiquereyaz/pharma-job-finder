@@ -1,53 +1,38 @@
 """Decide whether a job fits: right field, not sales, fresher-friendly. Then score it."""
 import re
 
-# Roles she does NOT want: field sales and medical representative style jobs.
-SALES_RE = re.compile(
-    r"medical rep|\bm\.?r\.?\b|\bmr\b|sales|territory|\bfield\b|key account|\bkam\b|\babm\b"
-    r"|area (business|sales) manager|business (executive|officer)|\bpso\b|\bpsr\b"
-    r"|professional service rep|therapy (business )?manager|channel partner|retail|telecaller"
-    r"|business development executive|marketing executive.*field",
-    re.I,
-)
+from jobfinder import packs
 
-# Off-field roles that pharma companies also post (HR, IT, warehouse...), and test postings.
-OFF_FIELD_RE = re.compile(
-    r"\bhr\b|human resource|talent|recruit|payroll|learning operations|skills and learning|warehouse|driver"
-    r"|engineer|developer|software|\bit\b|cyber|devops|mechanic|electric|maintenance|facilit|security guard"
-    r"|do not apply|\btest\b|accounts payable|accountant",
-    re.I,
-)
+# Set from the active field pack (see jobfinder/packs/); pharma until use_pack() is called.
+SALES_RE = OFF_FIELD_RE = SENIOR_RE = BONUS_RE = None
+CATEGORY_RES, BONUS_WORDS, MAX_YEARS, PREFERRED = [], set(), 2, []
+_PACK_CATS = []
 
-# Titles that are clearly above fresher level.
-SENIOR_RE = re.compile(
-    r"\bsenior\b|\bsr\.?\b|\blead\b|\bhead\b|director|\bvp\b|vice president|principal|chief"
-    r"|\bmanager\b|\bmgr\b|leader|\bII\b|\bIII\b|\bIV\b|\b(level|lvl) ?[3-9]\b|expert|architect",
-    re.I,
-)
-# ...unless the title says it is a trainee / graduate / entry programme.
+# A title that says it is a trainee / graduate / entry programme.
 FRESHER_RE = re.compile(
     r"fresher|trainee|graduate|intern\b|internship|apprentice|entry[- ]level|campus|\b2026\b"
     r"|associate\b(?! (director|manager|principal|vice))|junior|\bjr\.?\b|analyst\b|\bI\b$",
     re.I,
 )
 
-# Field she trained for. Each category: (label, weight, regex on title + description).
-CATEGORIES = [
-    ("Regulatory affairs", 10, r"regulatory|\bra\b (associate|executive|specialist)|dossier|ctd|submission|labell?ing|artwork"),
-    ("Pharmacovigilance / drug safety", 9, r"pharmacovigilance|\bpv\b|drug safety|safety (associate|specialist|scientist|data)|case processing|icsr|signal"),
-    ("Medical writing / affairs", 8, r"medical writ|scientific writ|medical affairs|medical information|publication"),
-    ("Clinical research / data", 8, r"clinical (research|trial|data|operations|study)|\bcra\b|\bcrc\b|study (start|coordinator)|clinical data manag"),
-    ("Product / brand management", 9, r"product (management|manager|executive) trainee|\bpmt\b|brand (management|manager|executive)|marketing (trainee|associate|analyst)"),
-    ("Market access / HEOR / pricing", 8, r"market access|heor|health economics|pricing|reimbursement|value (access|evidence)"),
-    ("Business analytics / consulting", 7, r"business analyst|analytics|consult|market research|competitive intelligence|forecast|insights|strategy"),
-    ("Quality / compliance", 6, r"quality assurance|\bqa\b|quality control|\bqc\b|compliance|gmp|validation|audit|sop|documentation"),
-    ("Supply chain / operations", 5, r"supply chain|procurement|sourcing|demand planning|logistics|operations (analyst|associate|trainee)"),
-    ("Management trainee / MBA programme", 9, r"management trainee|\bmba\b|graduate (programme|program)|leadership (programme|program)|future leaders"),
-]
-CATEGORY_RES = [(label, w, re.compile(rx, re.I)) for label, w, rx in CATEGORIES]
 
-# Extra points for words from her background.
-BONUS_RE = re.compile(r"b\.? ?pharm|pharmacy|pharmaceutical|\bmba\b|regulatory|excel|healthcare|life ?science", re.I)
+def use_pack(name, max_years=None, preferred_locations=()):
+    """Switch the filters to a field pack (pharma, commerce, ...)."""
+    global SALES_RE, OFF_FIELD_RE, SENIOR_RE, BONUS_RE, CATEGORY_RES, BONUS_WORDS, MAX_YEARS, PREFERRED, _PACK_CATS
+    p = packs.get(name)
+    SALES_RE, OFF_FIELD_RE, SENIOR_RE, BONUS_RE = p.SALES_RE, p.OFF_FIELD_RE, p.SENIOR_RE, p.BONUS_RE
+    _PACK_CATS = [(label, w, re.compile(rx, re.I)) for label, w, rx in p.CATEGORIES]
+    CATEGORY_RES = list(_PACK_CATS)
+    BONUS_WORDS = set(p.BONUS_WORDS)
+    MAX_YEARS = int(max_years if max_years is not None else p.MAX_YEARS)
+    PREFERRED = [w.lower() for w in preferred_locations if w]
+
+
+def use_settings(S):
+    use_pack(S.get("pack", "pharma"), S.get("max_years"), S.get("preferred_locations", []))
+    kw = S.get("keywords", {})
+    set_custom_keywords(kw.get("include", []), kw.get("exclude", []))
+
 
 YEARS_RE = re.compile(
     r"(\d{1,2})\s*(?:\+|plus)?\s*(?:-|–|to)?\s*(\d{1,2})?\s*\+?\s*(?:years?|yrs?)", re.I
@@ -60,7 +45,7 @@ CUSTOM_EXCLUDE = []
 def set_custom_keywords(include, exclude):
     """Extra role keywords and title exclusions requested from the page."""
     global CATEGORY_RES, CUSTOM_EXCLUDE
-    base = [c for c in CATEGORY_RES if c[0] != "My keywords"]
+    base = list(_PACK_CATS)
     if include:
         base.insert(0, ("My keywords", 9, re.compile("|".join(re.escape(k) for k in include), re.I)))
     CATEGORY_RES = base
@@ -103,6 +88,23 @@ def categorise(title: str, description: str = ""):
     return title_hits, desc_hits
 
 
+INDIA_RE = re.compile(r"india|\bIN\b|\bIND\b|bengaluru|bangalore|mumbai|pune|hyderabad|chennai|delhi|gurgaon|gurugram|noida"
+                      r"|kolkata|ahmedabad|vadodara|jaipur|kochi|coimbatore|chandigarh|indore|mohali|thane|navi mumbai|remote", re.I)
+FOREIGN_CODES_RE = re.compile(r"\b(AU|SG|US|USA|GB|UK|HK|CN|PH|MY|PL|MX|CA|IE|DE|FR|JP|AE|BR|CR|HU|RO|PT|LU|NL|CH|BE|ZA|NZ|LK|VN|ID)\b"
+                              r"|, (NC|NY|NJ|TX|CA|FL|IL|MN|AZ|PA|MA|OH|GA|VA|DE|UT|CO|WA|OR|MO|IA|WI|SC|MD|CT|MI|TN|KY|NV|NE)\b")
+FOREIGN_RE = re.compile(r"australia|singapore|united states|united kingdom|england|london|new york|hong kong|philippines|manila"
+                        r"|poland|krakow|warsaw|wroclaw|mexico|ireland|dublin|germany|frankfurt|france|paris|canada|toronto|china|shanghai"
+                        r"|japan|tokyo|malaysia|kuala lumpur|dubai|emirates|sri lanka|vietnam|brazil|costa rica|hungary|budapest|romania"
+                        r"|portugal|lisbon|luxembourg|netherlands|amsterdam|switzerland|zurich|belgium|brussels|south africa|new zealand"
+                        r"|charlotte|chicago|dallas|texas|florida|california|minneapolis|glasgow|edinburgh|sydney|melbourne", re.I)
+
+
+def looks_foreign(location: str) -> bool:
+    """Company sites list Indian cities without "India", so only drop places that are clearly abroad."""
+    loc = location or ""
+    return bool(loc.strip()) and not INDIA_RE.search(loc) and bool(FOREIGN_RE.search(loc) or FOREIGN_CODES_RE.search(loc))
+
+
 def location_ok(location: str, must_contain) -> bool:
     if not must_contain:
         return True
@@ -116,7 +118,7 @@ def evaluate(job: dict, must_contain=()):
     """Return (keep: bool, reason: str). Adds score/category/experience fields to job when kept."""
     title = job.get("title", "")
     desc = job.get("description", "") or ""
-    if not location_ok(job.get("location", ""), must_contain):
+    if not location_ok(job.get("location", ""), must_contain) or looks_foreign(job.get("location", "")):
         return False, "location"
     if is_sales(title):
         return False, "sales"
@@ -129,24 +131,26 @@ def evaluate(job: dict, must_contain=()):
 
     title_hits, desc_hits = categorise(title, desc)
     if not title_hits and not desc_hits:
-        return False, "not pharma-business role"
+        return False, "not a wanted role type"
     if not title_hits and not BONUS_RE.search(desc):
         # Only a vague description match (e.g. an IT job that says "compliance"): skip.
         return False, "weak match"
 
     years = min_years_required(desc)
     fresher = mentions_fresher(title + " " + desc) or bool(FRESHER_RE.search(title))
-    if years is not None and years > 2 and not mentions_fresher(desc):
+    if years is not None and years > MAX_YEARS and not mentions_fresher(desc):
         return False, f"needs {years}+ yrs"
 
     weights = {l: wt for l, wt, _ in CATEGORY_RES}
     score = 0
     score += sum(weights[l] for l in title_hits[:2]) * 2
     score += sum(weights[l] for l in desc_hits[:2])
-    score += 6 * len(set(m.group(0).lower() for m in BONUS_RE.finditer(title + " " + desc)) & {"pharmaceutical", "pharmacy", "mba", "regulatory", "b.pharm", "bpharm", "b pharm"})
+    score += 6 * len(set(m.group(0).lower() for m in BONUS_RE.finditer(title + " " + desc)) & BONUS_WORDS)
+    if PREFERRED and any(w in (job.get("location") or "").lower() for w in PREFERRED):
+        score += 10
     if fresher:
         score += 15
-    if years is not None and years <= 1:
+    if years is not None and years <= min(1, MAX_YEARS - 1):
         score += 10
     job["score"] = min(score, 100)
     job["categories"] = (title_hits + desc_hits)[:3]
@@ -156,3 +160,6 @@ def evaluate(job: dict, must_contain=()):
         else "Not stated"
     )
     return True, "ok"
+
+
+use_pack("pharma")

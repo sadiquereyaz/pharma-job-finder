@@ -54,7 +54,7 @@ def explain(name, url, problem, notes, aiS):
         "and what she can do instead (for example open the careers page herself, or paste a more specific link). "
         'Reply with JSON only: {"summary": "<text>"}'
     )
-    res = ai.ask_json(prompt, aiS, local_only=True) if ai.ollama_available(aiS) else None
+    res = ai.ask_json(prompt, aiS, local_only=ai.local_only(aiS)) if ai.thinker_available(aiS) else None
     if isinstance(res, dict) and str(res.get("summary", "")).strip():
         return str(res["summary"]).strip()[:600]
     plain = {
@@ -71,7 +71,7 @@ def merge_jobs(name, kind, raw, S, today):
     """Add this site's jobs to the page and mark the site OK."""
     must = [] if kind == "Website" else S.get("location_must_contain", [])
     kw = S["keywords"]
-    filters.set_custom_keywords(kw.get("include", []), kw.get("exclude", []))
+    filters.use_settings(S)
     data = repair._read(settings_mod.JOBS, {"jobs": [], "sources": []})
     jobs = data.get("jobs", [])
     old = {j["id"]: j for j in jobs}
@@ -155,8 +155,8 @@ def retry(name):
                     problem = "no_jobs"
             # 2. Page opens but no job list: the local AI guides, step by step.
             if raw is None and kind == "Website" and problem == "no_jobs":
-                if not ai.ollama_available(aiS):
-                    notes.append("The local AI (Ollama) isn't running, so it couldn't guide a second try.")
+                if not ai.thinker_available(aiS):
+                    notes.append("No AI is available (Ollama isn't running, or no Gemini key), so it couldn't guide a second try.")
                 else:
                     set_status(name, state="working", step="The local AI is looking at the page…")
                     ctxt = ("Earlier attempts on this site:\n" + "\n".join(f"- {n}" for n in notes[-6:]))

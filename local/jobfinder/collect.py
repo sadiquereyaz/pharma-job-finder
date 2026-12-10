@@ -115,13 +115,13 @@ def _run(S, log, daily):
             pass
 
     kw = S["keywords"]
-    filters.set_custom_keywords(kw.get("include", []), kw.get("exclude", []))
+    filters.use_settings(S)
     must = S.get("location_must_contain", [])
     aiS = S["ai"]
     ai.reset()
     ai.set_logger(log)
     log(f"AI: Gemini {'on' if aiS.get('gemini_api_key') else 'off (no key)'} (reads difficult sites), "
-        f"Ollama {aiS.get('ollama_model')} {'ready' if ai.ollama_available(aiS) else 'not available'} (fit check)")
+        f"Ollama {aiS.get('ollama_model')} {'ready' if ai.ollama_available(aiS) else 'not available'} (fit check{'' if ai.local_only(aiS) else ', Gemini may help'})")
 
     wanted = make_wanted(must)
 
@@ -255,13 +255,13 @@ def _run(S, log, daily):
     log(f"Found {len(jobs)} jobs, {new_today} new today. Page updated.")
 
     # AI fit check for jobs not scored yet: best matches first, a limited number per run, at most ~15 minutes, on this laptop only (Ollama).
-    if aiS.get("fit_check") and ai.ollama_available(aiS) and not _stopped[0]:
+    if aiS.get("fit_check") and ai.thinker_available(aiS) and not _stopped[0]:
         todo = [j for j in jobs if "ai_fit" not in j][: int(aiS.get("fit_check_max_per_run", 25))]
         if todo:
             log(f"AI fit check for {len(todo)} jobs...")
             t_end, done = time.time() + 900, 0
             for j in todo:
-                if not ai.ollama_available(aiS) or time.time() > t_end or stop_requested():
+                if not ai.thinker_available(aiS) or time.time() > t_end or stop_requested():
                     break
                 try:
                     res = ai.fit_check(j, aiS)
@@ -278,7 +278,7 @@ def _run(S, log, daily):
 
     if daily and new_today and S.get("open_page_after_daily_run"):
         flags = 0x00000008 | 0x00000200 if sys.platform == "win32" else 0  # DETACHED_PROCESS | NEW_PROCESS_GROUP
-        subprocess.Popen([sys.executable, "-m", "jobfinder.server", "--open"], cwd=str(settings_mod.ROOT), creationflags=flags)
+        subprocess.Popen([sys.executable, "-m", "jobfinder.server", "--open"], cwd=str(settings_mod.ROOT), start_new_session=sys.platform != "win32", creationflags=flags)
     return new_today
 
 
@@ -297,7 +297,7 @@ def auto_update():
     except Exception:
         return False
     subprocess.Popen([sys.executable, "-m", "jobfinder.collect", "--daily", "--no-update"], cwd=str(settings_mod.ROOT),
-                     creationflags=0x08000000 if sys.platform == "win32" else 0)
+                     start_new_session=sys.platform != "win32", creationflags=0x08000000 if sys.platform == "win32" else 0)
     return True
 
 
