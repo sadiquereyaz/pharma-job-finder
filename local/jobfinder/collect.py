@@ -1,7 +1,7 @@
-"""Daily run: visit every careers site in settings, filter and score jobs, save data/jobs.json.
+"""A search run: visit every careers site in settings, filter and score jobs, save data/jobs.json.
 
     python -m jobfinder.collect            (run now)
-    python -m jobfinder.collect --daily    (what the 10 AM task runs; opens the page if there are new jobs)
+    (searches run when "Search now" is pressed on the page)
 """
 import json
 import os
@@ -282,27 +282,10 @@ def _run(S, log, daily):
     return new_today
 
 
-def auto_update():
-    """Before the daily search: get the newest version from GitHub. Returns True if a new
-    process (running the new code) has taken over the search."""
-    if not settings_mod.load().get("auto_update", True):
-        return False
-    try:
-        from jobfinder import updater
-        lines = []
-        if not updater.update(log=lines.append):
-            return False
-        settings_mod.DATA.mkdir(exist_ok=True)
-        (settings_mod.DATA / "last_update.log").write_text("\n".join(lines), encoding="utf-8")
-    except Exception:
-        return False
-    subprocess.Popen([sys.executable, "-m", "jobfinder.collect", "--daily", "--no-update"], cwd=str(settings_mod.ROOT),
-                     start_new_session=sys.platform != "win32", creationflags=0x08000000 if sys.platform == "win32" else 0)
-    return True
-
-
 if __name__ == "__main__":
-    daily = "--daily" in sys.argv
-    if daily and "--no-update" not in sys.argv and auto_update():
+    if "--daily" in sys.argv:
+        # Started by the daily task of an older version: searches now run only from "Search now".
+        from jobfinder import schedule
+        schedule.remove_old()
         sys.exit(0)
-    run(daily=daily)
+    run()

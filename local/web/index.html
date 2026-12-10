@@ -130,7 +130,7 @@
 
   <details id="compBox">
     <summary>Companies and careers sites</summary>
-    <div class="sub" style="margin-top:8px">Companies with a careers link are checked every day. Without a link, they still get one-click LinkedIn and Naukri searches. Tip: if a careers site has a search page, filter it to India first and paste that link.</div>
+    <div class="sub" style="margin-top:8px">Companies with a careers link are checked each time you press Search now. Without a link, they still get one-click LinkedIn and Naukri searches. Tip: if a careers site has a search page, filter it to India first and paste that link.</div>
     <form id="addForm" class="row">
       <input id="cName" placeholder="Company name" required style="flex:1;min-width:150px">
       <input id="cUrl" type="url" placeholder="Careers page link (optional)" style="flex:2;min-width:220px">
@@ -160,8 +160,6 @@
     <label class="f">Jooble key (optional, free at <a href="https://jooble.org/api/about" target="_blank" rel="noopener">jooble.org/api/about</a>)
       <input id="sJb" type="password"></label>
     <label class="f" style="font-weight:400"><input id="sShow" type="checkbox" style="display:inline;width:auto"> Show the browser window while searching</label>
-    <label class="f" style="font-weight:400"><input id="sOpen" type="checkbox" style="display:inline;width:auto"> Open this page after the daily search when there are new jobs</label>
-    <label class="f" style="font-weight:400"><input id="sAuto" type="checkbox" style="display:inline;width:auto"> Install Job Finder updates automatically before the daily search</label>
     <div class="row" style="margin-top:12px"><button class="btn" id="saveSet">Save settings</button><span class="sub" id="setMsg"></span></div>
     <div class="row" style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px">
       <span class="sub" id="verInfo">Version …</span>
@@ -371,13 +369,13 @@ function fillSettings(){
   const a = S().ai || {};
   $("#sGem").value = a.gemini_api_key || ""; $("#sOll").value = a.ollama_model || ""; $("#sFit").checked = !!a.fit_check;
   $("#sProf").value = a.profile || ""; $("#sAzId").value = S().adzuna_app_id || ""; $("#sAzKey").value = S().adzuna_app_key || "";
-  $("#sJb").value = S().jooble_key || ""; $("#sShow").checked = !!S().show_browser; $("#sOpen").checked = !!S().open_page_after_daily_run; $("#sAuto").checked = S().auto_update !== false;
+  $("#sJb").value = S().jooble_key || ""; $("#sShow").checked = !!S().show_browser;
 }
 $("#saveSet").onclick = async () => {
   await saveSettings({ai:{...S().ai, gemini_api_key:$("#sGem").value.trim(), ollama_model:$("#sOll").value.trim()||"qwen3:4b",
       fit_check:$("#sFit").checked, profile:$("#sProf").value.trim()},
     adzuna_app_id:$("#sAzId").value.trim(), adzuna_app_key:$("#sAzKey").value.trim(), jooble_key:$("#sJb").value.trim(),
-    show_browser:$("#sShow").checked, open_page_after_daily_run:$("#sOpen").checked, auto_update:$("#sAuto").checked});
+    show_browser:$("#sShow").checked});
   $("#setMsg").textContent = "Saved."; setTimeout(()=>$("#setMsg").textContent="", 2500); poll();
 };
 let wasRunning = false, wasRepairing = false;

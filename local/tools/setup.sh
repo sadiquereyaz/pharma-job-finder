@@ -83,26 +83,10 @@ if [ -n "$KEY" ]; then
   ok "Key saved"
 fi
 
-say "Step 4 of 5: Daily search at 10 AM, and a Job Finder icon"
-PLIST="$HOME/Library/LaunchAgents/com.jobfinder.daily.plist"
-mkdir -p "$HOME/Library/LaunchAgents"
-cat > "$PLIST" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-  <key>Label</key><string>com.jobfinder.daily</string>
-  <key>ProgramArguments</key><array>
-    <string>$APP/.venv/bin/python</string><string>-m</string><string>jobfinder.collect</string><string>--daily</string>
-  </array>
-  <key>WorkingDirectory</key><string>$APP</string>
-  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
-  <key>StandardOutPath</key><string>$APP/data/daily.log</string>
-  <key>StandardErrorPath</key><string>$APP/data/daily.log</string>
-</dict></plist>
-EOF
+say "Step 4 of 5: a Job Finder icon on the Desktop"
+# Searches run only when you press "Search now"; remove a daily job if an older version added one.
 launchctl bootout "gui/$(id -u)/com.jobfinder.daily" 2>/dev/null
-launchctl bootstrap "gui/$(id -u)" "$PLIST" 2>/dev/null || launchctl load "$PLIST" 2>/dev/null
-ok "Daily search set for 10 AM (if the Mac is asleep then, it runs when it wakes up)"
+rm -f "$HOME/Library/LaunchAgents/com.jobfinder.daily.plist"
 
 ICON="$HOME/Desktop/Job Finder.app"
 rm -rf "$ICON"

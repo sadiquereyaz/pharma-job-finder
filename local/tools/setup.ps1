@@ -97,16 +97,10 @@ if ($ollama) {
     if ($LASTEXITCODE) { Write-Host "Model download failed. It can be retried later with: ollama pull $model" -ForegroundColor Yellow }
 }
 
-# ---------------------------------------------------------------- 4. Daily search + shortcut
-Say "Step 4 of 5: daily search at 10 AM and a desktop shortcut..."
-$action = New-ScheduledTaskAction -Execute $vpyw -Argument "-m jobfinder.collect --daily" -WorkingDirectory $root
-$trigger = New-ScheduledTaskTrigger -Daily -At "10:00"
-$set = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 3)
-try {
-    Register-ScheduledTask -TaskName "Job Finder daily search" -Action $action -Trigger $trigger -Settings $set `
-        -Description "Checks careers sites for new pharma jobs. If the laptop is off or asleep at 10 AM, it runs when it wakes up." -Force -ErrorAction Stop | Out-Null
-} catch { Write-Host "Could not add the daily search: $($_.Exception.Message)" -ForegroundColor Yellow
-          Write-Host "The app still works; use 'Search now' on the page." -ForegroundColor Yellow }
+# ---------------------------------------------------------------- 4. Desktop shortcut
+Say "Step 4 of 5: desktop shortcut..."
+# Searches run only when you press "Search now"; remove the daily task older versions added.
+Unregister-ScheduledTask -TaskName "Job Finder daily search" -Confirm:$false -ErrorAction SilentlyContinue
 
 $desktop = [Environment]::GetFolderPath("Desktop")
 $ws = New-Object -ComObject WScript.Shell
@@ -117,7 +111,7 @@ $lnk.WorkingDirectory = $root
 $lnk.IconLocation = "$env:SystemRoot\System32\shell32.dll,22"
 $lnk.Description = "Open Job Finder"
 $lnk.Save()
-Write-Host "Done: 'Job Finder' is on the desktop; the search runs every day at 10 AM." -ForegroundColor Green
+Write-Host "Done: 'Job Finder' is on the desktop. Open it and press 'Search now' whenever you want fresh jobs." -ForegroundColor Green
 
 # ---------------------------------------------------------------- 5. First search
 Say "Step 5 of 5: first search"

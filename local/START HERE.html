@@ -24,13 +24,13 @@
  <li>When it asks about <b>Ollama</b>, type <b>Y</b>. That's the offline AI that gives each job a fit score. It's about a 3.5 GB download and uses the <code>qwen3:4b</code> model.</li>
  <li>At the end, type <b>Y</b> to run the first search. The job page opens in your browser and fills in after 10–20 minutes.</li>
 </ol>
-<div class="box">After setup you'll have a <b>Job Finder</b> icon on the desktop. The search also runs by itself <b>every day at 10 AM</b>. If the laptop is off or asleep then, it runs as soon as you're back on, and the page opens when there are new jobs.</div>
+<div class="box">After setup you'll have a <b>Job Finder</b> icon on the desktop. Open it and press <b>Search now</b> whenever you want fresh jobs. Nothing runs in the background on its own.</div>
 
-<div class="box"><b>Already have Job Finder?</b> Close the Job Finder page, then extract this zip to the <b>same place as before</b> (so it lands in the same <code>JobFinder</code> folder) and choose <b>Replace the files in the destination</b>. Your settings, jobs and saved paths stay, and setup doesn't need to run again. This is the last zip you'll need: from now on it updates itself.</div>
+<div class="box"><b>Already have Job Finder?</b> Close the Job Finder page, then extract this zip to the <b>same place as before</b> (so it lands in the same <code>JobFinder</code> folder) and choose <b>Replace the files in the destination</b>. Your settings, jobs and saved paths stay, and setup doesn't need to run again. This is the last zip you'll need: after this, new versions come through the Update button on the page.</div>
 
 <h2>Updates</h2>
 <ul>
- <li>Before the 10 AM search, Job Finder checks for a new version and installs it by itself. You can turn this off in Settings.</li>
+ <li>When you open the page, Job Finder checks whether a new version is ready. It never installs one by itself.</li>
  <li>When a new version is ready, a bar at the top of the page says so. Click <b>Update now</b>; the page reloads in about a minute.</li>
  <li>Or double-click <b><code>4 - Update Job Finder.bat</code></b>. Settings → <i>Check for updates</i> shows the current version.</li>
  <li>Updates replace only the app's own files. Your settings, "About me", keywords, companies, jobs and saved repair paths in the <code>data</code> folder are never touched.</li>
@@ -43,7 +43,7 @@
  <tr><td><b>Filters</b></td><td>Type to search, pick a role type, or use <i>New</i>, <i>Fresher-friendly only</i> or <i>My keywords</i>. Use <i>Save ★</i> and <i>Mark applied</i> to keep track.</td></tr>
  <tr><td><b>AI fit</b></td><td>With Ollama installed, each new job gets a fit score and a one-line reason based on "About me" in Settings. This runs on the laptop only.</td></tr>
  <tr><td><b>My keywords</b></td><td>Add role words to <i>Look for</i> (e.g. "formulation", "medical coding") or <i>Hide</i> (words you never want in a title). They apply from the next search.</td></tr>
- <tr><td><b>Companies</b></td><td>Add a company with its careers page link and it's checked daily. Each company row shows <span style="color:#15803d">OK</span> or <span style="color:#c2410c">Needs a look</span>, plus one-click LinkedIn and Naukri searches. Tip: if the careers site has a search, filter it to India and paste <i>that</i> link.</td></tr>
+ <tr><td><b>Companies</b></td><td>Add a company with its careers page link and it's checked on every search. Each company row shows <span style="color:#15803d">OK</span> or <span style="color:#c2410c">Needs a look</span>, plus one-click LinkedIn and Naukri searches. Tip: if the careers site has a search, filter it to India and paste <i>that</i> link.</td></tr>
  <tr><td><b>↻ Retry</b></td><td>Next to each site that failed. It tries that site again right away, and if the page opens but shows no jobs, the local AI guides it step by step to the job list. Jobs it finds appear at once. If it still fails, a short "Why it failed" note written by the local AI appears on that row.</td></tr>
  <tr><td><b>Fetch latest code</b></td><td>In the left column under Role types. Gets the newest version of Job Finder from GitHub (your data is kept).</td></tr>
  <tr><td><b>Quick searches</b></td><td>Ready-made Naukri, LinkedIn, Indeed and Foundit searches for each of your keywords. Those sites can't be checked automatically.</td></tr>
@@ -64,7 +64,6 @@
  <tr><td>The page doesn't open</td><td>Double-click <code>2 - Open Job Finder.bat</code> in the folder.</td></tr>
  <tr><td>No jobs / want to see what's happening</td><td>Double-click <code>3 - Search now (shows progress).bat</code>. It shows each site as it's checked. Also see <i>Last search: details</i> at the bottom of the page.</td></tr>
  <tr><td>Setup stopped with an error</td><td>Check the internet connection and run <code>1 - Setup (run once).bat</code> again. It's safe to run it more than once.</td></tr>
- <tr><td>Change the daily time</td><td>Open <b>Task Scheduler</b> from the Start menu, find <i>Job Finder daily search</i>, and edit the trigger.</td></tr>
  <tr><td>Remove it</td><td>Double-click <code>Uninstall.bat</code>, then delete the folder.</td></tr>
 </table>
 <p class="sub">Your settings are in <code>data\settings.json</code> and the jobs in <code>data\jobs.json</code>. Keep the <code>data</code> folder if you ever reinstall.</p>

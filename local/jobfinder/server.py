@@ -201,6 +201,8 @@ def already_running():
 
 
 def main():
+    from jobfinder import schedule
+    schedule.remove_old()  # older versions searched daily at 10 AM; now only on "Search now"
     if "--wait-port" in sys.argv:  # started by an update: wait for the old server to exit
         for _ in range(60):
             if not already_running():
