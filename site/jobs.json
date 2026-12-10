@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:45+00:00",
+ "updated": "2026-12-10T15:23+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -104,8 +104,8 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 89,
-   "kept": 5
+   "fetched": 111,
+   "kept": 6
   },
   {
    "source": "Adzuna (job board API)",
@@ -144,7 +144,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165677549",
@@ -162,7 +162,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166130228",
@@ -181,7 +181,25 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000166370668",
+   "title": "Team Member QC",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Pydibimavaram, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000166370668",
+   "posted": "2026-12-10",
+   "description": "Job Summary \n Responsible to follow good laboratory and safety practices in the laboratory.\n Responsible to follow good documentation practices in the laboratory.\n Responsible to ensure the cleanliness of the laboratory.\n Responsible for calibration of analytical instruments and Equipment's.\n Responsible to carry out calibration / performance verification of analytical Instruments and Equipment's ",
+   "source": "Company site",
+   "score": 34,
+   "categories": [
+    "Quality / compliance",
+    "Regulatory affairs"
+   ],
+   "experience": "2+ yrs",
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-10"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -250,7 +268,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "id": "wd:abbott:/job/India---Gurgaon/Safety-Specialist_31157354",
@@ -286,7 +304,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
