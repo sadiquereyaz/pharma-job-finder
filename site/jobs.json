@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:23+00:00",
+ "updated": "2026-12-11T00:40+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "ok": true,
+   "fetched": 25,
+   "kept": 1
   },
   {
    "source": "AstraZeneca",
@@ -26,13 +26,15 @@
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "IQVIA",
@@ -104,7 +106,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 111,
+   "fetched": 103,
    "kept": 6
   },
   {
@@ -144,7 +146,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-10"
+   "last_seen": "2026-12-11"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165677549",
@@ -162,7 +164,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-10"
+   "last_seen": "2026-12-11"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166130228",
@@ -181,7 +183,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-10"
+   "last_seen": "2026-12-11"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -199,7 +201,25 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-10"
+   "last_seen": "2026-12-11"
+  },
+  {
+   "id": "wd:pfizer:/job/India---Goa/Executive--Quality-Control_4967787",
+   "title": "Executive, Quality Control",
+   "company": "Pfizer",
+   "location": "India - Goa",
+   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Goa/Executive--Quality-Control_4967787",
+   "posted": "2026-12-10",
+   "description": "Use Your Power for Purpose \n Every day, our unwavering commitment to quality ensures the delivery of safe and effective products to patients. Our flexible, innovative, and customer-oriented culture is rooted in science and risk-based compliance. Whether you are engaged in development, maintenance, compliance, or research analysis, your contributions have a direct impact on patient care. By being p",
+   "source": "Company site",
+   "score": 32,
+   "categories": [
+    "Quality / compliance",
+    "Regulatory affairs"
+   ],
+   "experience": "1+ yrs",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-11"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -268,7 +288,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-10"
+   "last_seen": "2026-12-11"
   },
   {
    "id": "wd:abbott:/job/India---Gurgaon/Safety-Specialist_31157354",
@@ -304,7 +324,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-10"
+   "last_seen": "2026-12-11"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
