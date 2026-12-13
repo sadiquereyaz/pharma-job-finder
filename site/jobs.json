@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:27+00:00",
+ "updated": "2026-12-13T23:08+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -104,7 +104,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 104,
+   "fetched": 86,
    "kept": 6
   },
   {
