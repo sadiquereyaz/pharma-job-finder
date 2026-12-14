@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:08+00:00",
+ "updated": "2026-12-14T15:39+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "ok": true,
+   "fetched": 33,
+   "kept": 1
   },
   {
    "source": "AstraZeneca",
@@ -25,56 +25,65 @@
   {
    "source": "GSK",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 75,
+   "kept": 0
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "IQVIA",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Abbott",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 147,
+   "kept": 2
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 48,
+   "kept": 1
   },
   {
    "source": "MSD",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 20,
+   "kept": 0
   },
   {
    "source": "Johnson & Johnson",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Amgen",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Takeda",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Eli Lilly",
@@ -104,7 +113,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 86,
+   "fetched": 95,
    "kept": 6
   },
   {
@@ -144,7 +153,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-13"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165677549",
@@ -162,7 +171,26 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-13"
+   "last_seen": "2026-12-14"
+  },
+  {
+   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "title": "Cost Intelligence & AI Analytics - Capital Projects",
+   "company": "Bristol Myers Squibb",
+   "location": "Hyderabad - TS - IN, India",
+   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "posted": "2026-12-02",
+   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
+   "source": "Company site",
+   "score": 36,
+   "categories": [
+    "Business analytics / consulting",
+    "Regulatory affairs",
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-14"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166130228",
@@ -181,7 +209,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-13"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -199,7 +227,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-13"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "wd:iqvia:/job/Kolkata-West-Bengal-India/Safety-Associate-Trainee---FT_R1585003",
@@ -253,6 +281,25 @@
    "last_seen": "2026-12-08"
   },
   {
+   "id": "wd:abbott:/job/India---Remote/Trainee-TBM_31119200",
+   "title": "Trainee TBM",
+   "company": "Abbott",
+   "location": "India - Remote",
+   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India---Remote/Trainee-TBM_31119200",
+   "posted": "2025-05-27",
+   "description": "JOB DESCRIPTION: Abbott is a global healthcare leader that helps people live more fully at all stages of life. Our portfolio\n of life-changing technologies spans the spectrum of healthcare, with leading businesses and products\n in diagnostics, medical devices, nutritionals, and branded generic medicines. Our 109,000 colleagues\n serve people in more than 160 countries.\n \n CORE JOB RESPONSIBILITIES ",
+   "source": "Company site",
+   "score": 31,
+   "categories": [
+    "Product / brand management",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14"
+  },
+  {
    "id": "wd:amgen:/job/India---Hyderabad/Business-Performance---Analytics-Analyst_R-251235",
    "title": "Business Performance & Analytics Analyst",
    "company": "Amgen",
@@ -285,7 +332,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-13"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/Operations-Analyst-1_R1578161",
@@ -320,7 +367,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-13"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
@@ -408,30 +455,13 @@
    "last_seen": "2026-12-11"
   },
   {
-   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
-   "title": "Cost Intelligence & AI Analytics - Capital Projects",
-   "company": "Bristol Myers Squibb",
-   "location": "Hyderabad - TS - IN, India",
-   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
-   "posted": "2026-12-02",
-   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
-   "source": "Company site",
-   "score": 14,
-   "categories": [
-    "Business analytics / consulting"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08"
-  },
-  {
    "id": "wd:pfizer:/job/India---Goa/Executive--Quality-Control_4967787",
    "title": "Executive, Quality Control",
    "company": "Pfizer",
-   "location": "India - Goa",
+   "location": "India - Goa, India",
    "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Goa/Executive--Quality-Control_4967787",
-   "posted": "2026-12-10",
-   "description": "Use Your Power for Purpose \n Every day, our unwavering commitment to quality ensures the delivery of safe and effective products to patients. Our flexible, innovative, and customer-oriented culture is rooted in science and risk-based compliance. Whether you are engaged in development, maintenance, compliance, or research analysis, your contributions have a direct impact on patient care. By being p",
+   "posted": "Posted 4 Days Ago",
+   "description": "",
    "source": "Company site",
    "score": 12,
    "categories": [
@@ -439,7 +469,24 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-11"
+   "last_seen": "2026-12-14"
+  },
+  {
+   "id": "wd:abbott:/job/India--Village-Mauza--Baddi/Executive-Quality-Control_31164823-1",
+   "title": "Executive Quality Control",
+   "company": "Abbott",
+   "location": "India > Village Mauza : Baddi",
+   "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/India--Village-Mauza--Baddi/Executive-Quality-Control_31164823-1",
+   "posted": "2026-12-12",
+   "description": "JOB DESCRIPTION: Followings will be the responsibilities of the position holder:\n\n\n 1.0 Environment Monitoring by Active and Passive air sampling of aseptic area of HMXL block, Controlled area of Haemaccel and Microbiology laboratory.\n 2.0 Surface and Personnel Monitoring of aseptic area of Haemaccel.\n 3.0 Environment Monitoring by Active and Passive air sampling of ODF area.\n 4.0 Transportation o",
+   "source": "Company site",
+   "score": 12,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14"
   }
  ]
 }
