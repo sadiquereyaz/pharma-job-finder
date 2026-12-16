@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T03:11+00:00",
+ "updated": "2026-12-16T12:24+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "ok": true,
+   "fetched": 25,
+   "kept": 0
   },
   {
    "source": "AstraZeneca",
@@ -26,13 +26,15 @@
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "IQVIA",
@@ -104,7 +106,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 97,
+   "fetched": 101,
    "kept": 6
   },
   {
