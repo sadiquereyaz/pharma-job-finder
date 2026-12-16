@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T12:24+00:00",
+ "updated": "2026-12-16T18:22+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 25,
-   "kept": 0
+   "ok": false,
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "AstraZeneca",
@@ -26,15 +26,13 @@
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "IQVIA",
@@ -106,8 +104,8 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 101,
-   "kept": 6
+   "fetched": 103,
+   "kept": 7
   },
   {
    "source": "Adzuna (job board API)",
@@ -201,6 +199,24 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-15",
+   "last_seen": "2026-12-16"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000167419487",
+   "title": "Team Member - Quality Control",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Baddi, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000167419487",
+   "posted": "2026-12-16",
+   "description": "Job Summary \n\nWe are seeking an associate for the Quality team responsible for conducting sampling and analysis of packaging and raw material samples. The role involves ensuring accuracy in documentation, adherence to safety procedures, reporting discrepancies, and maintaining lab safety.\n\n\n\n Roles & Responsibilities \n\n• You will be responsible for conducting sampling and analysis of packaging and",
+   "source": "Company site",
+   "score": 34,
+   "categories": [
+    "Quality / compliance",
+    "Regulatory affairs"
+   ],
+   "experience": "2+ yrs",
+   "first_seen": "2026-12-16",
    "last_seen": "2026-12-16"
   },
   {
