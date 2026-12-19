@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:24+00:00",
+ "updated": "2026-12-19T06:12+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -104,7 +104,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 97,
+   "fetched": 90,
    "kept": 5
   },
   {
@@ -144,7 +144,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-19"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166130228",
@@ -163,7 +163,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-19"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -181,7 +181,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-19"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -233,7 +233,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-19"
   },
   {
    "id": "wd:iqvia:/job/Thane-Maharashtra-India/SSU-CRA_R1587034",
@@ -269,7 +269,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-19"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
