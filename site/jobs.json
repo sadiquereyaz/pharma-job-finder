@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:26+00:00",
+ "updated": "2026-12-24T15:06+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -104,8 +104,8 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 102,
-   "kept": 8
+   "fetched": 106,
+   "kept": 9
   },
   {
    "source": "Adzuna (job board API)",
@@ -158,6 +158,24 @@
    "score": 37,
    "categories": [
     "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-24",
+   "last_seen": "2026-12-24"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000168865515",
+   "title": "Finance Associate",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Hyderabad, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000168865515",
+   "posted": "2026-12-24",
+   "description": "Key Responsibilities:\n Assist in monthly, quarterly, and annual financial closing activities.\n Prepare and park journal entries for Prepaid, Inter company transactions, and other month-end adjustments.\n Ensure timely completion of accounting activities in line with corporate closing calendars.\n Support reconciliation of Balance Sheet and Profit & Loss accounts.\n Coordinate with Business Unit (BU) ",
+   "source": "Company site",
+   "score": 36,
+   "categories": [
+    "Quality / compliance",
+    "Management trainee / MBA programme"
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-24",
