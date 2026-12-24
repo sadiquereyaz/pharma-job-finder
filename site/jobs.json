@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:12+00:00",
+ "updated": "2026-12-24T07:26+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -104,8 +104,8 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 105,
-   "kept": 6
+   "fetched": 102,
+   "kept": 8
   },
   {
    "source": "Adzuna (job board API)",
@@ -144,7 +144,24 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000168853129",
+   "title": "SMT Technical Trainee",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Pydibimavaram, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000168853129",
+   "posted": "2026-12-24",
+   "description": "Job Summary \n\nWe are seeking a dynamic Technical Trainee to provide inputs in process design/ selection of process based on product understanding. Design and execute experiments with relevant documentation, interpret data from experiment etc.\n\n\n\n Roles & Responsibilitie s\n 1.1. To perform all operations in Production area (intermediate area and clean room area) in accordance to the established SOP",
+   "source": "Company site",
+   "score": 37,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-24",
+   "last_seen": "2026-12-24"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166130228",
@@ -163,7 +180,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -181,25 +198,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-23"
-  },
-  {
-   "id": "sr:Drreddyslaboratorieslimited:744000168163779",
-   "title": "Team Member - Quality Control",
-   "company": "Dr. Reddy's Laboratories",
-   "location": "Pydibimavaram, India",
-   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000168163779",
-   "posted": "2026-12-21",
-   "description": "Job Summary \n Responsible to follow good laboratory and safety practices in the laboratory.\n Responsible to follow good documentation practices in the laboratory.\n Responsible to ensure the cleanliness of the laboratory.\n Responsible for calibration of analytical instruments and Equipment's.\n Responsible to carry out calibration / performance verification of analytical Instruments and Equipment's ",
-   "source": "Company site",
-   "score": 34,
-   "categories": [
-    "Quality / compliance",
-    "Regulatory affairs"
-   ],
-   "experience": "2+ yrs",
-   "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -251,7 +250,25 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000168854118",
+   "title": "Team Member - In Process QA",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Pydibimavaram, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000168854118",
+   "posted": "2026-12-24",
+   "description": "Roles & Responsibilities\n Responsibilities \n Performing of in process activities such as Line Clearance, in process checks, AQL and sampling in manufacturing operations.\n Batch record review and handling of exceptions generated through PAS-X\n Review of in process labelling and status of material.\n To ensure cGMP (Current Good Manufacturing Practices) compliances.\n To Follow Safety, Health and Envi",
+   "source": "Company site",
+   "score": 28,
+   "categories": [
+    "Quality / compliance",
+    "Regulatory affairs"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-24",
+   "last_seen": "2026-12-24"
   },
   {
    "id": "wd:iqvia:/job/Thane-Maharashtra-India/SSU-CRA_R1587034",
@@ -287,7 +304,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
