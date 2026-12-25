@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:06+00:00",
+ "updated": "2026-12-25T07:39+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "ok": true,
+   "fetched": 25,
+   "kept": 0
   },
   {
    "source": "AstraZeneca",
@@ -25,56 +25,65 @@
   {
    "source": "GSK",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 71,
+   "kept": 0
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "IQVIA",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 35,
+   "kept": 5
   },
   {
    "source": "Abbott",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 46,
+   "kept": 3
   },
   {
    "source": "MSD",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 28,
+   "kept": 0
   },
   {
    "source": "Johnson & Johnson",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Amgen",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Takeda",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Eli Lilly",
@@ -104,7 +113,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 106,
+   "fetched": 99,
    "kept": 9
   },
   {
@@ -144,7 +153,45 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
+  },
+  {
+   "id": "wd:iqvia:/job/Thane-Maharashtra-India/CRA-_R1588673",
+   "title": "CRA`",
+   "company": "IQVIA",
+   "location": "Thane, Maharashtra, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Thane-Maharashtra-India/CRA-_R1588673",
+   "posted": "2026-12-24",
+   "description": "Job Overview\nPerform monitoring and site management work to ensure that sites are conducting the study(ies) and reporting study data as required by the study protocol, applicable regulations and guidelines, and sponsor requirements.\n\nEssential Functions\n• Perform site monitoring visits (selection, initiation, monitoring and close-out visits) in accordance with contracted scope of work and regulato",
+   "source": "Company site",
+   "score": 49,
+   "categories": [
+    "Clinical research / data",
+    "Regulatory affairs",
+    "Business analytics / consulting"
+   ],
+   "experience": "1+ yrs",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25"
+  },
+  {
+   "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
+   "title": "Clinical Data Management",
+   "company": "IQVIA",
+   "location": "Bangalore, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/DTL-ADTL_R1525505",
+   "posted": "2026-07-19",
+   "description": "Job Overview\nManage end-to-end delivery of data management services for single/multi-service projects with minimal guidance, ensuring quality deliverables on time and within budget, to customer satisfaction. Provide comprehensive data management expertise to Data Management (DM) team to provide high quality data management products that meet customer needs. Provide leadership to the team in the ar",
+   "source": "Company site",
+   "score": 39,
+   "categories": [
+    "Clinical research / data",
+    "Business analytics / consulting",
+    "Quality / compliance"
+   ],
+   "experience": "1+ yrs",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-25"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168853129",
@@ -161,7 +208,45 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
+  },
+  {
+   "id": "wd:iqvia:/job/Mumbai-India/External-Consultant_R1412408",
+   "title": "External Consultant",
+   "company": "IQVIA",
+   "location": "Mumbai, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Mumbai-India/External-Consultant_R1412408",
+   "posted": "2024-03-18",
+   "description": "Medical Science Liaison\n Roles & responsibilities:\n · Foster professional relationships; build advocacy and scientific partnerships with Key Opinion Leaders (KOL)/ Key Medical Experts (KME)/ decision makers, through regular field-based interactions. Engaging with the KOLs in various Scientific activities like CMEs, webinars for improving the quality of patient care\n · Provide and discuss scientifi",
+   "source": "Company site",
+   "score": 36,
+   "categories": [
+    "Business analytics / consulting",
+    "Medical writing / affairs",
+    "Clinical research / data"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-25"
+  },
+  {
+   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "title": "Cost Intelligence & AI Analytics - Capital Projects",
+   "company": "Bristol Myers Squibb",
+   "location": "Hyderabad - TS - IN, India",
+   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
+   "posted": "2026-12-02",
+   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
+   "source": "Company site",
+   "score": 36,
+   "categories": [
+    "Business analytics / consulting",
+    "Regulatory affairs",
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-25"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168865515",
@@ -179,7 +264,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166130228",
@@ -198,7 +283,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -216,7 +301,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -234,6 +319,24 @@
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08"
+  },
+  {
+   "id": "wd:iqvia:/job/Pune-Maharashtra-India/Business-Systems-Analyst-2_R1577381",
+   "title": "Business Systems Analyst 2",
+   "company": "IQVIA",
+   "location": "Pune, Maharashtra, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Pune-Maharashtra-India/Business-Systems-Analyst-2_R1577381",
+   "posted": "2026-12-21",
+   "description": "Job Overview\n Under general supervision, provides systems support in developing and enhancing business systems to provide new or enhanced products to clients or effective planning, reporting, and analysis tools to internal functions.\n Essential Functions\n • Formulates and defines systems scope and objectives through research and fact-finding combined with an understanding of applicable business sy",
+   "source": "Company site",
+   "score": 30,
+   "categories": [
+    "Clinical research / data",
+    "Business analytics / consulting"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Business-Performance---Analytics-Analyst_R-251235",
@@ -268,7 +371,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168854118",
@@ -286,25 +389,24 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   {
-   "id": "wd:iqvia:/job/Thane-Maharashtra-India/SSU-CRA_R1587034",
-   "title": "SSU CRA",
-   "company": "IQVIA",
-   "location": "Thane, Maharashtra, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Thane-Maharashtra-India/SSU-CRA_R1587034",
-   "posted": "2026-12-16",
-   "description": "Job Overview\nPerform study start up activities, EC submissions, Site contract preparation and finalization, Budget negotiations, Site selection, feasibility, site activation, etc. Perform monitoring and site management work to ensure that sites are conducting the study(ies) and reporting study data as required by the study protocol, applicable regulations Essential Functions\nPerform site monitorin",
+   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Specialist-I_R1609679",
+   "title": "Specialist I",
+   "company": "Bristol Myers Squibb",
+   "location": "Hyderabad - TS - IN, India",
+   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Specialist-I_R1609679",
+   "posted": "2026-12-22",
+   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
    "source": "Company site",
-   "score": 26,
+   "score": 21,
    "categories": [
-    "Clinical research / data",
-    "Regulatory affairs"
+    "Quality / compliance"
    ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165904138",
@@ -322,33 +424,16 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-24"
-  },
-  {
-   "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
-   "title": "Clinical Data Management",
-   "company": "IQVIA",
-   "location": "Bangalore, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/DTL-ADTL_R1525505",
-   "posted": "2026-07-19",
-   "description": "Job Overview\nManage end-to-end delivery of data management services for single/multi-service projects with minimal guidance, ensuring quality deliverables on time and within budget, to customer satisfaction. Provide comprehensive data management expertise to Data Management (DM) team to provide high quality data management products that meet customer needs. Provide leadership to the team in the ar",
-   "source": "Company site",
-   "score": 16,
-   "categories": [
-    "Clinical research / data"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-25"
   },
   {
    "id": "wd:iqvia:/job/Kolkata-India/Clinical-Data-Coder-1_R1581129",
    "title": "Clinical Data Coder 1",
    "company": "IQVIA",
-   "location": "Kolkata, India",
+   "location": "2 Locations, India",
    "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Kolkata-India/Clinical-Data-Coder-1_R1581129",
-   "posted": "2026-12-09",
-   "description": "Job Overview\n\n Provide comprehensive data management expertise (defined as efficient and quality data management products) to Data Management (DM) team to meet sponsor and company needs. Perform Clinical Data Management and/or Coding activities, and may provide leadership either in the role of the Lead Coder or in a specific CDM task (e.g. Data Operations Coordinator (DOC) or lead a coding related",
+   "posted": "Posted 15 Days Ago",
+   "description": "",
    "source": "Company site",
    "score": 16,
    "categories": [
@@ -356,24 +441,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-18"
-  },
-  {
-   "id": "wd:iqvia:/job/Bangalore-India/Clinical-Data-Specialist_R1562722-1",
-   "title": "Clinical Data Specialist",
-   "company": "IQVIA",
-   "location": "Bangalore, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/Clinical-Data-Specialist_R1562722-1",
-   "posted": "2026-12-09",
-   "description": "Job Overview\n Provide basic and some comprehensive data management expertise to the Clinical Data Management (CDM) team to provide efficient, quality data management products that meet customer needs. May also undertake team leadership activities under the supervision of the Data Operations Coordinator (DOC), Data Team Lead (DTL), or Functional Manager.\n Essential Functions\n • Serve as a Data Oper",
-   "source": "Company site",
-   "score": 16,
-   "categories": [
-    "Clinical research / data"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-25"
   },
   {
    "id": "wd:jj:/job/Hyderabad-Andhra-Pradesh-India/Scientific-Writing-and-Reporting-Scientist---Hyderabad_R-111524",
@@ -390,40 +458,6 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
-  },
-  {
-   "id": "wd:iqvia:/job/Mumbai-India/External-Consultant_R1412408",
-   "title": "External Consultant",
-   "company": "IQVIA",
-   "location": "Mumbai, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Mumbai-India/External-Consultant_R1412408",
-   "posted": "2024-03-18",
-   "description": "Medical Science Liaison\n Roles & responsibilities:\n · Foster professional relationships; build advocacy and scientific partnerships with Key Opinion Leaders (KOL)/ Key Medical Experts (KME)/ decision makers, through regular field-based interactions. Engaging with the KOLs in various Scientific activities like CMEs, webinars for improving the quality of patient care\n · Provide and discuss scientifi",
-   "source": "Company site",
-   "score": 14,
-   "categories": [
-    "Business analytics / consulting"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-18"
-  },
-  {
-   "id": "wd:bristolmyerssquibb:/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
-   "title": "Cost Intelligence & AI Analytics - Capital Projects",
-   "company": "Bristol Myers Squibb",
-   "location": "Hyderabad - TS - IN, India",
-   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/Cost-Intelligence---AI-Analytics---Capital-Projects_R1608286",
-   "posted": "2026-12-02",
-   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
-   "source": "Company site",
-   "score": 14,
-   "categories": [
-    "Business analytics / consulting"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
    "last_seen": "2026-12-18"
   },
   {
@@ -449,8 +483,8 @@
    "company": "Bristol Myers Squibb",
    "location": "Hyderabad - TS - IN, India",
    "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/en-US/BMS/job/Hyderabad---TS---IN/GTS-Documentation-and-Training-Specialist_R1609609-1",
-   "posted": "2026-12-17",
-   "description": "At Bristol Myers Squibb, our employees often ask, “Who are you working for?”—a question that fuels collaboration, accountability, and urgency in our work. Our purpose-driven culture inspires us to discover, develop, and deliver innovative medicines to prevail over serious diseases. We offer uniquely interesting and meaningful work, opportunities for growth, and a supportive environment that values",
+   "posted": "Posted 7 Days Ago",
+   "description": "",
    "source": "Company site",
    "score": 12,
    "categories": [
@@ -458,7 +492,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-25"
   }
  ]
 }
