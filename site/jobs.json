@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T07:17+00:00",
+ "updated": "2026-12-26T14:26+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -13,70 +13,62 @@
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "AstraZeneca",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "IQVIA",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Abbott",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "MSD",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Johnson & Johnson",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Amgen",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Takeda",
