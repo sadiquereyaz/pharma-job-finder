@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:11+00:00",
+ "updated": "2026-12-26T07:17+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -13,62 +13,70 @@
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "AstraZeneca",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "IQVIA",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "Abbott",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "MSD",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "Johnson & Johnson",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "Expecting value: line 1 column 1 (char 0)"
   },
   {
    "source": "Amgen",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Takeda",
@@ -104,7 +112,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 99,
+   "fetched": 86,
    "kept": 8
   },
   {
@@ -144,7 +152,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168865515",
@@ -162,7 +170,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166130228",
@@ -181,7 +189,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -199,7 +207,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -251,7 +259,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168854118",
@@ -269,7 +277,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165904138",
@@ -287,7 +295,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
