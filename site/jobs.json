@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:14+00:00",
+ "updated": "2026-12-27T14:48+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,16 +11,16 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "ok": true,
+   "fetched": 23,
+   "kept": 1
   },
   {
    "source": "AstraZeneca",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 24,
-   "kept": 0
+   "ok": false,
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "GSK",
@@ -39,30 +39,26 @@
   {
    "source": "IQVIA",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 34,
-   "kept": 4
+   "ok": false,
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Abbott",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Bristol Myers Squibb",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "MSD",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Johnson & Johnson",
@@ -110,7 +106,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 90,
+   "fetched": 91,
    "kept": 9
   },
   {
@@ -172,44 +168,6 @@
    "last_seen": "2026-12-27"
   },
   {
-   "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
-   "title": "Clinical Data Management",
-   "company": "IQVIA",
-   "location": "Bangalore, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/DTL-ADTL_R1525505",
-   "posted": "2026-07-19",
-   "description": "Job Overview\nManage end-to-end delivery of data management services for single/multi-service projects with minimal guidance, ensuring quality deliverables on time and within budget, to customer satisfaction. Provide comprehensive data management expertise to Data Management (DM) team to provide high quality data management products that meet customer needs. Provide leadership to the team in the ar",
-   "source": "Company site",
-   "score": 39,
-   "categories": [
-    "Clinical research / data",
-    "Business analytics / consulting",
-    "Quality / compliance"
-   ],
-   "experience": "1+ yrs",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-27"
-  },
-  {
-   "id": "wd:iqvia:/job/Mumbai-India/External-Consultant_R1412408",
-   "title": "External Consultant",
-   "company": "IQVIA",
-   "location": "Mumbai, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Mumbai-India/External-Consultant_R1412408",
-   "posted": "2024-03-18",
-   "description": "Medical Science Liaison\n Roles & responsibilities:\n · Foster professional relationships; build advocacy and scientific partnerships with Key Opinion Leaders (KOL)/ Key Medical Experts (KME)/ decision makers, through regular field-based interactions. Engaging with the KOLs in various Scientific activities like CMEs, webinars for improving the quality of patient care\n · Provide and discuss scientifi",
-   "source": "Company site",
-   "score": 36,
-   "categories": [
-    "Business analytics / consulting",
-    "Medical writing / affairs",
-    "Clinical research / data"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-27"
-  },
-  {
    "id": "sr:Drreddyslaboratorieslimited:744000168865515",
    "title": "Finance Associate",
    "company": "Dr. Reddy's Laboratories",
@@ -225,25 +183,6 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-27"
-  },
-  {
-   "id": "wd:iqvia:/job/Kolkata-India/Clinical-Data-Coder-1_R1581129",
-   "title": "Clinical Data Coder 1",
-   "company": "IQVIA",
-   "location": "Kolkata, India",
-   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Kolkata-India/Clinical-Data-Coder-1_R1581129",
-   "posted": "2026-12-09",
-   "description": "Job Overview\n\n Provide comprehensive data management expertise (defined as efficient and quality data management products) to Data Management (DM) team to meet sponsor and company needs. Perform Clinical Data Management and/or Coding activities, and may provide leadership either in the role of the Lead Coder or in a specific CDM task (e.g. Data Operations Coordinator (DOC) or lead a coding related",
-   "source": "Company site",
-   "score": 35,
-   "categories": [
-    "Clinical research / data",
-    "Business analytics / consulting",
-    "Quality / compliance"
-   ],
-   "experience": "2+ yrs",
-   "first_seen": "2026-12-11",
    "last_seen": "2026-12-27"
   },
   {
@@ -372,6 +311,40 @@
    "last_seen": "2026-12-27"
   },
   {
+   "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
+   "title": "Clinical Data Management",
+   "company": "IQVIA",
+   "location": "Bangalore, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Bangalore-India/DTL-ADTL_R1525505",
+   "posted": "2026-07-19",
+   "description": "Job Overview\nManage end-to-end delivery of data management services for single/multi-service projects with minimal guidance, ensuring quality deliverables on time and within budget, to customer satisfaction. Provide comprehensive data management expertise to Data Management (DM) team to provide high quality data management products that meet customer needs. Provide leadership to the team in the ar",
+   "source": "Company site",
+   "score": 16,
+   "categories": [
+    "Clinical research / data"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-27"
+  },
+  {
+   "id": "wd:iqvia:/job/Kolkata-India/Clinical-Data-Coder-1_R1581129",
+   "title": "Clinical Data Coder 1",
+   "company": "IQVIA",
+   "location": "Kolkata, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Kolkata-India/Clinical-Data-Coder-1_R1581129",
+   "posted": "2026-12-09",
+   "description": "Job Overview\n\n Provide comprehensive data management expertise (defined as efficient and quality data management products) to Data Management (DM) team to meet sponsor and company needs. Perform Clinical Data Management and/or Coding activities, and may provide leadership either in the role of the Lead Coder or in a specific CDM task (e.g. Data Operations Coordinator (DOC) or lead a coding related",
+   "source": "Company site",
+   "score": 16,
+   "categories": [
+    "Clinical research / data"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-27"
+  },
+  {
    "id": "wd:jj:/job/Hyderabad-Andhra-Pradesh-India/Scientific-Writing-and-Reporting-Scientist---Hyderabad_R-111524",
    "title": "Scientific Writing and Reporting Scientist - Hyderabad",
    "company": "Johnson & Johnson",
@@ -403,6 +376,23 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-25",
+   "last_seen": "2026-12-27"
+  },
+  {
+   "id": "wd:iqvia:/job/Mumbai-India/External-Consultant_R1412408",
+   "title": "External Consultant",
+   "company": "IQVIA",
+   "location": "Mumbai, India",
+   "url": "https://iqvia.wd1.myworkdayjobs.com/en-US/IQVIA/job/Mumbai-India/External-Consultant_R1412408",
+   "posted": "2024-03-18",
+   "description": "Medical Science Liaison\n Roles & responsibilities:\n · Foster professional relationships; build advocacy and scientific partnerships with Key Opinion Leaders (KOL)/ Key Medical Experts (KME)/ decision makers, through regular field-based interactions. Engaging with the KOLs in various Scientific activities like CMEs, webinars for improving the quality of patient care\n · Provide and discuss scientifi",
+   "source": "Company site",
+   "score": 14,
+   "categories": [
+    "Business analytics / consulting"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-08",
    "last_seen": "2026-12-27"
   },
   {
@@ -455,6 +445,23 @@
    "experience": "Not stated",
    "first_seen": "2026-12-18",
    "last_seen": "2026-12-25"
+  },
+  {
+   "id": "wd:pfizer:/job/India---Vizag/Quality-Investigation-Approver---Quality-Assurance_4965624",
+   "title": "Quality Investigation Approver – Quality Assurance",
+   "company": "Pfizer",
+   "location": "India - Vizag, India",
+   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Vizag/Quality-Investigation-Approver---Quality-Assurance_4965624",
+   "posted": "Posted 30+ Days Ago",
+   "description": "",
+   "source": "Company site",
+   "score": 12,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Not stated",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27"
   }
  ]
 }
