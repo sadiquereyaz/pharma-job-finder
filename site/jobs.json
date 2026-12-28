@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:48+00:00",
+ "updated": "2026-12-28T08:06+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -13,7 +13,7 @@
    "kind": "Workday",
    "ok": true,
    "fetched": 23,
-   "kept": 1
+   "kept": 0
   },
   {
    "source": "AstraZeneca",
@@ -106,8 +106,8 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 91,
-   "kept": 9
+   "fetched": 82,
+   "kept": 7
   },
   {
    "source": "Adzuna (job board API)",
@@ -147,7 +147,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-27"
+   "last_seen": "2026-12-28"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165190659",
@@ -165,44 +165,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-27"
-  },
-  {
-   "id": "sr:Drreddyslaboratorieslimited:744000168865515",
-   "title": "Finance Associate",
-   "company": "Dr. Reddy's Laboratories",
-   "location": "Hyderabad, India",
-   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000168865515",
-   "posted": "2026-12-24",
-   "description": "Key Responsibilities:\n Assist in monthly, quarterly, and annual financial closing activities.\n Prepare and park journal entries for Prepaid, Inter company transactions, and other month-end adjustments.\n Ensure timely completion of accounting activities in line with corporate closing calendars.\n Support reconciliation of Balance Sheet and Profit & Loss accounts.\n Coordinate with Business Unit (BU) ",
-   "source": "Company site",
-   "score": 36,
-   "categories": [
-    "Quality / compliance",
-    "Management trainee / MBA programme"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-27"
-  },
-  {
-   "id": "sr:Drreddyslaboratorieslimited:744000166130228",
-   "title": "TCM / TPM Associate- Consumer Health",
-   "company": "Dr. Reddy's Laboratories",
-   "location": "Begumpet, India",
-   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000166130228",
-   "posted": "2026-12-09",
-   "description": "Job Description\n 1. Trade Claims Processing\n Receive, review, and validate customer trade claims.\n Verify claims against approved schemes, contracts, promotions, rebates, and trade agreements.\n Ensure complete supporting documentation is available before processing.\n Process credit notes, deductions, rebates, and settlements within defined SLAs.\n 2. Claims Validation & Controls\n Validate customer ",
-   "source": "Company site",
-   "score": 34,
-   "categories": [
-    "Business analytics / consulting",
-    "Quality / compliance",
-    "Management trainee / MBA programme"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-09",
-   "last_seen": "2026-12-27"
+   "last_seen": "2026-12-28"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -220,7 +183,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-27"
+   "last_seen": "2026-12-28"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -272,7 +235,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-27"
+   "last_seen": "2026-12-28"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168854118",
@@ -290,7 +253,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-27"
+   "last_seen": "2026-12-28"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165904138",
@@ -308,7 +271,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-27"
+   "last_seen": "2026-12-28"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
@@ -445,23 +408,6 @@
    "experience": "Not stated",
    "first_seen": "2026-12-18",
    "last_seen": "2026-12-25"
-  },
-  {
-   "id": "wd:pfizer:/job/India---Vizag/Quality-Investigation-Approver---Quality-Assurance_4965624",
-   "title": "Quality Investigation Approver – Quality Assurance",
-   "company": "Pfizer",
-   "location": "India - Vizag, India",
-   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Vizag/Quality-Investigation-Approver---Quality-Assurance_4965624",
-   "posted": "Posted 30+ Days Ago",
-   "description": "",
-   "source": "Company site",
-   "score": 12,
-   "categories": [
-    "Quality / compliance"
-   ],
-   "experience": "Not stated",
-   "first_seen": "2026-12-27",
-   "last_seen": "2026-12-27"
   }
  ]
 }
