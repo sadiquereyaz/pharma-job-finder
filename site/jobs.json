@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:10+00:00",
+ "updated": "2026-12-29T08:20+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -105,7 +105,7 @@
    "kind": "SmartRecruiters",
    "ok": true,
    "fetched": 94,
-   "kept": 7
+   "kept": 8
   },
   {
    "source": "Adzuna (job board API)",
@@ -145,7 +145,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28"
+   "last_seen": "2026-12-29"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165190659",
@@ -163,7 +163,25 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-28"
+   "last_seen": "2026-12-29"
+  },
+  {
+   "id": "sr:Drreddyslaboratorieslimited:744000169192048",
+   "title": "Finance Associate",
+   "company": "Dr. Reddy's Laboratories",
+   "location": "Hyderabad, India",
+   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000169192048",
+   "posted": "2026-12-29",
+   "description": "Price Control : Implement and enforce the Drugs Price Control Order (DPCO) to fix and revise prices of pharma SKUs\n Data Management : Collect, Maintain and analyze data on drug production, exports, imports, sales, market share and SKU profitability\n Legal and policy advice : Handle legal matters’ repository arising from NPPA decisions and advise the business on changes to drug policy\n Regulatory F",
+   "source": "Company site",
+   "score": 47,
+   "categories": [
+    "Regulatory affairs",
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -181,7 +199,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-28"
+   "last_seen": "2026-12-29"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -233,7 +251,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-28"
+   "last_seen": "2026-12-29"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168854118",
@@ -251,7 +269,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-28"
+   "last_seen": "2026-12-29"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000165904138",
@@ -269,7 +287,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-28"
+   "last_seen": "2026-12-29"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
