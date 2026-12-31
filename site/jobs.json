@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:57+00:00",
+ "updated": "2026-12-31T15:44+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "ok": true,
+   "fetched": 9,
+   "kept": 1
   },
   {
    "source": "AstraZeneca",
@@ -25,26 +25,30 @@
   {
    "source": "GSK",
    "kind": "Workday",
-   "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "ok": true,
+   "fetched": 60,
+   "kept": 0
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "IQVIA",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Abbott",
    "kind": "Workday",
    "ok": false,
-   "error": "skipped today: Workday is blocking GitHub's servers"
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Bristol Myers Squibb",
@@ -104,7 +108,7 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 82,
+   "fetched": 84,
    "kept": 8
   },
   {
@@ -251,6 +255,23 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-24",
+   "last_seen": "2026-12-31"
+  },
+  {
+   "id": "wd:pfizer:/job/India---Vizag/Associate---Manufacturing-Compliance_4969921-1",
+   "title": "Associate - Manufacturing Compliance",
+   "company": "Pfizer",
+   "location": "India - Vizag, India",
+   "url": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/India---Vizag/Associate---Manufacturing-Compliance_4969921-1",
+   "posted": "Posted Yesterday",
+   "description": "",
+   "source": "Company site",
+   "score": 27,
+   "categories": [
+    "Quality / compliance"
+   ],
+   "experience": "Fresher friendly",
+   "first_seen": "2026-12-31",
    "last_seen": "2026-12-31"
   },
   {
