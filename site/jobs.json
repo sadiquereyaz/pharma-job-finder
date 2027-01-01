@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:44+00:00",
+ "updated": "2027-01-01T08:18+00:00",
  "sources": [
   {
    "source": "Novartis",
@@ -11,9 +11,9 @@
   {
    "source": "Pfizer",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 9,
-   "kept": 1
+   "ok": false,
+   "skipped": false,
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "AstraZeneca",
@@ -25,30 +25,26 @@
   {
    "source": "GSK",
    "kind": "Workday",
-   "ok": true,
-   "fetched": 60,
-   "kept": 0
+   "ok": false,
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "IQVIA",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Abbott",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Bristol Myers Squibb",
@@ -108,8 +104,8 @@
    "source": "Dr. Reddy's Laboratories",
    "kind": "SmartRecruiters",
    "ok": true,
-   "fetched": 84,
-   "kept": 8
+   "fetched": 78,
+   "kept": 7
   },
   {
    "source": "Adzuna (job board API)",
@@ -133,25 +129,6 @@
  },
  "jobs": [
   {
-   "id": "sr:Drreddyslaboratorieslimited:744000169007409",
-   "title": "Quality Control Associate- Material analytics",
-   "company": "Dr. Reddy's Laboratories",
-   "location": "Shamirpet, India",
-   "url": "https://jobs.smartrecruiters.com/Drreddyslaboratorieslimited/744000169007409",
-   "posted": "2026-12-26",
-   "description": "We are seeking a detail-oriented and motivated Raw Material Testing Specialist to join our Drug Substance (DS) manufacturing facility. This role is critical to ensuring the quality, safety, and compliance of raw materials used in production. The candidate will be responsible for sampling, chemical testing, and batch release activities in accordance with GMP standards\n Educational qualification: A ",
-   "source": "Company site",
-   "score": 63,
-   "categories": [
-    "Business analytics / consulting",
-    "Quality / compliance",
-    "Regulatory affairs"
-   ],
-   "experience": "Fresher friendly",
-   "first_seen": "2026-12-27",
-   "last_seen": "2026-12-31"
-  },
-  {
    "id": "sr:Drreddyslaboratorieslimited:744000165190659",
    "title": "Management Intern - DPEx RA",
    "company": "Dr. Reddy's Laboratories",
@@ -167,7 +144,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000166370668",
@@ -185,7 +162,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "id": "wd:amgen:/job/India---Hyderabad/Associate-Contracts---Pricing_R-258189",
@@ -237,7 +214,7 @@
    ],
    "experience": "Fresher friendly",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "id": "sr:Drreddyslaboratorieslimited:744000168854118",
@@ -255,7 +232,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "id": "wd:pfizer:/job/India---Vizag/Associate---Manufacturing-Compliance_4969921-1",
@@ -290,7 +267,7 @@
    ],
    "experience": "Not stated",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "id": "wd:iqvia:/job/Bangalore-India/DTL-ADTL_R1525505",
@@ -443,7 +420,7 @@
    ],
    "experience": "2+ yrs",
    "first_seen": "2026-12-30",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   }
  ]
 }
