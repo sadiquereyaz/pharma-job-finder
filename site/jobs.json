@@ -1,19 +1,19 @@
 {
- "updated": "2027-01-02T07:44+00:00",
+ "updated": "2027-01-02T14:48+00:00",
  "sources": [
   {
    "source": "Novartis",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "Pfizer",
    "kind": "Workday",
    "ok": false,
    "skipped": false,
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
   },
   {
    "source": "AstraZeneca",
@@ -26,15 +26,13 @@
    "source": "GSK",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "Sanofi",
    "kind": "Workday",
    "ok": false,
-   "skipped": false,
-   "error": "blocked by the site's firewall (it refuses requests from GitHub's servers)"
+   "error": "skipped today: Workday is blocking GitHub's servers"
   },
   {
    "source": "IQVIA",
